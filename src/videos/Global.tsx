@@ -69,7 +69,7 @@ export const gTimeline = (lang: GLang) => {
 const center: React.CSSProperties = {position: 'absolute', left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'};
 
 // ───────── flags (SVG, since flag emoji don't render on Windows) ─────────
-const Flag: React.FC<{code: 'in' | 'ph' | 'gb' | 'us' | 'bd'; w: number}> = ({code, w}) => {
+export const Flag: React.FC<{code: 'in' | 'ph' | 'gb' | 'us' | 'bd'; w: number}> = ({code, w}) => {
   const h = (w * 2) / 3;
   const box = (k: React.ReactNode) => (
     <svg width={w} height={h} viewBox="0 0 60 40" style={{display: 'block', borderRadius: w * 0.06, boxShadow: '0 4px 12px rgba(15,23,42,0.18)'}}>

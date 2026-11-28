@@ -9,7 +9,7 @@ Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Vid
 |---|---|---|---|
 | Promo #1 (app intro) | 9:16, 16:9, music + noMusic, thumbnails, Reel covers | `out/final/`, `out/thumbnails/` | Yes: "Lahjio Promo Videos" |
 | Android "coming soon" teaser | 9:16, 4:5, 16:9, noMusic | `out/coming-soon/` | Yes: "Lahjio Android App – Coming Soon" |
-| Learn Saudi Arabic in English (global, ~59 s, EN only) | 9:16, 16:9, music + noMusic | `out/global-english/` | Yes: "Lahjio – Learn Saudi Arabic in English" (smaller copies) |
+| Learn Saudi Arabic in English (global, ~59 s, EN only) | 9:16, 16:9, music + noMusic, YouTube thumbnail + Reel cover | `out/global-english/`, `out/thumbnails/global-en*` | Yes: "Lahjio – Learn Saudi Arabic in English" (smaller copies; thumbnails added 2026-11-29) |
 | Learn Saudi Arabic in Bangla (global, ~59 s, BN only) | 9:16, 16:9, music + noMusic | `out/global-bangla/` | Yes: "Lahjio – Learn Saudi Arabic in Bangla" (smaller copies) |
 | Daily phrase days 1–7 (week 1) | 9:16, 4:5, 16:9, noMusic | `out/daily/day-01` … `day-07` | Yes: "Lahjio Daily Phrases – Week 1" |
 | Daily phrase days 8–9 | 9:16, 4:5, 16:9, noMusic | `out/daily/day-08`, `day-09` | Yes: "Lahjio Daily Phrases – Week 2" |

@@ -155,6 +155,9 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 ## Thumbnails and Reel covers (2026-11-26)
 - `src/thumbs/root.tsx` (own entry): `yt--promo1-{en,bn}` (1280×720 YouTube) and `reel--promo1-{en,bn}` (1080×1920 Reel cover; key content inside y 240–1680 for the 3:4 grid crop).
 - Render: `node scripts/render-thumbs.mjs [filter]` → `out/thumbnails/*.jpg` (+ png). On Drive in "Lahjio Promo Videos" as `Thumbnail-YouTube-Bangla.jpg`, `ReelCover-{English,Bangla}.jpg`.
+- Global EN video (2026-11-29): `yt--global-en`, `reel--global-en` ("LEARN SAUDI ARABIC / IN ENGLISH", PH/IN/UK/US flags via the exported `Flag`
+  from `Global.tsx`, plane on a dotted path, bubble with transliteration big + Arabic small). On Drive in "Lahjio – Learn Saudi Arabic in English"
+  as `Thumbnail-YouTube-English.jpg`, `ReelCover-English.jpg`.
 
 ## Instagram images (made 2026-11-26)
 - **Two accounts:** Bangla = **@lahjiobn**, English = **@lahjioapp** (user corrected this; don't swap them). Same designs, text per language.

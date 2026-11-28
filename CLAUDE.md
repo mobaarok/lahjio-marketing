@@ -158,6 +158,9 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - Global EN video (2026-11-29): `yt--global-en`, `reel--global-en` ("LEARN SAUDI ARABIC / IN ENGLISH", PH/IN/UK/US flags via the exported `Flag`
   from `Global.tsx`, plane on a dotted path, bubble with transliteration big + Arabic small). On Drive in "Lahjio – Learn Saudi Arabic in English"
   as `Thumbnail-YouTube-English.jpg`, `ReelCover-English.jpg`.
+- Global BN video (2026-11-29): `yt--global-bn`, `reel--global-bn` (same layout: "সৌদি আরবি শেখো" + "সহজ বাংলায়" tag, BD + IN flags,
+  bubble কাম আস-সি'র? = দাম কত?). Text per language in `GTXT`. On Drive in "Lahjio – Learn Saudi Arabic in Bangla" as
+  `Thumbnail-YouTube-Bangla.jpg`, `ReelCover-Bangla.jpg`.
 
 ## Instagram images (made 2026-11-26)
 - **Two accounts:** Bangla = **@lahjiobn**, English = **@lahjioapp** (user corrected this; don't swap them). Same designs, text per language.

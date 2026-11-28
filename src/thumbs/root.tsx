@@ -225,34 +225,37 @@ const Flight: React.FC<{x0: number; y0: number; x1: number; y1: number; bow: num
     </>
   );
 };
-const FLAGS = ['ph', 'in', 'gb', 'us'] as const;
-const Flags: React.FC<{w: number; gap: number}> = ({w, gap}) => (
+// per-language text for the global video covers (EN: English speakers anywhere; BN: Bangladesh + Kolkata)
+const GTXT = {
+  en: {head: ['LEARN', 'SAUDI', 'ARABIC'], tag: 'IN ENGLISH', flags: ['ph', 'in', 'gb', 'us'] as const, tr: "kam as-si'r?", mean: '= How much is it?'},
+  bn: {head: ['সৌদি', 'আরবি', 'শেখো'], tag: 'সহজ বাংলায়', flags: ['bd', 'in'] as const, tr: "কাম আস-সি'র?", mean: '= দাম কত?'},
+};
+const Flags: React.FC<{w: number; gap: number; lang?: L}> = ({w, gap, lang = 'en'}) => (
   <div style={{display: 'flex', gap, alignItems: 'center'}}>
-    {FLAGS.map((c) => (
+    {GTXT[lang].flags.map((c) => (
       <div key={c} style={{border: '4px solid #fff', borderRadius: w * 0.1, overflow: 'hidden', boxShadow: '0 8px 18px rgba(0,0,0,0.3)'}}><Flag code={c} w={w} /></div>
     ))}
   </div>
 );
-const InEnglish: React.FC<{size: number}> = ({size}) => (
-  <div style={{display: 'inline-block', background: YELLOW, color: DEEP, fontSize: size, fontWeight: 700, padding: '4px 30px 0', borderRadius: 18, transform: 'rotate(-3deg)', boxShadow: '0 10px 0 #ca8a04, 0 18px 30px rgba(0,0,0,0.3)', letterSpacing: -1, whiteSpace: 'nowrap'}}>
-    IN ENGLISH
+const InEnglish: React.FC<{size: number; lang?: L}> = ({size, lang = 'en'}) => (
+  <div style={{display: 'inline-block', background: YELLOW, color: DEEP, fontSize: size, fontWeight: 700, padding: lang === 'bn' ? '10px 30px 6px' : '4px 30px 0', borderRadius: 18, transform: 'rotate(-3deg)', boxShadow: '0 10px 0 #ca8a04, 0 18px 30px rgba(0,0,0,0.3)', letterSpacing: -1, whiteSpace: 'nowrap'}}>
+    {GTXT[lang].tag}
   </div>
 );
-const TranslitBubble: React.FC<{scale: number}> = ({scale}) => (
+const TranslitBubble: React.FC<{scale: number; lang?: L}> = ({scale, lang = 'en'}) => (
   <div style={{transform: `rotate(-6deg) scale(${scale})`, transformOrigin: 'top left'}}>
     <div style={{background: '#fff', borderRadius: 34, padding: '14px 36px 14px', boxShadow: '0 16px 36px rgba(0,0,0,0.3)', position: 'relative', textAlign: 'center'}}>
-      <div style={{fontSize: 70, fontWeight: 700, color: C.green7, lineHeight: 1.05, whiteSpace: 'nowrap'}}>kam as-si'r?</div>
-      <div style={{fontSize: 38, fontWeight: 700, color: C.ink, marginTop: 4, whiteSpace: 'nowrap'}}>= How much is it?</div>
+      <div style={{fontSize: 70, fontWeight: 700, color: C.green7, lineHeight: 1.05, whiteSpace: 'nowrap'}}>{GTXT[lang].tr}</div>
+      <div style={{fontSize: 38, fontWeight: 700, color: C.ink, marginTop: 4, whiteSpace: 'nowrap'}}>{GTXT[lang].mean}</div>
       <div style={{fontFamily: FAR, fontSize: 32, fontWeight: 700, color: C.body, direction: 'rtl', lineHeight: 1.3, marginTop: 2}}>كم السعر؟</div>
       <svg width={60} height={44} viewBox="0 0 60 44" style={{position: 'absolute', left: 70, bottom: -38}}><path d="M0 0 H60 L8 44 Z" fill="#fff" /></svg>
     </div>
   </div>
 );
-const HEAD_EN = ['LEARN', 'SAUDI', 'ARABIC'];
-const GHead: React.FC<{size: number; align?: 'left' | 'center'}> = ({size, align = 'left'}) => (
+const GHead: React.FC<{size: number; align?: 'left' | 'center'; lang?: L}> = ({size, align = 'left', lang = 'en'}) => (
   <div style={{color: '#fff', textShadow: '0 6px 0 rgba(2,44,34,0.35)', textAlign: align}}>
-    {HEAD_EN.map((w) => (
-      <div key={w} style={{fontSize: size, fontWeight: 700, lineHeight: 0.98, letterSpacing: -3}}>{w}</div>
+    {GTXT[lang].head.map((w) => (
+      <div key={w} style={{fontSize: size, fontWeight: 700, lineHeight: lang === 'bn' ? 1.12 : 0.98, letterSpacing: lang === 'bn' ? 0 : -3}}>{w}</div>
     ))}
   </div>
 );
@@ -289,7 +292,39 @@ const GlobalReelEN: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Bangla global video: same layout, Bangla text
+const GlobalBN: React.FC = () => (
+  <AbsoluteFill style={BG}>
+    <Glow x="78%" y="55%" />
+    <Waves />
+    <Flight x0={400} y0={150} x1={640} y1={150} bow={80} plane={56} />
+    <div style={{position: 'absolute', left: 56, top: 40}}><Brand size={70} /></div>
+    <div style={{position: 'absolute', left: 52, top: 135}}><GHead lang="bn" size={104} /></div>
+    <div style={{position: 'absolute', left: 50, top: 505}}><InEnglish lang="bn" size={62} /></div>
+    <div style={{position: 'absolute', left: 58, top: 618}}><Flags lang="bn" w={78} gap={18} /></div>
+    <div style={{position: 'absolute', left: 870, top: 150, transform: 'rotate(7deg)'}}><Phone lang="bn" zoom={0.74} /></div>
+    <div style={{position: 'absolute', left: 700, top: 40}}><TranslitBubble lang="bn" scale={0.9} /></div>
+    <div style={{position: 'absolute', left: 560, top: 330}}><Free lang="bn" d={170} /></div>
+  </AbsoluteFill>
+);
+const GlobalReelBN: React.FC = () => (
+  <AbsoluteFill style={BG}>
+    <Glow x="70%" y="62%" />
+    <Waves />
+    <Flight x0={90} y0={250} x1={980} y1={190} bow={70} plane={70} />
+    <div style={{position: 'absolute', top: 270, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><Brand size={84} /></div>
+    <div style={{position: 'absolute', top: 420, left: 0, right: 0}}><GHead lang="bn" size={160} align="center" /></div>
+    <div style={{position: 'absolute', top: 990, left: 0, right: 0, textAlign: 'center'}}><InEnglish lang="bn" size={84} /></div>
+    <div style={{position: 'absolute', top: 1168, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><Flags lang="bn" w={120} gap={26} /></div>
+    <div style={{position: 'absolute', left: 560, top: 1270, transform: 'rotate(7deg)'}}><Phone lang="bn" zoom={0.6} /></div>
+    <div style={{position: 'absolute', left: 60, top: 1300}}><TranslitBubble lang="bn" scale={0.95} /></div>
+    <div style={{position: 'absolute', left: 150, top: 1530}}><Free lang="bn" d={190} /></div>
+  </AbsoluteFill>
+);
+
 const THUMBS = [
+  {id: 'yt--global-bn', C: GlobalBN, w: 1280, h: 720},
+  {id: 'reel--global-bn', C: GlobalReelBN, w: 1080, h: 1920},
   {id: 'yt--global-en', C: GlobalEN, w: 1280, h: 720},
   {id: 'reel--global-en', C: GlobalReelEN, w: 1080, h: 1920},
   {id: "yt--promo1-en", C: Promo1EN, w: 1280, h: 720},

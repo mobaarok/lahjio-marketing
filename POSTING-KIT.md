@@ -62,6 +62,7 @@ Start free 👉 lahjio.com
 ## Credits and licenses
 - Arabic voice clips: ElevenLabs, voice "Abdulrahman" (Saudi). Generated on your account, so they are yours to use commercially under your ElevenLabs plan.
 - Music: "House Vibez" by Lily J, Mixkit Stock Music Free License (free for commercial use, no credit needed).
+- Music (Lahjio Anthem, `public/bgm/lahjio-anthem-{1..4}.mp3`): made for Lahjio with ElevenLabs Music (eleven_music_v2_5, 2026-11-29), flow `mThCVoXvOSEzkczqpQUS`. Covered by the ElevenLabs paid-plan commercial licence.
 - Sound effects: Mixkit Free License. Four of them (`whoosh-big`, `riser-cine`, `sparkle`, `pop`) have no traceable source URL, so if you want to be strict about licensing for paid ads, use the noMusic version or swap those four.
 - Rendering engine: Remotion. Free for individuals and small companies; check https://remotion.dev/license if your company grows.
 

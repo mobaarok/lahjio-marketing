@@ -173,3 +173,17 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   "Lahjio Instagram – English (@lahjioapp)" https://drive.google.com/drive/folders/1Mj19smZYKyyysKea5Nu1r4ca9VhdMMOf. The Drive connector can't replace a file's content: re-upload and trash the old one.
 - Feed 1080×1350; the grid crops to 3:4, so keep content in the centre ~1000px. Posts alternate green/light so the grid is a checkerboard: keep alternating for new posts.
 - Avoid emoji in images (use SVG icons). Watch Bengali double meanings (e.g. غالي "gali" reads as an insult).
+
+## "Survival Saudi Arabic" seasons (Season 1 "At the shop" made 2026-11-29)
+- Grew out of the Mini dialogue series: same engine (`src/videos/dialogs.ts` + `Dialogue.tsx`), 7 seasons × 10 episodes planned
+  (shop, taxi, hospital, Jawazat, bank, restaurant, worksite). **Plan and what goes to YouTube vs app/web: `GUIDELINE.md`.**
+  Episode ids: season 1 = 1–10, season 2 = 11–20, … (`SLUGS` in `render-dialog.mjs`). Captions: `out/dialogs/POSTING.md`.
+- Round 2 now plays a **repeat of every line in the user's own cloned voice**: "Mobarok Bangla" `q7BSj7IyEzNH4FUWsE7N` (BN) /
+  "Mobarok English" `4KVzGfTxLD7fdrQOQGKC` (EN), normal pace (no `[slowly]` tag: user said it was too slow). Clips
+  `public/audio/mobarok/{bn,en}-d{N}-l{i}.mp3`, lengths in each line's `rep.sec`; a "আবার শোনো / Listen again" chip shows meanwhile.
+- **Bubbles: transliteration BIG, Arabic script small** (user rule, all rounds), meaning from round 2. Labels "সিজন ১ · দোকানে" / "পর্ব N".
+- Avatars: `saudi` (ghutra), `shop` (viewer as shopkeeper, green Lahjio cap), `worker` (viewer as customer, blue shirt).
+  Season 1: viewer is the customer in eps 2–6, 8; the shopkeeper in 1, 7, 9, 10.
+- EN your-turn/outro use Sarah (`sarah-your-turn.mp3`, `sarah-outro.mp3`); EN hooks Sarah (ep 1 hook re-voiced). ElevenLabs flow
+  "Lahjio – Season 1 At the shop (ep 2–10)" `GWrXhGQPZmwljVMpDWHk`.
+- Downloading many clips: `creative_get_flow_run_status` takes 20 session ids and returns signed `content_url`s (faster than get_generations).

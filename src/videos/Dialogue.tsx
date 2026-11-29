@@ -2,17 +2,22 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Lang} from '../copy';
 import {Outro, useL} from '../daily/Daily';
-import {BN_OUTRO, BN_YOUR_TURN, EN_OUTRO, EN_YOUR_TURN} from '../daily/phrases';
+import {BN_OUTRO, BN_YOUR_TURN} from '../daily/phrases';
 import {ArText, Background, Logo} from '../parts';
 import {C, EASE_IO, FBN, GRAD, GRAD_CARD, ease, lin, num, pop} from '../theme';
-import {DIALOGS, DUI, Dialog} from './dialogs';
+import {DIALOGS, DUI, Dialog, Kind} from './dialogs';
+
+// English narration uses Sarah (one native voice for all new English videos)
+const EN_YOUR_TURN = {src: 'audio/en/sarah-your-turn.mp3', sec: 1.68};
+const EN_OUTRO = {src: 'audio/en/sarah-outro.mp3', sec: 5.6};
+const REP_GAP = 8; // frames between the Saudi line and Mobarok's repeat
 
 const F = (sec: number) => Math.ceil(sec * 30);
 const abs: React.CSSProperties = {position: 'absolute'};
 
 // ───────────── timing (computed from clip lengths, 30fps) ─────────────
 // A round plays every line. Round 3: "you" lines are silent pauses (the viewer speaks).
-type Ev = {line: number; at: number; dur: number; silent: boolean};
+type Ev = {line: number; at: number; dur: number; silent: boolean; repAt: number}; // repAt < 0: no repeat
 export const dlgTimeline = (d: Dialog, lang: Lang) => {
   const turn = lang === 'bn' ? BN_YOUR_TURN : EN_YOUR_TURN;
   const outroVo = lang === 'bn' ? BN_OUTRO : EN_OUTRO;
@@ -25,8 +30,9 @@ export const dlgTimeline = (d: Dialog, lang: Lang) => {
     let x = lead;
     const evs: Ev[] = d.lines.map((l, i) => {
       const silent = r === 2 && l.who === 'you';
-      const dur = F(l.sec) + (silent ? 16 : 0);
-      const e = {line: i, at: x, dur, silent};
+      const repAt = r === 1 ? F(l.sec) + REP_GAP : -1; // round 2: Mobarok repeats the line
+      const dur = r === 1 ? repAt + F(l.rep.sec[lang]) : F(l.sec) + (silent ? 16 : 0);
+      const e = {line: i, at: x, dur, silent, repAt};
       x += dur + gap;
       return e;
     });
@@ -50,7 +56,11 @@ export const Dialogue: React.FC<DialogueProps> = ({id, lang, bgm}) => {
     {from: T.hook.vo, src: `audio/${lang}/dlg${id}-hook.mp3`, len: F(d.hookSec[lang])},
     {from: T.rounds[2].from + 6, src: T.turn.src, len: F(T.turn.sec)},
     ...T.rounds.flatMap((r) =>
-      r.evs.filter((e) => !e.silent).map((e) => ({from: r.from + e.at, src: d.lines[e.line].audio, len: e.dur})),
+      r.evs.filter((e) => !e.silent).flatMap((e) => {
+        const l = d.lines[e.line];
+        const main = {from: r.from + e.at, src: l.audio, len: F(l.sec)};
+        return e.repAt < 0 ? [main] : [main, {from: r.from + e.at + e.repAt, src: l.rep.src[lang], len: F(l.rep.sec[lang])}];
+      }),
     ),
     {from: T.outro.from + T.outro.vo, src: T.outroVo.src, len: F(T.outroVo.sec)},
   ];
@@ -108,7 +118,7 @@ export const Dialogue: React.FC<DialogueProps> = ({id, lang, bgm}) => {
 };
 
 // ───────────── avatars (flat SVG) ─────────────
-export const Person: React.FC<{kind: 'saudi' | 'shop'; size: number; talk: number; f: number; uid: string}> = ({kind, size, talk, f, uid}) => {
+export const Person: React.FC<{kind: Kind; size: number; talk: number; f: number; uid: string}> = ({kind, size, talk, f, uid}) => {
   const mouth = 2 + 7 * talk * (0.45 + 0.55 * Math.abs(Math.sin(f * 0.85)));
   const pid = `gh-${uid}`;
   const cid = `cl-${uid}`;
@@ -124,8 +134,21 @@ export const Person: React.FC<{kind: 'saudi' | 'shop'; size: number; talk: numbe
         </clipPath>
       </defs>
       <g clipPath={`url(#${cid})`}>
-        <circle cx="100" cy="100" r="100" fill={kind === 'saudi' ? '#fef3c7' : '#d1fae5'} />
-        {kind === 'saudi' ? (
+        <circle cx="100" cy="100" r="100" fill={kind === 'saudi' ? '#fef3c7' : kind === 'worker' ? '#dbeafe' : '#d1fae5'} />
+        {kind === 'worker' ? (
+          <>
+            {/* the viewer as a customer: blue collared work shirt, short hair, light beard */}
+            <path d="M30 200 Q34 158 100 152 Q166 158 170 200Z" fill="#1d4ed8" />
+            <path d="M80 152 L100 182 L120 152 L112 150 L100 166 L88 150Z" fill="#dbeafe" />
+            <ellipse cx="100" cy="104" rx="36" ry="42" fill="#a86b3c" />
+            <path d="M66 112 Q70 146 100 148 Q130 146 134 112 Q126 134 100 136 Q74 134 66 112Z" fill="#2b1a10" opacity="0.85" />
+            <path d="M62 96 Q58 58 100 56 Q142 58 138 96 Q130 74 100 74 Q70 74 62 96Z" fill="#111827" />
+            <path d="M80 94 h12 M108 94 h12" stroke="#111827" strokeWidth="4" strokeLinecap="round" />
+            <circle cx="86" cy="104" r="4.5" fill="#1f2937" />
+            <circle cx="114" cy="104" r="4.5" fill="#1f2937" />
+            <ellipse cx="100" cy="126" rx="8" ry={mouth} fill="#7f1d1d" />
+          </>
+        ) : kind === 'saudi' ? (
           <>
             <path d="M44 92 Q40 150 22 200 L178 200 Q160 150 156 92 Z" fill={`url(#${pid})`} />
             <path d="M34 200 Q36 160 100 154 Q164 160 166 200Z" fill="#fff" stroke="#e2e8f0" strokeWidth="2" />
@@ -201,7 +224,8 @@ const Stage: React.FC<{d: Dialog; lang: Lang; T: TL}> = ({d, lang, T}) => {
   let youTurn = 0;
   if (round) {
     for (const e of round.evs) {
-      const on = lin(lf, e.at - 2, e.at + 3) * (1 - lin(lf, e.at + e.dur, e.at + e.dur + 6));
+      const end = e.repAt >= 0 ? e.at + e.repAt - REP_GAP : e.at + e.dur;
+      const on = lin(lf, e.at - 2, e.at + 3) * (1 - lin(lf, end, end + 6));
       if (e.silent) youTurn = Math.max(youTurn, on);
       else if (d.lines[e.line].who === 'them') talkThem = Math.max(talkThem, on);
       else talkYou = Math.max(talkYou, on);
@@ -231,7 +255,7 @@ const Stage: React.FC<{d: Dialog; lang: Lang; T: TL}> = ({d, lang, T}) => {
         <div style={{display: 'flex', alignItems: 'center', gap: 14 * s, background: 'rgba(255,255,255,0.85)', border: `1px solid ${C.line}`, borderRadius: 40 * s, padding: `${8 * s}px ${22 * s}px ${8 * s}px ${10 * s}px`, whiteSpace: 'nowrap'}}>
           <Logo size={52 * s} />
           <span style={{fontSize: 36 * s, fontWeight: 700, color: C.ink}}>Lahjio</span>
-          <span style={{fontSize: 30 * s, fontWeight: 600, color: C.muted}}>· {u.series}</span>
+          <span style={{fontSize: 30 * s, fontWeight: 600, color: C.muted}}>· {u.series(d)}</span>
         </div>
       </div>
 
@@ -240,7 +264,7 @@ const Stage: React.FC<{d: Dialog; lang: Lang; T: TL}> = ({d, lang, T}) => {
         <AbsoluteFill style={{opacity: hookOut}}>
           <div style={{...abs, top: L.badgeY * H, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
             <div style={{transform: `translateY(-50%) scale(${pop(f, 2, 18)})`, background: GRAD, color: '#fff', borderRadius: 40 * s, padding: `${10 * s}px ${34 * s}px`, fontSize: 46 * s, fontWeight: 700, boxShadow: '0 12px 28px rgba(5,150,105,0.3)'}}>
-              {u.badge(num(d.id, lang))}
+              {u.badge(num(d.ep, lang))}
             </div>
           </div>
           <div style={{...abs, top: L.hookTextY * H, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
@@ -354,16 +378,19 @@ const Chat: React.FC<{d: Dialog; lang: Lang; r: number; evs: Ev[]; lf: number; d
                 {u.youSay}
               </div>
             ) : null}
-            <div style={{direction: 'rtl', textAlign: me ? 'right' : 'left', whiteSpace: 'nowrap'}}>
-              <ArText size={(sub ? 66 : 76) * z} color={fg}>
+            {/* Arabic script small, transliteration BIG (learners can't read Arabic), meaning from round 2 */}
+            <div style={{direction: 'rtl', textAlign: me ? 'right' : 'left', whiteSpace: 'nowrap', opacity: 0.85}}>
+              <ArText size={38 * z} color={fg2}>
                 {l.ar}
               </ArText>
             </div>
-            {sub ? (
-              <>
-                <div style={{fontSize: 36 * z, fontWeight: 600, color: fg2, lineHeight: 1.25, marginTop: -2 * z}}>{l.tr[lang]}</div>
-                <div style={{fontSize: 44 * z, fontWeight: 700, color: fg, lineHeight: 1.25, marginTop: 6 * z}}>{l.mean[lang]}</div>
-              </>
+            <div style={{fontSize: (sub ? 54 : 62) * z, fontWeight: 700, color: fg, lineHeight: 1.2, marginTop: 2 * z}}>{l.tr[lang]}</div>
+            {sub ? <div style={{fontSize: 38 * z, fontWeight: 600, color: fg2, lineHeight: 1.25, marginTop: 6 * z}}>= {l.mean[lang]}</div> : null}
+            {e.repAt >= 0 && lf >= e.at + e.repAt - 4 ? (
+              <div style={{display: 'inline-flex', alignItems: 'center', gap: 8 * z, marginTop: 8 * z, padding: `${4 * z}px ${16 * z}px`, borderRadius: 30 * z, background: me ? 'rgba(255,255,255,0.22)' : C.g50, color: me ? "#fff" : C.green7, fontSize: 32 * z, fontWeight: 700, transform: `scale(${Math.max(0, pop(lf, e.at + e.repAt - 4, 14))})`, transformOrigin: me ? '100% 50%' : '0% 50%'}}>
+                <span style={{display: 'inline-block', width: 12 * z, height: 12 * z, borderRadius: 99, background: me ? '#fff' : C.green, opacity: 0.5 + 0.5 * Math.abs(Math.sin(lf * 0.3))}} />
+                {u.again}
+              </div>
             ) : null}
             {silent ? <div style={{...abs, left: 0, bottom: 0, height: 8 * z, width: `${left * 100}%`, background: GRAD}} /> : null}
           </div>

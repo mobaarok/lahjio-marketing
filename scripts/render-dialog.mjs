@@ -8,7 +8,8 @@ import {renderMedia, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SLUGS = {1: 'shop-water'};
+// slugs come from src/videos/dialogs.ts (season 1 = ids 1–10, season 2 will be 11–20, ...)
+const SLUGS = {1: 'shop-water', 2: 'shop-cheaper', 3: 'shop-out-of-stock', 4: 'shop-pay-by-card', 5: 'shop-where-is-it', 6: 'shop-by-the-kilo', 7: 'shop-no-change', 8: 'shop-expired', 9: 'shop-phone-credit', 10: 'shop-opening-hours'};
 // optional: --lang=EN or --lang=BN to render one language only
 const args = process.argv.slice(2);
 const langArg = args.find((a) => a.startsWith('--lang='))?.slice(7).toUpperCase();

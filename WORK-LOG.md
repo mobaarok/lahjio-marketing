@@ -13,10 +13,10 @@ Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Vid
 | Learn Saudi Arabic in Bangla (global, ~59 s, BN only) | 9:16, 16:9, music + noMusic, YouTube thumbnail + Reel cover | `out/global-bangla/`, `out/thumbnails/global-bn*` | Yes: "Lahjio – Learn Saudi Arabic in Bangla" (smaller copies; thumbnails added 2026-11-29) |
 | Daily phrase days 1–7 (week 1) | 9:16, 4:5, 16:9, noMusic | `out/daily/day-01` … `day-07` | Yes: "Lahjio Daily Phrases – Week 1" |
 | Daily phrase days 8–9 | 9:16, 4:5, 16:9, noMusic | `out/daily/day-08`, `day-09` | Yes: "Lahjio Daily Phrases – Week 2" |
-| Mini dialogue #1: at the shop (water) | 9:16, 4:5, 16:9, noMusic | `out/dialogs/dialog-01-shop-water/` | Yes: "Lahjio Mini Dialogues" (9:16 + 16:9 as smaller copies) |
+| Mini dialogue #1: at the shop (water) | 9:16, 4:5, 16:9, noMusic | `out/dialogs/season-1-shop/dialog-01-shop-water/` | Yes: "Lahjio Mini Dialogues" (9:16 + 16:9 as smaller copies) |
 | Funny skit #1: يبغى vs أبغى | 9:16, 4:5, 16:9, noMusic | `out/skits/skit-01-yabgha-abgha/` | Yes: "Lahjio Funny Skits" (9:16 + 16:9 as smaller copies) |
-| Survival Saudi Arabic S1 "At the shop" (ids 1–10, incl. mini dialogue #1) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/dialog-01` … `dialog-10` | Not yet (S1 was re-rendered 2026-11-29 under the 2-file rule) |
-| Survival Saudi Arabic S2 "Taxi / Uber" (ids 11–20) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/dialog-11` … `dialog-20` | Not yet |
+| Survival Saudi Arabic S1 "At the shop" (ids 1–10, incl. mini dialogue #1) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/season-1-shop/` | Not yet (S1 was re-rendered 2026-11-29 under the 2-file rule) |
+| Survival Saudi Arabic S2 "Taxi / Uber" (ids 11–20) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/season-2-taxi/` | Not yet |
 
 Posting captions and order: `out/PUBLISH-ORDER.md`, `out/daily/POSTING-SCHEDULE.md`, and `POSTING.md` in each video folder.
 

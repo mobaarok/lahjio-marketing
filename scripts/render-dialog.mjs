@@ -1,6 +1,6 @@
 // Renders the "Mini dialogue" videos into their own folder:
-//   out/dialogs/dialog-01-shop-water/bangla/TikTok-Reels-Shorts_9x16.mp4 ...
-//   out/dialogs/dialog-01-shop-water/english/...
+//   out/dialogs/season-1-shop/dialog-01-shop-water/bangla/TikTok-Reels-Shorts_9x16.mp4 ...
+//   out/dialogs/season-2-taxi/dialog-11-taxi-where-to/english/...   (one folder per season)
 // Usage: node scripts/render-dialog.mjs           (all dialogues)
 //        node scripts/render-dialog.mjs 1 [--lang=EN]
 import {bundle} from '@remotion/bundler';
@@ -13,6 +13,9 @@ import path from 'node:path';
 // slugs come from src/videos/dialogs.ts (season 1 = ids 1–10, season 2 = 11–20, ...)
 const SLUGS = {1: 'shop-water', 2: 'shop-cheaper', 3: 'shop-out-of-stock', 4: 'shop-pay-by-card', 5: 'shop-where-is-it', 6: 'shop-by-the-kilo', 7: 'shop-no-change', 8: 'shop-expired', 9: 'shop-phone-credit', 10: 'shop-opening-hours',
   11: 'taxi-where-to', 12: 'taxi-directions', 13: 'taxi-cant-find-you', 14: 'taxi-slow-down', 15: 'taxi-fix-the-fare', 16: 'taxi-traffic', 17: 'taxi-wait-for-me', 18: 'taxi-ac-please', 19: 'taxi-cash-or-card', 20: 'taxi-forgot-phone'};
+// one folder per season (ids 1–10 = season 1, 11–20 = season 2, ...)
+const SEASONS = {1: 'shop', 2: 'taxi', 3: 'hospital', 4: 'jawazat', 5: 'bank', 6: 'restaurant', 7: 'worksite'};
+const seasonDir = (id) => { const n = Math.ceil(id / 10); return `season-${n}-${SEASONS[n]}`; };
 // optional: --lang=EN or --lang=BN to render one language only
 const args = process.argv.slice(2);
 const langArg = args.find((a) => a.startsWith('--lang='))?.slice(7).toUpperCase();
@@ -33,7 +36,7 @@ const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
 for (const day of todo) {
   const dd = String(day).padStart(2, '0');
   for (const [lang, folder] of [['BN', 'bangla'], ['EN', 'english']].filter(([l]) => !langArg || l === langArg)) {
-    const dir = `out/dialogs/dialog-${dd}-${SLUGS[day]}/${folder}`;
+    const dir = `out/dialogs/${seasonDir(day)}/dialog-${dd}-${SLUGS[day]}/${folder}`;
     fs.mkdirSync(dir, {recursive: true});
     // remove files from the old 4-file layout (noMusic, 4:5)
     for (const f of fs.readdirSync(dir)) if (f.endsWith('.mp4') && !KEEP.has(f)) fs.rmSync(path.join(dir, f));

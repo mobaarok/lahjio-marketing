@@ -70,7 +70,7 @@ In Season 2 the viewer is sometimes the **driver** (yellow checker cap) and some
 
 ## 3. Which file to upload where
 
-Every episode has **only 2 files per language** in `out/dialogs/dialog-NN-<slug>/{bangla,english}/`:
+Every episode has **only 2 files per language** in `out/dialogs/season-N-<name>/dialog-NN-<slug>/{bangla,english}/` (one folder per season: `season-1-shop`, `season-2-taxi`, …):
 
 | File | Upload to |
 |---|---|

@@ -87,7 +87,7 @@ The user will keep asking for new videos (e.g. one per feature). Reuse this proj
   voice so the two speakers sound different). Clips `public/audio/dialog/d{N}-l{i}.mp3`. Hook narration `public/audio/{bn,en}/dlg{N}-hook.mp3`
   (Shadhin / Leo); round 3 reuses `your-turn.mp3`, outro reuses `outro.mp3`.
 - Compositions `Dialog-D{NN}-{BN,EN}-{9x16,4x5,16x9}`. QA: `node scripts/qa-dialog.mjs <id> [scale] [fractions|frames] [filter]` → `out/qa/dialog/`.
-  Render: `node scripts/render-dialog.mjs [ids] [--lang=EN]` → `out/dialogs/dialog-NN-<slug>/{bangla,english}/` (+ `out/dialogs/POSTING.md`).
+  Render: `node scripts/render-dialog.mjs [ids] [--lang=EN]` → `out/dialogs/season-N-<name>/dialog-NN-<slug>/{bangla,english}/` (one folder per season, user 2026-11-29; names in `SEASONS`) (+ `out/dialogs/POSTING.md`).
 - #1 `shop-water` (at the shop, 4 lines: السلام عليكم، عندك موية؟ / وعليكم السلام، إيه موجود / بكم؟ / بريالين), ~36 s.
   4 lines is the most that fits: 3 rounds make it ~36 s, and in 16:9 the 4th bubble just fits (chat `k` 0.84).
 - To add #2: generate clips (1 take each), measure with ffprobe, add a `DIALOGS` entry and a `SLUGS` entry in `render-dialog.mjs`.

@@ -215,6 +215,17 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   then fades into the hook. `render-dialog.mjs` also embeds frame 0 as mp4 cover art (`attached_pic`). **No separate thumbnail jpg files**
   (season1 jpgs were removed). New seasons: add the titles to `EP` and a top decoration in `TopDeco` (shop = awning, taxi = checker band).
 
+## "Viral Reels" (made 2026-11-29)
+- User asked for "a few viral videos, reels only, keep it short, in a folder called viral video": **9:16 only**, one file per video
+  and language, ~23–30 s, in `out/viral video/{Bangla,English}/NN_<Title>.mp4` (+ `POSTING.md` with captions and order).
+- Formats: 01 book Arabic vs Saudi (book word struck out → Saudi word), 02 what Saudis say vs what they mean,
+  03 3-second challenge (Saudi line → 3-2-1 ring → answer + replay; end asks "comment your score").
+- Code: data + text `src/videos/virals.ts`, component `src/videos/Viral.tsx` (`vTimeline` from clip lengths; frame 0 = hook = cover;
+  content shifted down `OY` px to clear the Reels top bar). Compositions `Viral-V{NN}-{BN,EN}-9x16`.
+- Audio `public/audio/viral/` (Abdulrahman for Saudi lines, Shadhin / Sarah hooks), ElevenLabs flow "Lahjio – Viral Reels" `sB4TACc8YEZtFM9uCN5V`.
+- QA: `node scripts/qa-viral.mjs [ids] [scale] [frames]` → `out/qa/viral/`. Render: `node scripts/render-viral.mjs [ids] [--lang=EN]` (names in `FILES`).
+- New reel: add a `VIRALS` entry (kinds `vs` / `means` / `quiz`) + a `FILES` entry in the render script.
+
 ## Upload package for Google Drive (user, 2026-11-29)
 - The user uploads to Drive **manually** and wants **original full-quality files only** (no compressed `drive/` copies) and only
   `TikTok-Reels-Shorts_9x16.mp4` + `YouTube-Facebook_16x9.mp4` per video.

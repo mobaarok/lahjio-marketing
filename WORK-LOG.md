@@ -20,6 +20,7 @@ Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Vid
 | Survival Saudi Arabic S1 "At the shop" (ids 1–10, incl. mini dialogue #1) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/season-1-shop/` | Not yet (S1 was re-rendered 2026-11-29 under the 2-file rule) |
 | Survival Saudi Arabic S2 "Taxi / Uber" (ids 11–20) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/season-2-taxi/` | Not yet |
 | Survival Saudi Arabic S3 "At work / boss" (ids 21–30) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/season-3-worksite/` | Not yet |
+| Viral Reels (2026-11-29): 01 Book vs Saudi Arabic, 02 What Saudis say vs mean, 03 3-second challenge (23–30 s) | 9:16 only (user: "reels only, keep it short"), music, hook = cover frame | `out/viral video/{Bangla,English}/` (+ `POSTING.md`) | Not yet |
 
 Posting captions and order: `out/PUBLISH-ORDER.md`, `out/daily/POSTING-SCHEDULE.md`, and `POSTING.md` in each video folder.
 

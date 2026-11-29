@@ -9,6 +9,8 @@ import {DLG_COVER, Dialogue, DialogueProps, dlgTimeline} from './videos/Dialogue
 import {DIALOGS} from './videos/dialogs';
 import {Skit, SkitProps, skitTimeline} from './videos/Skit';
 import {SKITS} from './videos/skits';
+import {ViralProps, ViralReel, vTimeline} from './videos/Viral';
+import {VIRALS} from './videos/virals';
 
 const FORMATS = [
   {id: 'Lahjio-BN-9x16', lang: 'bn', w: 1080, h: 1920},
@@ -110,6 +112,16 @@ const Root: React.FC = () =>
           });
         }),
       ),
+    ),
+    // Viral Reels (9:16 only): Viral-V01-BN-9x16, ...
+    VIRALS.flatMap((v) =>
+      (['bn', 'en'] as const).map((lang) => {
+        const id = `Viral-V${String(v.id).padStart(2, '0')}-${lang.toUpperCase()}-9x16`;
+        return React.createElement(Composition<any, ViralProps>, {
+          key: id, id, component: ViralReel, durationInFrames: vTimeline(v, lang).total,
+          fps: 30, width: 1080, height: 1920, defaultProps: {id: v.id, lang, bgm: true},
+        });
+      }),
     ),
   );
 

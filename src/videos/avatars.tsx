@@ -19,8 +19,24 @@ export const Person: React.FC<{kind: Kind; size: number; talk: number; f: number
         </clipPath>
       </defs>
       <g clipPath={`url(#${cid})`}>
-        <circle cx="100" cy="100" r="100" fill={kind === 'saudi' ? '#fef3c7' : kind === 'worker' ? '#dbeafe' : kind === 'driver' ? '#fef9c3' : '#d1fae5'} />
-        {kind === 'driver' ? (
+        <circle cx="100" cy="100" r="100" fill={kind === 'saudi' ? '#fef3c7' : kind === 'worker' ? '#dbeafe' : kind === 'driver' ? '#fef9c3' : kind === 'builder' ? '#ffedd5' : '#d1fae5'} />
+        {kind === 'builder' ? (
+          <>
+            {/* the viewer as a site worker: blue shirt, hi-vis vest, orange hard hat, light beard */}
+            <path d="M30 200 Q34 158 100 152 Q166 158 170 200Z" fill="#1e40af" />
+            <path d="M44 200 Q46 166 82 156 L92 200Z M156 200 Q154 166 118 156 L108 200Z" fill="#facc15" />
+            <path d="M48 182 L88 178 M152 182 L112 178" stroke="#e5e7eb" strokeWidth="6" />
+            <ellipse cx="100" cy="106" rx="36" ry="42" fill="#a86b3c" />
+            <path d="M66 114 Q70 148 100 150 Q130 148 134 114 Q126 136 100 138 Q74 136 66 114Z" fill="#2b1a10" opacity="0.85" />
+            <path d="M60 84 Q62 42 100 40 Q138 42 140 84Z" fill="#f97316" />
+            <path d="M96 41 h8 v43 h-8Z" fill="#ea580c" />
+            <path d="M50 84 Q100 74 150 84 Q152 94 140 92 Q100 84 60 92 Q48 94 50 84Z" fill="#ea580c" />
+            <path d="M80 98 h12 M108 98 h12" stroke="#111827" strokeWidth="4" strokeLinecap="round" />
+            <circle cx="86" cy="108" r="4.5" fill="#1f2937" />
+            <circle cx="114" cy="108" r="4.5" fill="#1f2937" />
+            <ellipse cx="100" cy="128" rx="8" ry={mouth} fill="#7f1d1d" />
+          </>
+        ) : kind === 'driver' ? (
           <>
             {/* the viewer as a taxi driver: grey shirt, black cap with a yellow checker band, moustache */}
             <path d="M30 200 Q34 158 100 152 Q166 158 170 200Z" fill="#475569" />

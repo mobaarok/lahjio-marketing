@@ -36,6 +36,16 @@ const EP: Record<number, {t: {bn: string; en: string}; line: number}> = {
   18: {t: {bn: 'এসি চালাও!', en: 'AC, PLEASE!'}, line: 0},
   19: {t: {bn: 'ক্যাশ না কার্ড?', en: 'CASH OR CARD?'}, line: 2},
   20: {t: {bn: 'ফোন ফেলে এসেছি!', en: 'I FORGOT MY PHONE!'}, line: 0},
+  21: {t: {bn: 'কাজ কখন শুরু?', en: 'WHEN DO WE START?'}, line: 0},
+  22: {t: {bn: 'বুঝিনি!', en: "I DIDN'T GET IT!"}, line: 1},
+  23: {t: {bn: 'যন্ত্রটা দিন', en: 'PASS THE TOOL'}, line: 0},
+  24: {t: {bn: 'খুব গরম!', en: "IT'S SO HOT!"}, line: 0},
+  25: {t: {bn: 'নামাজে যাব?', en: 'PRAYER TIME!'}, line: 0},
+  26: {t: {bn: 'ওভারটাইম?', en: 'OVERTIME?'}, line: 1},
+  27: {t: {bn: 'বেতন কবে?', en: 'WHEN IS PAYDAY?'}, line: 0},
+  28: {t: {bn: 'আজ অসুস্থ', en: "I'M SICK TODAY"}, line: 0},
+  29: {t: {bn: 'কাজ শেষ!', en: 'JOB DONE!'}, line: 0},
+  30: {t: {bn: 'ছুটি চাই!', en: 'I NEED A DAY OFF'}, line: 0},
 };
 const UI = {
   bn: {season: (d: Dialog) => `সিজন ${BNUM(d.season.n)} · ${d.season.name.bn}`, ep: (n: number) => `পর্ব ${BNUM(n)}`, how: 'শোনো → মানে বোঝো → নিজে বলো'},
@@ -69,7 +79,12 @@ const Checker: React.FC<{w: number; h: number}> = ({w, h}) => {
     </div>
   );
 };
-const TopDeco: React.FC<{d: Dialog; w: number; h: number}> = ({d, w, h}) => (d.season.n === 2 ? <Checker w={w} h={h} /> : <Awning w={w} h={h} />);
+// worksite hazard tape along the top edge
+const Hazard: React.FC<{w: number; h: number}> = ({w, h}) => (
+  <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, background: 'repeating-linear-gradient(-45deg, #facc15 0 ' + h * 0.7 + 'px, #111827 ' + h * 0.7 + 'px ' + h * 1.4 + 'px)', boxShadow: '0 6px 14px rgba(0,0,0,0.25)'}} />
+);
+const TopDeco: React.FC<{d: Dialog; w: number; h: number}> = ({d, w, h}) =>
+  d.season.n === 3 ? <Hazard w={w} h={h} /> : d.season.n === 2 ? <Checker w={w} h={h} /> : <Awning w={w} h={h} />;
 const Brand: React.FC<{size: number}> = ({size}) => (
   <div style={{display: 'flex', alignItems: 'center', gap: size * 0.22}}>
     <div style={{borderRadius: size * 0.3, boxShadow: '0 6px 18px rgba(0,0,0,0.25)'}}>

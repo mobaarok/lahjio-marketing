@@ -12,9 +12,10 @@ import path from 'node:path';
 
 // slugs come from src/videos/dialogs.ts (season 1 = ids 1–10, season 2 = 11–20, ...)
 const SLUGS = {1: 'shop-water', 2: 'shop-cheaper', 3: 'shop-out-of-stock', 4: 'shop-pay-by-card', 5: 'shop-where-is-it', 6: 'shop-by-the-kilo', 7: 'shop-no-change', 8: 'shop-expired', 9: 'shop-phone-credit', 10: 'shop-opening-hours',
-  11: 'taxi-where-to', 12: 'taxi-directions', 13: 'taxi-cant-find-you', 14: 'taxi-slow-down', 15: 'taxi-fix-the-fare', 16: 'taxi-traffic', 17: 'taxi-wait-for-me', 18: 'taxi-ac-please', 19: 'taxi-cash-or-card', 20: 'taxi-forgot-phone'};
+  11: 'taxi-where-to', 12: 'taxi-directions', 13: 'taxi-cant-find-you', 14: 'taxi-slow-down', 15: 'taxi-fix-the-fare', 16: 'taxi-traffic', 17: 'taxi-wait-for-me', 18: 'taxi-ac-please', 19: 'taxi-cash-or-card', 20: 'taxi-forgot-phone',
+  21: 'work-start-time', 22: 'work-say-again', 23: 'work-ask-tool', 24: 'work-too-hot', 25: 'work-prayer-time', 26: 'work-overtime', 27: 'work-salary', 28: 'work-sick-leave', 29: 'work-job-done', 30: 'work-day-off'};
 // one folder per season (ids 1–10 = season 1, 11–20 = season 2, ...)
-const SEASONS = {1: 'shop', 2: 'taxi', 3: 'hospital', 4: 'jawazat', 5: 'bank', 6: 'restaurant', 7: 'worksite'};
+const SEASONS = {1: 'shop', 2: 'taxi', 3: 'worksite', 4: 'bank', 5: 'hospital', 6: 'jawazat', 7: 'restaurant'};
 const seasonDir = (id) => { const n = Math.ceil(id / 10); return `season-${n}-${SEASONS[n]}`; };
 // optional: --lang=EN or --lang=BN to render one language only
 const args = process.argv.slice(2);

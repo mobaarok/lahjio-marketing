@@ -275,7 +275,7 @@ const Stage: React.FC<{d: Dialog; lang: Lang; T: TL}> = ({d, lang, T}) => {
       {round ? <RoundPill idx={rIdx} lf={lf} dur={round.dur} lang={lang} y={L.pillY * H} x={wide ? L.avX * W : W / 2} /> : null}
 
       {/* chat */}
-      {round ? <Chat d={d} lang={lang} r={rIdx} evs={round.evs} lf={lf} dur={round.dur} box={{l: L.chatL * W, r: L.chatR * W, t: L.chatT * H}} k={L.k} /> : null}
+      {round ? <Chat d={d} lang={lang} r={rIdx} evs={round.evs} lf={lf} dur={round.dur} box={{l: L.chatL * W, r: L.chatR * W, t: L.chatT * H}} k={L.k * (Math.max(...d.lines.map((l) => l.tr[lang].length)) > 30 ? 0.9 : 1)} /> : null}
 
       {f >= T.outro.from ? <Outro lang={lang} local={f - T.outro.from} /> : null}
     </AbsoluteFill>

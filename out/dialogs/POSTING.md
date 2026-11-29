@@ -1,4 +1,4 @@
-# Survival Saudi Arabic (Season 1: At the shop · Season 2: Taxi / Uber): posting notes
+# Survival Saudi Arabic (Season 1: At the shop · Season 2: Taxi / Uber · Season 3: At work): posting notes
 
 Where each episode goes (YouTube vs app-only): see `GUIDELINE.md`. Episode 1 was first posted as "Mini dialogue #1"; it has been re-rendered as Season 1 · Episode 1.
 
@@ -634,3 +634,320 @@ Comment which line you could say 👇
 Full series in the Lahjio app 👉 lahjio.com
 
 #SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia
+
+
+---
+
+# Season 3: At work / boss (ids 21–30)
+
+Each episode folder has 2 files per language: `TikTok-Reels-Shorts_9x16.mp4` and `YouTube-Facebook_16x9.mp4`. Each video opens with its thumbnail, and the same image is embedded as the cover art.
+
+
+## S3 · Ep 1: When does work start? Ask your boss! (`dialog-21-work-start-time`) 📱 app/website only
+
+### Bangla
+কাজ কখন শুরু? বসকে জিজ্ঞেস করো! 🏗️
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+ইয়া মুদীর, মিতা নিবদা বুকরা? (يا مدير، متى نبدا بكرة؟) = বস, কাল কখন শুরু করব?
+আস-সাআ সিত্ত আস-সুবহ (الساعة ست الصبح) = সকাল ছয়টায়
+ওয়া আখাল্লিস মিতা? (وأخلص متى؟) = আর কখন শেষ করব?
+আস-সাআ সিনতেইন আয-যুহর (الساعة ثنتين الظهر) = দুপুর দুইটায়
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #কাজ #Lahjio #SaudiArabic
+
+### English
+When does work start? Ask your boss! 🏗️
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+ya mudeer, mita nibda bukra? (يا مدير، متى نبدا بكرة؟) = Boss, when do we start tomorrow?
+as-saa'a sitt as-subh (الساعة ست الصبح) = At six in the morning
+w akhallis mita? (وأخلص متى؟) = And when do I finish?
+as-saa'a thintain ad-dhuhr (الساعة ثنتين الظهر) = At two in the afternoon
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #WorkArabic #Lahjio #SaudiArabia
+
+
+## S3 · Ep 2: Didn't understand your boss? Say this. (`dialog-22-work-say-again`) ▶️ YouTube + social + app
+
+### Bangla
+বসের কথা বোঝোনি? এটা বলো। 🏗️
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+ওয়াদ্দ হাল-কারতূন হিনাক (ودّ هالكرتون هناك) = এই কার্টনটা ওখানে নিয়ে যাও
+মা ফিহিমত, ঈদ লাও সামাহত (ما فهمت، عيد لو سمحت) = বুঝিনি, আবার বলুন প্লিজ
+হাযা আল-কারতূন, হুত্তাহ হিনাক (هذا الكرتون، حطه هناك) = এই কার্টনটা, ওখানে রাখো
+আবশির, ফিহিমত (أبشر، فهمت) = ঠিক আছে, বুঝেছি
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #কাজ #Lahjio #SaudiArabic
+
+### English
+Didn't understand your boss? Say this. 🏗️
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+wadd hal-kartoon hnaak (ودّ هالكرتون هناك) = Take this box over there
+ma fihimt, 'eed law samaht (ما فهمت، عيد لو سمحت) = I didn't get it, say it again please
+hatha al-kartoon, huttah hnaak (هذا الكرتون، حطه هناك) = This box, put it there
+abshir, fihimt (أبشر، فهمت) = Sure, I got it
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #WorkArabic #Lahjio #SaudiArabia
+
+
+## S3 · Ep 3: How do you ask for a tool? (`dialog-23-work-ask-tool`) 📱 app/website only
+
+### Bangla
+কাজের যন্ত্র চাইবে কীভাবে? 🏗️
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+আতনী আল-মাফাক্ক লাও সামাহত (عطني المفك لو سمحت) = স্ক্রু-ড্রাইভারটা দিন প্লিজ
+হাযা হু, খুয (هذا هو، خذ) = এই যে, নাও
+ওয়া আবগা আশ-শারীত বাআদ (وأبغى الشريط بعد) = টেপটাও লাগবে
+আশ-শারীত ফিস-সাইয়ারা (الشريط في السيارة) = টেপ গাড়িতে আছে
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #কাজ #Lahjio #SaudiArabic
+
+### English
+How do you ask for a tool? 🏗️
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+'atni al-mafakk law samaht (عطني المفك لو سمحت) = Give me the screwdriver, please
+hatha hu, khudh (هذا هو، خذ) = Here it is, take it
+w abgha ash-shareet ba'ad (وأبغى الشريط بعد) = I need the tape too
+ash-shareet fis-sayyaara (الشريط في السيارة) = The tape is in the car
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #WorkArabic #Lahjio #SaudiArabia
+
+
+## S3 · Ep 4: Too hot to work? Tell your boss. (`dialog-24-work-too-hot`) 📱 app/website only
+
+### Bangla
+খুব গরম? বসকে এভাবে বলো। 🏗️
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+আল-জাও হার মাররা ইয়া মুদীর (الجو حار مرة يا مدير) = বস, খুব গরম
+ইরতাহ শুওয়াই ফিয-যিল্ল (ارتاح شوي في الظل) = ছায়ায় একটু বিশ্রাম নাও
+আবগা মোয়া বারদা (أبغى موية باردة) = ঠান্ডা পানি চাই
+আল-মোয়া ফিস-সাল্লাজা (الموية في الثلاجة) = পানি ফ্রিজে আছে
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #কাজ #Lahjio #SaudiArabic
+
+### English
+Too hot to work? Tell your boss. 🏗️
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+al-jaw haar marra ya mudeer (الجو حار مرة يا مدير) = It's really hot, boss
+irtaah shway fi ad-dhill (ارتاح شوي في الظل) = Rest a bit in the shade
+abgha moya baarda (أبغى موية باردة) = I want cold water
+al-moya fith-thallaaja (الموية في الثلاجة) = The water is in the fridge
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #WorkArabic #Lahjio #SaudiArabia
+
+
+## S3 · Ep 5: Prayer time! What do you tell your boss? (`dialog-25-work-prayer-time`) ▶️ YouTube + social + app
+
+### Bangla
+নামাজের সময়! বসকে কী বলবে? 🏗️
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+আযযান আল-আসর, আরূহ আসাল্লি? (أذّن العصر، أروح أصلي؟) = আসরের আজান হয়েছে, নামাজে যাব?
+ঈহ, রূহ (إيه، روح) = হ্যাঁ, যাও
+আশর দাগায়েগ ওয়া আরজা (عشر دقايق وأرجع) = দশ মিনিটে ফিরে আসব
+তামাম, লা তিতআখখার (تمام، لا تتأخر) = ঠিক আছে, দেরি কোরো না
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #কাজ #Lahjio #SaudiArabic
+
+### English
+Prayer time! What do you tell your boss? 🏗️
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+adhdhan al-'asr, arooh asalli? (أذّن العصر، أروح أصلي؟) = Asr adhan is on, can I go pray?
+eeh, rooh (إيه، روح) = Yes, go
+'ashr dagaayig w arja' (عشر دقايق وأرجع) = I'll be back in ten minutes
+tamam, la tit'akhkhar (تمام، لا تتأخر) = OK, don't be late
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #WorkArabic #Lahjio #SaudiArabia
+
+
+## S3 · Ep 6: The boss wants overtime! What do you say? (`dialog-26-work-overtime`) 📱 app/website only
+
+### Bangla
+বস ওভারটাইম করতে বলছে! কী বলবে? 🏗️
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+নাবগাক তিজলিস সাআতেইন যিয়াদা আল-ইয়োম (نبغاك تجلس ساعتين زيادة اليوم) = আজ দুই ঘণ্টা বেশি থাকতে হবে
+ফীহ ইদাফি? (فيه إضافي؟) = ওভারটাইমের টাকা দেবেন?
+ঈহ, আস-সাআ বি-ইশরীন (إيه، الساعة بعشرين) = হ্যাঁ, ঘণ্টায় বিশ রিয়াল
+খালাস, তামাম (خلاص، تمام) = আচ্ছা, ঠিক আছে
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #কাজ #Lahjio #SaudiArabic
+
+### English
+The boss wants overtime! What do you say? 🏗️
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+nabghaak tijlis saa'atain ziyaada al-yoom (نبغاك تجلس ساعتين زيادة اليوم) = We need you two extra hours today
+feeh idaafi? (فيه إضافي؟) = Is it paid as overtime?
+eeh, as-saa'a b-'ishreen (إيه، الساعة بعشرين) = Yes, twenty an hour
+khalas, tamam (خلاص، تمام) = Fine, OK
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #WorkArabic #Lahjio #SaudiArabia
+
+
+## S3 · Ep 7: When is payday? Ask in Arabic! (`dialog-27-work-salary`) ▶️ YouTube + social + app
+
+### Bangla
+বেতন কবে? আরবিতে জিজ্ঞেস করো! 🏗️
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+ইয়া মুদীর, মিতা ইয়িনযিল আর-রাতিব? (يا مدير، متى ينزل الراتب؟) = বস, বেতন কবে আসবে?
+আখির আশ-শাহার ইনশাআল্লাহ (آخر الشهر إن شاء الله) = ইনশাআল্লাহ মাসের শেষে
+আশ-শাহার ইল্লি ফাত মা নিযাল (الشهر اللي فات ما نزل) = গত মাসেরটা আসেনি
+আবশির, বাকাল্লিম আল-মুহাসিব (أبشر، بكلم المحاسب) = চিন্তা কোরো না, হিসাবরক্ষককে বলব
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #কাজ #Lahjio #SaudiArabic
+
+### English
+When is payday? Ask in Arabic! 🏗️
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+ya mudeer, mita yinzil ar-raatib? (يا مدير، متى ينزل الراتب؟) = Boss, when does the salary come?
+aakhir ash-shahar inshallah (آخر الشهر إن شاء الله) = End of the month, inshallah
+ash-shahar illi faat ma nizal (الشهر اللي فات ما نزل) = Last month's didn't come
+abshir, bakallim al-muhaasib (أبشر، بكلم المحاسب) = Don't worry, I'll tell the accountant
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #WorkArabic #Lahjio #SaudiArabia
+
+
+## S3 · Ep 8: Feeling sick? Here's how to ask for leave. (`dialog-28-work-sick-leave`) 📱 app/website only
+
+### Bangla
+অসুস্থ? ছুটি চাইবে কীভাবে? 🏗️
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+আনা তা'বান আল-ইয়োম, রাসি ইআওয়িরনি (أنا تعبان اليوم، راسي يعورني) = আজ অসুস্থ, মাথা ব্যথা করছে
+রূহ আল-মুস্তাওসাফ (روح المستوصف) = ক্লিনিকে যাও
+আবগা ইজাযা ইয়োমেইন (أبغى إجازة يومين) = দুই দিনের ছুটি চাই
+জীব তাগরীর মিন আদ-দাকতূর (جيب تقرير من الدكتور) = ডাক্তারের রিপোর্ট আনো
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #কাজ #Lahjio #SaudiArabic
+
+### English
+Feeling sick? Here's how to ask for leave. 🏗️
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+ana ta'baan al-yoom, raasi y'awwirni (أنا تعبان اليوم، راسي يعورني) = I'm sick today, my head hurts
+rooh al-mustawsaf (روح المستوصف) = Go to the clinic
+abgha ijaaza yomain (أبغى إجازة يومين) = I want two days off
+jeeb tagreer min ad-daktoor (جيب تقرير من الدكتور) = Bring a doctor's report
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #WorkArabic #Lahjio #SaudiArabia
+
+
+## S3 · Ep 9: Work done! Tell your boss like this. (`dialog-29-work-job-done`) 📱 app/website only
+
+### Bangla
+কাজ শেষ! বসকে এভাবে বলো। 🏗️
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+খাল্লাসত আশ-শুগল ইয়া মুদীর (خلصت الشغل يا مدير) = বস, কাজ শেষ করেছি
+কুল্লাহ? (كله؟) = সবটা?
+ঈহ, তাআল শূফ (إيه، تعال شوف) = হ্যাঁ, এসে দেখুন
+যেইন, ইয়াতীক আল-আফিয়া (زين، يعطيك العافية) = ভালো, ধন্যবাদ
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #কাজ #Lahjio #SaudiArabic
+
+### English
+Work done! Tell your boss like this. 🏗️
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+khallast ash-shughl ya mudeer (خلصت الشغل يا مدير) = Boss, I've finished the work
+kullah? (كله؟) = All of it?
+eeh, ta'aal shoof (إيه، تعال شوف) = Yes, come and see
+zain, ya'teek al-'aafya (زين، يعطيك العافية) = Good, well done
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #WorkArabic #Lahjio #SaudiArabia
+
+
+## S3 · Ep 10: Need a day off? Say it in Arabic. (`dialog-30-work-day-off`) 📱 app/website only
+
+### Bangla
+ছুটি দরকার? আরবিতে বলো। 🏗️
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+আবগা ইজাযা ইয়োম আল-খামীস (أبغى إجازة يوم الخميس) = বৃহস্পতিবার ছুটি চাই
+লেশ? ওয়েশ ইন্দাক? (ليش؟ وش عندك؟) = কেন? কী কাজ আছে?
+ইন্দি মাওইদ ফিল-জাওয়াযাত (عندي موعد في الجوازات) = জাওয়াযাতে অ্যাপয়েন্টমেন্ট আছে
+তাইয়েব, মা আলেইহ (طيب، ما عليه) = আচ্ছা, সমস্যা নেই
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #কাজ #Lahjio #SaudiArabic
+
+### English
+Need a day off? Say it in Arabic. 🏗️
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+abgha ijaaza yoom al-khamees (أبغى إجازة يوم الخميس) = I want Thursday off
+laish? wesh 'indak? (ليش؟ وش عندك؟) = Why? What's up?
+'indi maw'id fil-jawazaat (عندي موعد في الجوازات) = I have an appointment at Jawazat
+tayyib, ma 'alaih (طيب، ما عليه) = OK, no problem
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #WorkArabic #Lahjio #SaudiArabia

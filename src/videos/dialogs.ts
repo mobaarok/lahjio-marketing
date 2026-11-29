@@ -9,7 +9,7 @@
 
 type T2 = {bn: string; en: string};
 export type Line = {who: 'them' | 'you'; ar: string; tr: T2; mean: T2; audio: string; sec: number; rep: {src: T2; sec: {bn: number; en: number}}};
-export type Kind = 'saudi' | 'shop' | 'worker' | 'driver';
+export type Kind = 'saudi' | 'shop' | 'worker' | 'driver' | 'builder';
 export type Dialog = {
   id: number;
   slug: string;
@@ -60,6 +60,14 @@ const AS_PASSENGER = {
   you: {bn: 'তুমি · যাত্রী', en: 'You · passenger'},
   themKind: 'saudi' as Kind,
   youKind: 'worker' as Kind,
+};
+const S3 = {n: 3, name: {bn: 'কাজের জায়গায়', en: 'At work'}};
+// you = worker (hard hat + hi-vis vest), Saudi = boss
+const AS_WORKER = {
+  them: {bn: 'সৌদি বস', en: 'Saudi boss'},
+  you: {bn: 'তুমি · কর্মী', en: 'You · worker'},
+  themKind: 'saudi' as Kind,
+  youKind: 'builder' as Kind,
 };
 // you = customer, Saudi = shopkeeper
 const AS_CUSTOMER = {
@@ -289,6 +297,117 @@ export const DIALOGS: Dialog[] = [
       ['them', 'وين نزلت؟', 'ওয়েন নিযালত?', 'wein nizalt?', 'কোথায় নেমেছিলেন?', 'Where did you get out?', 1.12, 1.04, 1.12],
       ['you', 'عند البقالة', 'ইন্দ আল-বাগালা', "'ind al-bagaala", 'মুদি দোকানের সামনে', 'At the grocery shop', 1.44, 1.36, 1.52],
       ['them', 'طيب، جاي الحين', 'তাইয়েব, জাই আল-হীন', 'tayyib, jaay al-heen', 'আচ্ছা, এখনই আসছি', 'OK, coming now', 1.6, 1.52, 1.76],
+    ]),
+  },
+  // ───────── Season 3: At work / boss (ids 21–30). Everyday Saudi dialect, not MSA ─────────
+  {
+    id: 21, slug: 'work-start-time', season: S3, ep: 1, ...AS_WORKER,
+    hook: {bn: 'কাজ কখন শুরু? বসকে জিজ্ঞেস করো!', en: 'When does work start? Ask your boss!'},
+    hookSec: {bn: 2.48, en: 2.64},
+    lines: mk(21, [
+      ['you', 'يا مدير، متى نبدا بكرة؟', 'ইয়া মুদীর, মিতা নিবদা বুকরা?', 'ya mudeer, mita nibda bukra?', 'বস, কাল কখন শুরু করব?', 'Boss, when do we start tomorrow?', 2.16, 2.08, 2.32],
+      ['them', 'الساعة ست الصبح', 'আস-সাআ সিত্ত আস-সুবহ', "as-saa'a sitt as-subh", 'সকাল ছয়টায়', 'At six in the morning', 1.84, 1.76, 2.08],
+      ['you', 'وأخلص متى؟', 'ওয়া আখাল্লিস মিতা?', 'w akhallis mita?', 'আর কখন শেষ করব?', 'And when do I finish?', 1.36, 1.36, 1.6],
+      ['them', 'الساعة ثنتين الظهر', 'আস-সাআ সিনতেইন আয-যুহর', "as-saa'a thintain ad-dhuhr", 'দুপুর দুইটায়', 'At two in the afternoon', 1.68, 1.92, 2.72],
+    ]),
+  },
+  {
+    id: 22, slug: 'work-say-again', season: S3, ep: 2, ...AS_WORKER,
+    hook: {bn: 'বসের কথা বোঝোনি? এটা বলো।', en: "Didn't understand your boss? Say this."},
+    hookSec: {bn: 2.24, en: 2.88},
+    lines: mk(22, [
+      ['them', 'ودّ هالكرتون هناك', 'ওয়াদ্দ হাল-কারতূন হিনাক', 'wadd hal-kartoon hnaak', 'এই কার্টনটা ওখানে নিয়ে যাও', 'Take this box over there', 1.6, 1.44, 1.92],
+      ['you', 'ما فهمت، عيد لو سمحت', 'মা ফিহিমত, ঈদ লাও সামাহত', "ma fihimt, 'eed law samaht", 'বুঝিনি, আবার বলুন প্লিজ', "I didn't get it, say it again please", 2.4, 2.4, 2.56],
+      ['them', 'هذا الكرتون، حطه هناك', 'হাযা আল-কারতূন, হুত্তাহ হিনাক', 'hatha al-kartoon, huttah hnaak', 'এই কার্টনটা, ওখানে রাখো', 'This box, put it there', 2.0, 2.08, 2.32],
+      ['you', 'أبشر، فهمت', 'আবশির, ফিহিমত', 'abshir, fihimt', 'ঠিক আছে, বুঝেছি', 'Sure, I got it', 1.6, 1.6, 1.84],
+    ]),
+  },
+  {
+    id: 23, slug: 'work-ask-tool', season: S3, ep: 3, ...AS_WORKER,
+    hook: {bn: 'কাজের যন্ত্র চাইবে কীভাবে?', en: 'How do you ask for a tool?'},
+    hookSec: {bn: 2.0, en: 1.92},
+    lines: mk(23, [
+      ['you', 'عطني المفك لو سمحت', 'আতনী আল-মাফাক্ক লাও সামাহত', "'atni al-mafakk law samaht", 'স্ক্রু-ড্রাইভারটা দিন প্লিজ', 'Give me the screwdriver, please', 1.76, 1.6, 1.76],
+      ['them', 'هذا هو، خذ', 'হাযা হু, খুয', 'hatha hu, khudh', 'এই যে, নাও', 'Here it is, take it', 1.44, 1.52, 1.92],
+      ['you', 'وأبغى الشريط بعد', 'ওয়া আবগা আশ-শারীত বাআদ', "w abgha ash-shareet ba'ad", 'টেপটাও লাগবে', 'I need the tape too', 1.36, 1.44, 1.52],
+      ['them', 'الشريط في السيارة', 'আশ-শারীত ফিস-সাইয়ারা', 'ash-shareet fis-sayyaara', 'টেপ গাড়িতে আছে', 'The tape is in the car', 1.6, 1.76, 1.76],
+    ]),
+  },
+  {
+    id: 24, slug: 'work-too-hot', season: S3, ep: 4, ...AS_WORKER,
+    hook: {bn: 'খুব গরম? বসকে এভাবে বলো।', en: 'Too hot to work? Tell your boss.'},
+    hookSec: {bn: 2.64, en: 2.56},
+    lines: mk(24, [
+      ['you', 'الجو حار مرة يا مدير', 'আল-জাও হার মাররা ইয়া মুদীর', 'al-jaw haar marra ya mudeer', 'বস, খুব গরম', "It's really hot, boss", 2.24, 2.0, 2.24],
+      ['them', 'ارتاح شوي في الظل', 'ইরতাহ শুওয়াই ফিয-যিল্ল', 'irtaah shway fi ad-dhill', 'ছায়ায় একটু বিশ্রাম নাও', 'Rest a bit in the shade', 1.52, 1.52, 1.76],
+      ['you', 'أبغى موية باردة', 'আবগা মোয়া বারদা', 'abgha moya baarda', 'ঠান্ডা পানি চাই', 'I want cold water', 1.6, 1.52, 1.68],
+      ['them', 'الموية في الثلاجة', 'আল-মোয়া ফিস-সাল্লাজা', 'al-moya fith-thallaaja', 'পানি ফ্রিজে আছে', 'The water is in the fridge', 1.6, 1.44, 1.6],
+    ]),
+  },
+  {
+    id: 25, slug: 'work-prayer-time', season: S3, ep: 5, ...AS_WORKER,
+    hook: {bn: 'নামাজের সময়! বসকে কী বলবে?', en: 'Prayer time! What do you tell your boss?'},
+    hookSec: {bn: 2.4, en: 3.04},
+    lines: mk(25, [
+      ['you', 'أذّن العصر، أروح أصلي؟', 'আযযান আল-আসর, আরূহ আসাল্লি?', "adhdhan al-'asr, arooh asalli?", 'আসরের আজান হয়েছে, নামাজে যাব?', 'Asr adhan is on, can I go pray?', 2.24, 2.48, 2.72],
+      ['them', 'إيه، روح', 'ঈহ, রূহ', 'eeh, rooh', 'হ্যাঁ, যাও', 'Yes, go', 1.28, 1.28, 1.52],
+      ['you', 'عشر دقايق وأرجع', 'আশর দাগায়েগ ওয়া আরজা', "'ashr dagaayig w arja'", 'দশ মিনিটে ফিরে আসব', "I'll be back in ten minutes", 1.68, 1.68, 1.92],
+      ['them', 'تمام، لا تتأخر', 'তামাম, লা তিতআখখার', "tamam, la tit'akhkhar", 'ঠিক আছে, দেরি কোরো না', "OK, don't be late", 1.68, 1.76, 2.0],
+    ]),
+  },
+  {
+    id: 26, slug: 'work-overtime', season: S3, ep: 6, ...AS_WORKER,
+    hook: {bn: 'বস ওভারটাইম করতে বলছে! কী বলবে?', en: 'The boss wants overtime! What do you say?'},
+    hookSec: {bn: 3.04, en: 2.8},
+    lines: mk(26, [
+      ['them', 'نبغاك تجلس ساعتين زيادة اليوم', 'নাবগাক তিজলিস সাআতেইন যিয়াদা আল-ইয়োম', "nabghaak tijlis saa'atain ziyaada al-yoom", 'আজ দুই ঘণ্টা বেশি থাকতে হবে', 'We need you two extra hours today', 2.4, 2.56, 2.72],
+      ['you', 'فيه إضافي؟', 'ফীহ ইদাফি?', 'feeh idaafi?', 'ওভারটাইমের টাকা দেবেন?', 'Is it paid as overtime?', 1.52, 1.28, 1.52],
+      ['them', 'إيه، الساعة بعشرين', 'ঈহ, আস-সাআ বি-ইশরীন', "eeh, as-saa'a b-'ishreen", 'হ্যাঁ, ঘণ্টায় বিশ রিয়াল', 'Yes, twenty an hour', 1.84, 2.0, 2.08],
+      ['you', 'خلاص، تمام', 'খালাস, তামাম', 'khalas, tamam', 'আচ্ছা, ঠিক আছে', 'Fine, OK', 1.52, 1.52, 1.76],
+    ]),
+  },
+  {
+    id: 27, slug: 'work-salary', season: S3, ep: 7, ...AS_WORKER,
+    hook: {bn: 'বেতন কবে? আরবিতে জিজ্ঞেস করো!', en: 'When is payday? Ask in Arabic!'},
+    hookSec: {bn: 2.48, en: 2.56},
+    lines: mk(27, [
+      ['you', 'يا مدير، متى ينزل الراتب؟', 'ইয়া মুদীর, মিতা ইয়িনযিল আর-রাতিব?', 'ya mudeer, mita yinzil ar-raatib?', 'বস, বেতন কবে আসবে?', 'Boss, when does the salary come?', 2.32, 2.32, 2.56],
+      ['them', 'آخر الشهر إن شاء الله', 'আখির আশ-শাহার ইনশাআল্লাহ', 'aakhir ash-shahar inshallah', 'ইনশাআল্লাহ মাসের শেষে', 'End of the month, inshallah', 1.68, 1.84, 1.92],
+      ['you', 'الشهر اللي فات ما نزل', 'আশ-শাহার ইল্লি ফাত মা নিযাল', 'ash-shahar illi faat ma nizal', 'গত মাসেরটা আসেনি', "Last month's didn't come", 2.08, 1.68, 1.84],
+      ['them', 'أبشر، بكلم المحاسب', 'আবশির, বাকাল্লিম আল-মুহাসিব', 'abshir, bakallim al-muhaasib', 'চিন্তা কোরো না, হিসাবরক্ষককে বলব', "Don't worry, I'll tell the accountant", 2.0, 2.0, 2.24],
+    ]),
+  },
+  {
+    id: 28, slug: 'work-sick-leave', season: S3, ep: 8, ...AS_WORKER,
+    hook: {bn: 'অসুস্থ? ছুটি চাইবে কীভাবে?', en: "Feeling sick? Here's how to ask for leave."},
+    hookSec: {bn: 2.32, en: 3.04},
+    lines: mk(28, [
+      ['you', 'أنا تعبان اليوم، راسي يعورني', 'আনা তা\'বান আল-ইয়োম, রাসি ইআওয়িরনি', "ana ta'baan al-yoom, raasi y'awwirni", 'আজ অসুস্থ, মাথা ব্যথা করছে', "I'm sick today, my head hurts", 2.88, 2.88, 2.96],
+      ['them', 'روح المستوصف', 'রূহ আল-মুস্তাওসাফ', 'rooh al-mustawsaf', 'ক্লিনিকে যাও', 'Go to the clinic', 1.36, 1.44, 1.6],
+      ['you', 'أبغى إجازة يومين', 'আবগা ইজাযা ইয়োমেইন', 'abgha ijaaza yomain', 'দুই দিনের ছুটি চাই', 'I want two days off', 1.68, 1.6, 1.76],
+      ['them', 'جيب تقرير من الدكتور', 'জীব তাগরীর মিন আদ-দাকতূর', 'jeeb tagreer min ad-daktoor', 'ডাক্তারের রিপোর্ট আনো', "Bring a doctor's report", 1.6, 1.76, 2.0],
+    ]),
+  },
+  {
+    id: 29, slug: 'work-job-done', season: S3, ep: 9, ...AS_WORKER,
+    hook: {bn: 'কাজ শেষ! বসকে এভাবে বলো।', en: 'Work done! Tell your boss like this.'},
+    hookSec: {bn: 2.64, en: 2.88},
+    lines: mk(29, [
+      ['you', 'خلصت الشغل يا مدير', 'খাল্লাসত আশ-শুগল ইয়া মুদীর', 'khallast ash-shughl ya mudeer', 'বস, কাজ শেষ করেছি', "Boss, I've finished the work", 1.6, 1.52, 1.68],
+      ['them', 'كله؟', 'কুল্লাহ?', 'kullah?', 'সবটা?', 'All of it?', 0.8, 0.8, 0.88],
+      ['you', 'إيه، تعال شوف', 'ঈহ, তাআল শূফ', "eeh, ta'aal shoof", 'হ্যাঁ, এসে দেখুন', 'Yes, come and see', 1.44, 1.52, 1.44],
+      ['them', 'زين، يعطيك العافية', 'যেইন, ইয়াতীক আল-আফিয়া', "zain, ya'teek al-'aafya", 'ভালো, ধন্যবাদ', 'Good, well done', 1.84, 1.92, 2.16],
+    ]),
+  },
+  {
+    id: 30, slug: 'work-day-off', season: S3, ep: 10, ...AS_WORKER,
+    hook: {bn: 'ছুটি দরকার? আরবিতে বলো।', en: 'Need a day off? Say it in Arabic.'},
+    hookSec: {bn: 2.08, en: 2.48},
+    lines: mk(30, [
+      ['you', 'أبغى إجازة يوم الخميس', 'আবগা ইজাযা ইয়োম আল-খামীস', 'abgha ijaaza yoom al-khamees', 'বৃহস্পতিবার ছুটি চাই', 'I want Thursday off', 1.84, 2.0, 2.32],
+      ['them', 'ليش؟ وش عندك؟', 'লেশ? ওয়েশ ইন্দাক?', "laish? wesh 'indak?", 'কেন? কী কাজ আছে?', "Why? What's up?", 1.68, 1.6, 1.84],
+      ['you', 'عندي موعد في الجوازات', 'ইন্দি মাওইদ ফিল-জাওয়াযাত', "'indi maw'id fil-jawazaat", 'জাওয়াযাতে অ্যাপয়েন্টমেন্ট আছে', 'I have an appointment at Jawazat', 1.76, 1.76, 2.24],
+      ['them', 'طيب، ما عليه', 'তাইয়েব, মা আলেইহ', "tayyib, ma 'alaih", 'আচ্ছা, সমস্যা নেই', 'OK, no problem', 1.44, 1.6, 1.6],
     ]),
   },
 ];

@@ -16,13 +16,13 @@ YouTube and social media bring new learners in. The app keeps them by giving the
 |---|---|---|
 | 1 | 🛒 At the shop | ✅ Episodes 1–10 made |
 | 2 | 🚕 Taxi / Uber | ✅ Episodes 11–20 made |
-| 3 | 🏥 Hospital & pharmacy | |
-| 4 | 🛂 Jawazat, police & government | |
-| 5 | 🏦 Bank & money transfer | |
-| 6 | 🍽️ Restaurant (customer + worker) | |
-| 7 | 🏗️ Worksite & boss | |
+| 3 | 🏗️ Worksite & boss | ✅ Episodes 21–30 made |
+| 4 | 🏦 Bank & money transfer | next |
+| 5 | 🏥 Hospital & pharmacy | |
+| 6 | 🛂 Jawazat, police & government | |
+| 7 | 🍽️ Restaurant (customer + worker) | |
 
-Suggested order after Season 2: Worksite → Bank → Hospital → Jawazat → Restaurant.
+Seasons were renumbered on 2026-11-29 to follow the order they are made in (Worksite became Season 3).
 
 ---
 
@@ -60,6 +60,23 @@ In Season 2 the viewer is sometimes the **driver** (yellow checker cap) and some
 | 8 (18) | AC, please | driver | – | 📱 |
 | 9 (19) | Cash or card? | driver | – | 📱 |
 | 10 (20) | Forgot my phone | passenger | – | 📱 |
+
+## 2c. Where each episode goes (Season 3: At work / boss)
+
+The viewer is the worker (orange hard hat, hi-vis vest) talking to a Saudi boss. All lines are **everyday Saudi dialect**, not textbook Arabic (أبغى, وش, ليش, مرة, شوي, زين, عطني, جيب, ودّ, المستوصف, ثنتين).
+
+| Ep (id) | Topic | YouTube Shorts / Reels / TikTok | App + website |
+|---|---|---|---|
+| 1 (21) | When do we start? | – | 📱 |
+| 2 (22) | "I didn't understand, say it again" | ▶️ yes | 📱 |
+| 3 (23) | Asking for a tool | – | 📱 |
+| 4 (24) | It's too hot | – | 📱 |
+| 5 (25) | Prayer time | ▶️ yes | 📱 |
+| 6 (26) | Overtime | – | 📱 |
+| 7 (27) | When is payday? | ▶️ yes | 📱 |
+| 8 (28) | Sick leave | – | 📱 |
+| 9 (29) | Job done | – | 📱 |
+| 10 (30) | Asking for a day off | – | 📱 |
 
 ### Extra YouTube formats (from the same files)
 - **Season compilation (16:9, about 3–4 min):** after a season is finished, join the 3 public episodes and add a short "7 more conversations in the Lahjio app" card at the end.
@@ -111,4 +128,5 @@ Every episode has **only 2 files per language** in `out/dialogs/season-N-<name>/
 - **On-screen text:** the **transliteration is the big line** and the Arabic script is small, because most learners can't read Arabic.
 - Always make Bangla and English versions: **only 9:16 + 16:9, with music** (2 files per language). Every video starts with its thumbnail (no separate jpg files).
 - Keep dialogues to **4 short lines**. Avoid words that sound rude in Bangla (for example غالي).
-- Episode ids: Season 1 = 1–10, Season 2 = 11–20, and so on (`src/videos/dialogs.ts`).
+- Episode ids: Season 1 = 1–10, Season 2 = 11–20, Season 3 = 21–30, and so on (`src/videos/dialogs.ts`).
+- **Dialect check:** write every line the way Saudis talk every day, never MSA/book Arabic (أبغى not أريد, وش not ماذا, ليش not لماذا, مرة not جداً, عطني not أعطني).

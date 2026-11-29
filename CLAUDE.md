@@ -191,6 +191,10 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - **Season 2 "Taxi / Uber" (ids 11–20, made 2026-11-29):** viewer is the driver (new `driver` avatar: black cap with a yellow checker band,
   grey shirt) in 11, 16, 18, 19 and the passenger (`worker`) in the rest. ElevenLabs flow "Lahjio – Season 2 Taxi (ep 11–20)" `rdNup6xlWzjS0gXSuBAq`.
   YouTube picks: eps 1, 2, 5 (ids 11, 12, 15). Avatars now live in `src/videos/avatars.tsx` (re-exported from `Dialogue.tsx`).
+- **Season 3 "At work / boss" (ids 21–30, made 2026-11-29):** viewer = `builder` avatar (orange hard hat, hi-vis vest), Saudi = boss ("يا مدير").
+  Thumbnail top decoration = hazard tape. ElevenLabs flow "Lahjio – Season 3 Worksite (ep 21–30)" `KolO3cVifRPw7hvJ4r6j`. YouTube picks: eps 2, 5, 7.
+  **User rule: everyday Saudi dialect, not MSA** (أبغى/وش/ليش/مرة/شوي/زين/عطني/جيب/ودّ/المستوصف). Seasons renumbered: 3 worksite, 4 bank, 5 hospital, 6 jawazat, 7 restaurant.
+- Chat bubbles shrink to 90% when an episode has a transliteration longer than 30 characters (keeps the 4th bubble clear of the 9:16 bottom edge).
 - **Output rule (user, 2026-11-29): only 2 files per language**: `TikTok-Reels-Shorts_9x16.mp4` + `YouTube-Facebook_16x9.mp4` (both with music).
   No noMusic and no 4:5 for these. `render-dialog.mjs` deletes the old extra files.
 - **Every episode opens with its thumbnail**: `DLG_COVER` (20 frames) shows `SeasonReel` (portrait) / `SeasonYT` (16:9) from `src/thumbs/season.tsx`,

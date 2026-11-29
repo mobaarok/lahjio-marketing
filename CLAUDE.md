@@ -200,3 +200,13 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - **Every episode opens with its thumbnail**: `DLG_COVER` (20 frames) shows `SeasonReel` (portrait) / `SeasonYT` (16:9) from `src/thumbs/season.tsx`,
   then fades into the hook. `render-dialog.mjs` also embeds frame 0 as mp4 cover art (`attached_pic`). **No separate thumbnail jpg files**
   (season1 jpgs were removed). New seasons: add the titles to `EP` and a top decoration in `TopDeco` (shop = awning, taxi = checker band).
+
+## Upload package for Google Drive (user, 2026-11-29)
+- The user uploads to Drive **manually** and wants **original full-quality files only** (no compressed `drive/` copies) and only
+  `TikTok-Reels-Shorts_9x16.mp4` + `YouTube-Facebook_16x9.mp4` per video.
+- `node scripts/build-upload.mjs` builds `out/LAHJIO-UPLOAD/` (git-ignored; videos are hard links, no extra disk):
+  `{Bangla,English}/Day-NN_<title>/` = one folder per posting day (2 videos + that day's Instagram images + `CAPTION.txt`),
+  `Day-00_Profile-Setup`, `Milestones_…`, `App-Website-Only/Season-N_…/EpNN-…` (the 21 non-public season episodes),
+  plus `00-START-HERE.md` (copy of `UPLOAD-GUIDE.md`, the platform guide) and `01-POSTING-ORDER.md` (day-by-day checklist).
+- Order: day 1 promo + launch grid, days 2–10 daily phrases + week posts, 11 coming soon, 12 skit, 13 global, 14–22 the 9 public
+  season episodes (`PUBLIC_EPS`), days 23–51 Instagram "more posts". When new videos are made, add them to `videoDays()` and re-run.

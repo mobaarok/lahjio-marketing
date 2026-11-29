@@ -16,3 +16,4 @@ out/**/*.png
 Thumbs.db
 .vscode/
 .env
+out/LAHJIO-UPLOAD/

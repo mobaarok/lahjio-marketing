@@ -193,6 +193,13 @@ for (const lang of ['bn', 'en']) {
   }
   summary[lang] = rows;
 }
+// Facebook page + LinkedIn company page profile pictures and covers (scripts/render-social.mjs)
+{
+  const S = path.join(OUT, 'social');
+  const dst = path.join(PKG, 'Facebook-LinkedIn-Profile-Setup');
+  const walk = (d) => fs.readdirSync(d, {withFileTypes: true}).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  for (const f of walk(S)) link(f, path.join(dst, path.relative(S, f)));
+}
 // the guide + a full day-by-day checklist (same folder names in Bangla/ and English/)
 fs.copyFileSync('UPLOAD-GUIDE.md', path.join(PKG, '00-START-HERE.md'));
 const order = ['# Posting order: day by day checklist', '', 'One folder per day, same order in `Bangla/` and `English/`. Tick each box when posted.', '',

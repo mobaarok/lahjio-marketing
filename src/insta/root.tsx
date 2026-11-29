@@ -9,6 +9,7 @@ import {WEEK2} from './week2';
 import {MILESTONES, MORE} from './more';
 import {GridDay9, GridLaunch, GridWeek, HL, Profile} from './extras';
 import {Lang, LangProvider} from './kit';
+import {SOCIAL} from '../social/social';
 
 type S = {id: string; C: React.FC; w: number; h: number};
 const FOLDER: Record<Lang, string> = {bn: 'bangla', en: 'english'};
@@ -38,7 +39,20 @@ const stillsFor = (lang: Lang): S[] => {
   });
 };
 
-export const STILLS: S[] = [...stillsFor('bn'), ...stillsFor('en')];
+// Facebook page + LinkedIn company page covers (src/social/social.tsx): "social--<platform>--<lang>--<name>"
+const socialStills: S[] = SOCIAL.flatMap((x) =>
+  x.langs.map((lang) => {
+    const Inner = x.C;
+    const Wrapped: React.FC = () => (
+      <LangProvider value={lang}>
+        <Inner />
+      </LangProvider>
+    );
+    return {id: `social--${x.platform}--${FOLDER[lang]}--${x.name}`, C: Wrapped, w: x.w, h: x.h};
+  }),
+);
+
+export const STILLS: S[] = [...stillsFor('bn'), ...stillsFor('en'), ...socialStills];
 
 const Root: React.FC = () => (
   <>

@@ -9,6 +9,7 @@ Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Vid
 |---|---|---|---|
 | Promo #1 (app intro) | 9:16, 16:9, music + noMusic, thumbnails, Reel covers | `out/final/`, `out/thumbnails/` | Yes: "Lahjio Promo Videos" |
 | Android "coming soon" teaser | 9:16, 4:5, 16:9, noMusic | `out/coming-soon/` | Yes: "Lahjio Android App – Coming Soon" |
+| Facebook + LinkedIn profile pictures and covers (2026-11-29) | FB 1080² + 1640×924 BN/EN, LinkedIn 400² + 2256×382 EN | `out/social/` | Manual upload: `Facebook-LinkedIn-Profile-Setup/` |
 | "Now on Google Play" launch-day teaser (2026-11-29, ready, post when the app is live) | 9:16, 16:9 (cover first) | `out/now-on-play/` | Manual upload: `Launch-Day_Now-On-Google-Play_…` in `out/LAHJIO-UPLOAD` |
 | Learn Saudi Arabic in English (global, ~59 s, EN only) | 9:16, 16:9, music + noMusic, YouTube thumbnail + Reel cover | `out/global-english/`, `out/thumbnails/global-en*` | Yes: "Lahjio – Learn Saudi Arabic in English" (smaller copies; thumbnails added 2026-11-29) |
 | Learn Saudi Arabic in Bangla (global, ~59 s, BN only) | 9:16, 16:9, music + noMusic, YouTube thumbnail + Reel cover | `out/global-bangla/`, `out/thumbnails/global-bn*` | Yes: "Lahjio – Learn Saudi Arabic in Bangla" (smaller copies; thumbnails added 2026-11-29) |

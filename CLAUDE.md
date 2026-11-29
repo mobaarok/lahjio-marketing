@@ -180,6 +180,15 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - Feed 1080×1350; the grid crops to 3:4, so keep content in the centre ~1000px. Posts alternate green/light so the grid is a checkerboard: keep alternating for new posts.
 - Avoid emoji in images (use SVG icons). Watch Bengali double meanings (e.g. غالي "gali" reads as an insult).
 
+## Facebook page + LinkedIn company page images (made 2026-11-29)
+- Code `src/social/social.tsx` (registered in `src/insta/root.tsx`, ids `social--<platform>--<lang>--<name>`). Render: `node scripts/render-social.mjs`
+  → `out/social/` (+ `SETUP.md`, `previews/` with phone + computer views and the profile picture on top). Copied into the upload package as
+  `Facebook-LinkedIn-Profile-Setup/`.
+- Profile picture = the Instagram "J" mark (`Profile`): Facebook 1080², LinkedIn logo 400² (downscaled with ffmpeg).
+- Facebook cover **1640 × 924**: phones show all of it (640×360), computers the middle 1640×624 band → text stays in y 150–774,
+  lower-left kept empty for the profile picture. BN + EN versions. Phrase bubbles: transliteration big, Arabic small.
+- LinkedIn company cover **2256 × 382** (2× 1128×191), English only, text from x ≈ 600 (clear of the logo).
+
 ## "Survival Saudi Arabic" seasons (Season 1 "At the shop" made 2026-11-29)
 - Grew out of the Mini dialogue series: same engine (`src/videos/dialogs.ts` + `Dialogue.tsx`), 7 seasons × 10 episodes planned
   (shop, taxi, hospital, Jawazat, bank, restaurant, worksite). **Plan and what goes to YouTube vs app/web: `GUIDELINE.md`.**

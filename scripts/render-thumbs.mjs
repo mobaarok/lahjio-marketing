@@ -12,7 +12,7 @@ const comps = (await getCompositions(serveUrl, {browserExecutable})).filter((c) 
 fs.mkdirSync('out/thumbnails', {recursive: true});
 for (const composition of comps) {
   // season thumbnails go to their own folder: s1-ep02-bn -> season1/ep02-bn
-  const name = composition.id.replace(/^yt--/, '').replace(/^reel--(.*)$/, '$1-reel-cover').replace(/^s(d+)-/, 'season$1/');
+  const name = composition.id.replace(/^yt--/, '').replace(/^reel--(.*)$/, '$1-reel-cover').replace(/^s([0-9]+)-/, 'season$1/');
   for (const fmt of ['png', 'jpeg']) {
     const output = path.join('out/thumbnails', name + (fmt === 'png' ? '.png' : '.jpg'));
     fs.mkdirSync(path.dirname(output), {recursive: true});

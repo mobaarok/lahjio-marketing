@@ -154,7 +154,8 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 
 ## Thumbnails and Reel covers (2026-11-26)
 - `src/thumbs/root.tsx` (own entry): `yt--promo1-{en,bn}` (1280×720 YouTube) and `reel--promo1-{en,bn}` (1080×1920 Reel cover; key content inside y 240–1680 for the 3:4 grid crop).
-- Render: `node scripts/render-thumbs.mjs [filter]` → `out/thumbnails/*.jpg` (+ png). On Drive in "Lahjio Promo Videos" as `Thumbnail-YouTube-Bangla.jpg`, `ReelCover-{English,Bangla}.jpg`.
+- Render: `node scripts/render-thumbs.mjs [filter]` → `out/thumbnails/*.jpg` (+ png).
+- Season thumbnails: `src/thumbs/season.tsx` (`SEASON_THUMBS`, short titles + bubble line per episode in `EP`) → `out/thumbnails/season1/epNN-{bn,en}.jpg` (YouTube/app 1280×720) and `epNN-{bn,en}-reel-cover.jpg`. Render: `node scripts/render-thumbs.mjs s1-`. On Drive in "Lahjio Promo Videos" as `Thumbnail-YouTube-Bangla.jpg`, `ReelCover-{English,Bangla}.jpg`.
 - Global EN video (2026-11-29): `yt--global-en`, `reel--global-en` ("LEARN SAUDI ARABIC / IN ENGLISH", PH/IN/UK/US flags via the exported `Flag`
   from `Global.tsx`, plane on a dotted path, bubble with transliteration big + Arabic small). On Drive in "Lahjio – Learn Saudi Arabic in English"
   as `Thumbnail-YouTube-English.jpg`, `ReelCover-English.jpg`.

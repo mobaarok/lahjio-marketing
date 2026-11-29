@@ -28,3 +28,30 @@ Check `previews/` to see how each cover looks on a phone and on a computer.
 - Facebook "About" / LinkedIn tagline: **Learn real spoken Saudi Arabic in Bangla and English. 5 minutes a day. Start free at lahjio.com**
 - Bangla: **সহজ বাংলায় আসল সৌদি আরবি শেখো: দোকানে, ট্যাক্সিতে, কাজে। দিনে মাত্র ৫ মিনিট। ফ্রি শুরু করো: lahjio.com**
 - Website button: lahjio.com (Facebook: "Sign up" or "Learn more" button).
+
+## LinkedIn page details (paste into Edit page)
+**Tagline** (max 120 characters):
+Learn real spoken Saudi Arabic in Bangla and English. 5 minutes a day, free to start.
+
+**Overview** (max 2,000 characters):
+Lahjio teaches the Saudi Arabic people actually speak: in the shop, in the taxi and at work.
+
+Millions of Bangladeshi and South Asian workers live in Saudi Arabia, but most Arabic courses teach formal textbook Arabic that nobody uses on the street. Lahjio closes that gap. Every lesson is everyday Saudi (Gulf) dialect, explained in simple Bangla or English, with real native audio for every word.
+
+How it works:
+• Short audio lessons built around real situations: shopping, taxis, the workplace, the hospital, the bank
+• Flashcards and 3 quiz types to practise listening and speaking
+• Smart review (spaced repetition) so words stick
+• Daily goals, XP and streaks: 5 minutes a day is enough
+• Pronunciation written in your own letters, so you can speak before you can read Arabic script
+
+Today Lahjio has 773+ words and phrases across 72 lessons, and it is free to start at lahjio.com. Our Android app is coming soon on Google Play.
+
+Our mission: help every worker in Saudi Arabia speak with confidence, get better jobs, avoid misunderstandings and feel at home.
+
+يلا نبدأ: let's start.
+
+**Website:** https://lahjio.com
+**Industry:** E-Learning Providers
+**Company type:** Privately held
+**Specialties:** Saudi Arabic, Gulf Arabic, Arabic for Bangladeshis, Language learning, Spoken Arabic, E-learning, Mobile learning, Migrant workers, Workplace language, Bangla

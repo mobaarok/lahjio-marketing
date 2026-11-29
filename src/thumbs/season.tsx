@@ -1,0 +1,139 @@
+// Season thumbnails ("Survival Saudi Arabic"): one YouTube/app thumbnail (1280x720) and one Reel cover (1080x1920)
+// per episode and language. Ids: yt--s1-ep02-bn, reel--s1-ep02-bn -> out/thumbnails/season1/ep02-bn(.jpg|-reel-cover.jpg)
+// Text rule: transliteration BIG, Arabic small.
+import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {Logo} from '../parts';
+import {C, FAR, FBN} from '../theme';
+import {DIALOGS, Dialog} from '../videos/dialogs';
+import {Person} from '../videos/Dialogue';
+
+type L = 'bn' | 'en';
+const YELLOW = '#fde047';
+const DEEP = '#064e3b';
+const BNUM = (n: number) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[+d]);
+
+// short punchy title + which line goes in the speech bubble
+const EP: Record<number, {t: {bn: string; en: string}; line: number}> = {
+  1: {t: {bn: 'পানি আছে?', en: 'GOT WATER?'}, line: 2},
+  2: {t: {bn: 'সস্তা আছে?', en: 'CHEAPER ONE?'}, line: 2},
+  3: {t: {bn: 'জিনিস শেষ!', en: 'SOLD OUT!'}, line: 1},
+  4: {t: {bn: 'কার্ডে দেব?', en: 'PAY BY CARD?'}, line: 0},
+  5: {t: {bn: 'কোথায় পাব?', en: 'WHERE IS IT?'}, line: 0},
+  6: {t: {bn: 'এক কেজি দিন', en: 'ONE KILO, PLEASE'}, line: 0},
+  7: {t: {bn: 'ভাংতি নেই!', en: 'NO CHANGE!'}, line: 1},
+  8: {t: {bn: 'মেয়াদ শেষ!', en: "IT'S EXPIRED!"}, line: 0},
+  9: {t: {bn: 'রিচার্জ চাই', en: 'PHONE CREDIT'}, line: 0},
+  10: {t: {bn: 'কখন বন্ধ?', en: 'WHEN DO YOU CLOSE?'}, line: 0},
+};
+const UI = {
+  bn: {season: (d: Dialog) => `সিজন ${BNUM(d.season.n)} · ${d.season.name.bn}`, ep: (n: number) => `পর্ব ${BNUM(n)}`, how: 'শোনো → মানে বোঝো → নিজে বলো'},
+  en: {season: (d: Dialog) => `SEASON ${d.season.n} · ${d.season.name.en.toUpperCase()}`, ep: (n: number) => `EP ${n}`, how: 'Listen → understand → say it'},
+};
+
+const BG: React.CSSProperties = {background: 'linear-gradient(135deg, #065f46 0%, #059669 55%, #14b8a6 100%)', fontFamily: FBN, overflow: 'hidden'};
+const Glow: React.FC<{x: string; y: string}> = ({x, y}) => (
+  <AbsoluteFill style={{background: `radial-gradient(circle 440px at ${x} ${y}, rgba(255,255,255,0.26), transparent 70%), radial-gradient(circle 520px at 0% 100%, rgba(2,44,34,0.45), transparent 70%)`}} />
+);
+// shop awning stripes along the top edge
+const Awning: React.FC<{w: number; h: number}> = ({w, h}) => (
+  <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, display: 'flex', overflow: 'hidden', opacity: 0.9}}>
+    {Array.from({length: Math.ceil(w / (h * 0.9))}).map((_, i) => (
+      <div key={i} style={{flex: `0 0 ${h * 0.9}px`, height: h, background: i % 2 ? '#fff' : '#ef4444', borderRadius: `0 0 ${h * 0.45}px ${h * 0.45}px`, boxShadow: 'inset 0 -6px 0 rgba(0,0,0,0.08)'}} />
+    ))}
+  </div>
+);
+const Brand: React.FC<{size: number}> = ({size}) => (
+  <div style={{display: 'flex', alignItems: 'center', gap: size * 0.22}}>
+    <div style={{borderRadius: size * 0.3, boxShadow: '0 6px 18px rgba(0,0,0,0.25)'}}>
+      <Logo size={size} />
+    </div>
+    <div style={{color: '#fff', fontSize: size * 0.6, fontWeight: 700, letterSpacing: -0.5}}>Lahjio</div>
+  </div>
+);
+const SeasonPill: React.FC<{d: Dialog; lang: L; size: number}> = ({d, lang, size}) => (
+  <div style={{display: 'inline-block', background: 'rgba(2,44,34,0.45)', color: '#fff', border: '2px solid rgba(255,255,255,0.5)', borderRadius: 999, padding: `${size * 0.18}px ${size * 0.7}px ${size * 0.1}px`, fontSize: size, fontWeight: 700, whiteSpace: 'nowrap', letterSpacing: lang === 'en' ? 1 : 0}}>
+    {UI[lang].season(d)}
+  </div>
+);
+const EpTag: React.FC<{n: number; lang: L; size: number}> = ({n, lang, size}) => (
+  <div style={{display: 'inline-block', background: YELLOW, color: DEEP, fontSize: size, fontWeight: 700, padding: lang === 'bn' ? `${size * 0.16}px ${size * 0.45}px ${size * 0.08}px` : `${size * 0.06}px ${size * 0.45}px 0`, borderRadius: size * 0.28, transform: 'rotate(-4deg)', boxShadow: '0 10px 0 #ca8a04, 0 18px 30px rgba(0,0,0,0.3)', whiteSpace: 'nowrap'}}>
+    {UI[lang].ep(n)}
+  </div>
+);
+const Title: React.FC<{text: string; lang: L; size: number; align?: 'left' | 'center'; width: number}> = ({text, lang, size, align = 'left', width}) => (
+  <div style={{width, color: '#fff', fontSize: size, fontWeight: 700, lineHeight: lang === 'bn' ? 1.15 : 0.98, letterSpacing: lang === 'en' ? -2 : 0, textAlign: align, textShadow: '0 6px 0 rgba(2,44,34,0.35)'}}>{text}</div>
+);
+// speech bubble: transliteration big, meaning, Arabic small
+const Bubble: React.FC<{d: Dialog; lang: L; scale: number; tail: 'left' | 'right'}> = ({d, lang, scale, tail}) => {
+  const l = d.lines[EP[d.id].line];
+  return (
+    <div style={{transform: `rotate(${tail === 'left' ? -4 : 4}deg) scale(${scale})`, transformOrigin: 'top left'}}>
+      <div style={{background: '#fff', borderRadius: 36, padding: '16px 38px 14px', boxShadow: '0 16px 36px rgba(0,0,0,0.3)', position: 'relative', textAlign: 'center', maxWidth: 620}}>
+        <div style={{fontSize: 64, fontWeight: 700, color: C.green7, lineHeight: 1.1}}>{l.tr[lang]}</div>
+        <div style={{fontSize: 36, fontWeight: 700, color: C.ink, marginTop: 6}}>= {l.mean[lang]}</div>
+        <div style={{fontFamily: FAR, fontSize: 30, fontWeight: 700, color: C.muted, direction: 'rtl', lineHeight: 1.4, marginTop: 2}}>{l.ar}</div>
+        <svg width={60} height={44} viewBox="0 0 60 44" style={{position: 'absolute', [tail === 'left' ? 'left' : 'right']: 80, bottom: -38}}>
+          <path d={tail === 'left' ? 'M0 0 H60 L8 44 Z' : 'M0 0 H60 L52 44 Z'} fill="#fff" />
+        </svg>
+      </div>
+    </div>
+  );
+};
+const Avatar: React.FC<{kind: Dialog['themKind']; size: number; uid: string; ring: string}> = ({kind, size, uid, ring}) => (
+  <div style={{borderRadius: '50%', boxShadow: `0 0 0 ${size * 0.045}px ${ring}, 0 18px 36px rgba(0,0,0,0.3)`}}>
+    <Person kind={kind} size={size} talk={0.6} f={3} uid={uid} />
+  </div>
+);
+// which side speaks the bubble line
+const speaker = (d: Dialog) => d.lines[EP[d.id].line].who;
+
+// YouTube / app thumbnail 1280x720 (bottom-right kept clear for YouTube's timestamp)
+const SeasonYT: React.FC<{id: number; lang: L}> = ({id, lang}) => {
+  const d = DIALOGS.find((x) => x.id === id)!;
+  const youTalk = speaker(d) === 'you';
+  return (
+    <AbsoluteFill style={BG}>
+      <Glow x="74%" y="52%" />
+      <Awning w={1280} h={34} />
+      <div style={{position: 'absolute', left: 52, top: 66}}><Brand size={62} /></div>
+      <div style={{position: 'absolute', left: 52, top: 158}}><SeasonPill d={d} lang={lang} size={30} /></div>
+      <div style={{position: 'absolute', left: 50, top: 236}}><Title text={EP[id].t[lang]} lang={lang} size={lang === 'bn' ? 104 : 96} width={600} /></div>
+      <div style={{position: 'absolute', left: 52, top: 556}}><EpTag n={d.ep} lang={lang} size={58} /></div>
+      <div style={{position: 'absolute', left: 300, top: 600, color: 'rgba(255,255,255,0.92)', fontSize: 28, fontWeight: 700, whiteSpace: 'nowrap'}}>{UI[lang].how}</div>
+      {/* the two people */}
+      <div style={{position: 'absolute', left: 700, top: 360}}><Avatar kind={d.themKind} size={230} uid="t" ring="#fde68a" /></div>
+      <div style={{position: 'absolute', left: 980, top: 400}}><Avatar kind={d.youKind} size={230} uid="y" ring="#a7f3d0" /></div>
+      <div style={{position: 'absolute', left: youTalk ? 640 : 660, top: 70}}><Bubble d={d} lang={lang} scale={0.88} tail={youTalk ? 'right' : 'left'} /></div>
+    </AbsoluteFill>
+  );
+};
+
+// Reel cover 1080x1920 (key content inside y 240..1680 for the 3:4 grid crop)
+const SeasonReel: React.FC<{id: number; lang: L}> = ({id, lang}) => {
+  const d = DIALOGS.find((x) => x.id === id)!;
+  const youTalk = speaker(d) === 'you';
+  return (
+    <AbsoluteFill style={BG}>
+      <Glow x="50%" y="62%" />
+      <Awning w={1080} h={60} />
+      <div style={{position: 'absolute', top: 270, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><Brand size={80} /></div>
+      <div style={{position: 'absolute', top: 400, left: 0, right: 0, textAlign: 'center'}}><SeasonPill d={d} lang={lang} size={40} /></div>
+      <div style={{position: 'absolute', top: 500, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><Title text={EP[id].t[lang]} lang={lang} size={lang === 'bn' ? 150 : 132} align="center" width={960} /></div>
+      <div style={{position: 'absolute', top: 850, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><Bubble d={d} lang={lang} scale={1.12} tail={youTalk ? 'right' : 'left'} /></div>
+      <div style={{position: 'absolute', left: 150, top: 1180}}><Avatar kind={d.themKind} size={300} uid="t" ring="#fde68a" /></div>
+      <div style={{position: 'absolute', left: 630, top: 1180}}><Avatar kind={d.youKind} size={300} uid="y" ring="#a7f3d0" /></div>
+      <div style={{position: 'absolute', top: 1540, left: 0, right: 0, textAlign: 'center'}}><EpTag n={d.ep} lang={lang} size={76} /></div>
+    </AbsoluteFill>
+  );
+};
+
+export const SEASON_THUMBS = DIALOGS.filter((d) => d.season.n === 1).flatMap((d) =>
+  (['bn', 'en'] as const).flatMap((lang) => {
+    const key = `s${d.season.n}-ep${String(d.ep).padStart(2, '0')}-${lang}`;
+    return [
+      {id: `yt--${key}`, C: () => <SeasonYT id={d.id} lang={lang} />, w: 1280, h: 720},
+      {id: `reel--${key}`, C: () => <SeasonReel id={d.id} lang={lang} />, w: 1080, h: 1920},
+    ];
+  }),
+);

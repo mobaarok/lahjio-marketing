@@ -6,6 +6,7 @@ import {C, FAR, FBN} from '../theme';
 import {Logo, PhoneQuiz} from '../parts';
 import {COPY} from '../copy';
 import {Flag} from '../videos/Global';
+import {SEASON_THUMBS} from './season';
 
 const YELLOW = '#fde047';
 const DEEP = '#064e3b';
@@ -323,6 +324,7 @@ const GlobalReelBN: React.FC = () => (
 );
 
 const THUMBS = [
+  ...SEASON_THUMBS,
   {id: 'yt--global-bn', C: GlobalBN, w: 1280, h: 720},
   {id: 'reel--global-bn', C: GlobalReelBN, w: 1080, h: 1920},
   {id: 'yt--global-en', C: GlobalEN, w: 1280, h: 720},

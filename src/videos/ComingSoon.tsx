@@ -1,4 +1,5 @@
 // "Android app coming soon — download from Google Play" teaser (BN + EN, 9:16 / 4:5 / 16:9)
+// and its launch-day twin "Now on Google Play" (live = true: new text + narration, opens with a cover frame)
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Lang} from '../copy';
@@ -12,6 +13,12 @@ export const CS_VO = {
   bn: {hook: {src: "audio/bn/cs-hook.mp3", sec: 4.52}, play: {src: "audio/bn/cs-play.mp3", sec: 5.25}},
   en: {hook: {src: "audio/en/cs-hook.mp3", sec: 4.37}, play: {src: "audio/en/cs-play.mp3", sec: 6.12}},
 };
+// Launch-day narration (BN Shadhin, EN Sarah); lengths measured with ffprobe
+export const LIVE_VO = {
+  bn: {hook: {src: "audio/bn/live-hook.mp3", sec: 4.64}, play: {src: "audio/bn/live-play.mp3", sec: 4.64}},
+  en: {hook: {src: "audio/en/sarah-live-hook.mp3", sec: 4.64}, play: {src: "audio/en/sarah-live-play.mp3", sec: 4.0}},
+};
+const vos = (lang: Lang, live: boolean) => (live ? LIVE_VO : CS_VO)[lang];
 
 const T_ = {
   bn: {
@@ -55,10 +62,42 @@ const T_ = {
     outroLine: 'Android app · coming soon',
   },
 };
-type TT = (typeof T_)['bn'];
+type TT = (typeof T_)['bn'] & {done?: string; search?: string; searchTerm?: string};
+const LIVE_T: Record<Lang, TT> = {
+  bn: {
+    ...T_.bn,
+    hookSub: 'Lahjio অ্যান্ড্রয়েড অ্যাপ এখন Google Play-তে',
+    stamp: 'এসে গেছে!',
+    playTitle: 'ডাউনলোড করো',
+    playSub: 'Google Play থেকে, একদম ফ্রি',
+    badgeTop: 'এখনই পাবেন',
+    loading: 'ইনস্টল হচ্ছে…',
+    done: 'ইনস্টল হয়েছে',
+    search: 'Google Play-তে সার্চ করো',
+    searchTerm: 'Lahjio',
+    outroLine: 'অ্যান্ড্রয়েড অ্যাপ · এখন Google Play-তে',
+  },
+  en: {
+    ...T_.en,
+    hookSub: 'The Lahjio Android app is here',
+    stamp: 'Out now!',
+    playTitle: 'Get it now',
+    playSub: 'free on Google Play',
+    badgeTop: 'GET IT ON',
+    loading: 'Installing…',
+    done: 'Installed',
+    search: 'Search on Google Play',
+    searchTerm: 'Lahjio',
+    outroLine: 'Android app · now on Google Play',
+  },
+};
+const COVER_T = {
+  bn: {top: 'অ্যান্ড্রয়েড অ্যাপ', big: 'এসে গেছে!', sub: 'এখন Google Play-তে'},
+  en: {top: 'Android app', big: 'OUT NOW', sub: 'on Google Play'},
+};
 
-export const csTimeline = (lang: Lang) => {
-  const vo = CS_VO[lang];
+export const csTimeline = (lang: Lang, live = false) => {
+  const vo = vos(lang, live);
   const hook = {dur: Math.max(84, 8 + F(vo.hook.sec) + 12), vo: 8};
   const phone = {dur: 150, stamp: 66};
   const play = {dur: Math.max(156, 10 + F(vo.play.sec) + 18), vo: 10};
@@ -70,8 +109,11 @@ export const csTimeline = (lang: Lang) => {
     return r;
   };
   const T = {hook: at(hook), phone: at(phone), play: at(play), outro: at(outro)};
-  return {...T, total: t};
+  return {...T, total: t + (live ? CS_COVER : 0)};
 };
+// The launch video opens with its thumbnail (user rule 2026-11-29), then fades into the hook
+export const CS_COVER = 20;
+const COVER_FADE = 8;
 
 const useL = () => {
   const {width: W, height: H} = useVideoConfig();
@@ -177,8 +219,55 @@ const PhoneHome: React.FC<{t: TT; lang: Lang; f: number}> = ({t, lang, f}) => {
   );
 };
 
+const SearchIcon: React.FC<{size: number}> = ({size}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={C.muted} strokeWidth={2.6} strokeLinecap="round">
+    <circle cx="10.5" cy="10.5" r="6.5" />
+    <path d="M15.5 15.5 L21 21" />
+  </svg>
+);
+
+// ── Cover (first frames + mp4 cover art of the launch video) ──
+const Cover: React.FC<{lang: Lang}> = ({lang}) => {
+  const f = useCurrentFrame();
+  const {mode, s} = useL();
+  const c = COVER_T[lang];
+  const t = LIVE_T[lang];
+  const o = interpolate(f, [CS_COVER, CS_COVER + COVER_FADE], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const z = interpolate(f, [CS_COVER, CS_COVER + COVER_FADE], [1, 1.06], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const wide = mode === 'wide';
+  const words = (
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: wide ? 'flex-start' : 'center', gap: 18 * s}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 18 * s}}>
+        <Logo size={(wide ? 96 : 110) * s} />
+        <span style={{fontSize: (wide ? 64 : 70) * s, fontWeight: 700, color: C.ink}}>{c.top}</span>
+      </div>
+      <div style={{fontSize: (wide ? 180 : 190) * s, fontWeight: 800, lineHeight: 1.15, whiteSpace: 'nowrap'}}>
+        <span style={{backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{c.big}</span>
+      </div>
+      <div style={{fontSize: (wide ? 70 : 76) * s, fontWeight: 700, color: C.body}}>{c.sub}</div>
+      <div style={{marginTop: 16 * s}}>
+        <PlayBadge s={s * (wide ? 1 : 1.1)} top={t.badgeTop} />
+      </div>
+    </div>
+  );
+  const phone = (
+    <div style={{zoom: (wide ? 1.0 : 1.2) * s, transform: 'rotate(-6deg)'}}>
+      <PhoneHome t={t} lang={lang} f={90} />
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{opacity: o, transform: `scale(${z})`, fontFamily: FBN}}>
+      <Background />
+      <AbsoluteFill style={{flexDirection: wide ? 'row' : 'column', alignItems: 'center', justifyContent: 'center', gap: (wide ? 110 : 70) * s}}>
+        {words}
+        {phone}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 // ── Scenes ──
-const Hook: React.FC<{t: TT; dur: number}> = ({t, dur}) => {
+const Hook: React.FC<{t: TT; dur: number; live?: boolean}> = ({t, dur, live}) => {
   const f = useCurrentFrame();
   const {mode, s} = useL();
   const a = pop(f, 2, 18);
@@ -190,7 +279,7 @@ const Hook: React.FC<{t: TT; dur: number}> = ({t, dur}) => {
   return (
     <AbsoluteFill style={{fontFamily: FBN, opacity: x}}>
       <div style={fill}>
-        <div style={{fontSize: 170 * s, transform: `scale(${a}) rotate(${-12 + shake}deg)`, lineHeight: 1}}>📢</div>
+        <div style={{fontSize: 170 * s, transform: `scale(${a}) rotate(${-12 + shake}deg)`, lineHeight: 1}}>{live ? '🎉' : '📢'}</div>
         <div style={{fontSize: big * s, fontWeight: 700, lineHeight: 1.15, marginTop: 20 * s, transform: `scale(${b})`}}>
           <span style={{backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{t.hook}</span>
         </div>
@@ -202,7 +291,7 @@ const Hook: React.FC<{t: TT; dur: number}> = ({t, dur}) => {
   );
 };
 
-const Phone: React.FC<{t: TT; lang: Lang; dur: number; stampAt: number}> = ({t, lang, dur, stampAt}) => {
+const Phone: React.FC<{t: TT; lang: Lang; dur: number; stampAt: number; live?: boolean}> = ({t, lang, dur, stampAt, live}) => {
   const f = useCurrentFrame();
   const {W, mode, s} = useL();
   const rise = ease(f, 0, 26);
@@ -229,14 +318,14 @@ const Phone: React.FC<{t: TT; lang: Lang; dur: number; stampAt: number}> = ({t, 
       style={{
         opacity: st,
         transform: `rotate(-8deg) scale(${stSc})`,
-        background: C.amber,
+        background: live ? C.green : C.amber,
         color: '#fff',
         fontWeight: 700,
         fontSize: (wide ? 104 : 110) * s,
         borderRadius: 30 * s,
         padding: `${10 * s}px ${48 * s}px`,
         border: `${6 * s}px solid #fff`,
-        boxShadow: `0 ${20 * s}px ${44 * s}px rgba(245,158,11,0.45)`,
+        boxShadow: `0 ${20 * s}px ${44 * s}px ${live ? 'rgba(5,150,105,0.45)' : 'rgba(245,158,11,0.45)'}`,
         whiteSpace: 'nowrap',
         lineHeight: 1.3,
       }}
@@ -264,12 +353,15 @@ const Phone: React.FC<{t: TT; lang: Lang; dur: number; stampAt: number}> = ({t, 
   );
 };
 
-const Play: React.FC<{t: TT; dur: number}> = ({t, dur}) => {
+const Play: React.FC<{t: TT; dur: number; live?: boolean}> = ({t, dur, live}) => {
   const f = useCurrentFrame();
   const {mode, s} = useL();
   const title = ease(f, 0, 20);
   const badge = pop(f, 8, 22);
   const bar = ease(f, 30, 110);
+  const pct = live ? 10 + 90 * bar : 10 + 85 * bar;
+  const done = live && bar >= 0.999;
+  const tick = pop(f, 112, 14);
   const web = ease(f, 70, 92);
   const x = exit(f, dur);
   const breathe = 1 + 0.025 * Math.sin(f / 8);
@@ -284,11 +376,11 @@ const Play: React.FC<{t: TT; dur: number}> = ({t, dur}) => {
         </div>
         <div style={{marginTop: 60 * s, width: bw, opacity: ease(f, 26, 36)}}>
           <div style={{display: 'flex', justifyContent: 'space-between', fontSize: 40 * s, fontWeight: 600, color: C.muted, marginBottom: 12 * s}}>
-            <span>{t.loading}</span>
-            <span style={{color: C.green7}}>{Math.round(10 + 85 * bar)}%</span>
+            <span style={{color: done ? C.green7 : undefined}}>{done ? `✓ ${t.done}` : t.loading}</span>
+            <span style={{color: C.green7, display: 'inline-block', transform: done ? `scale(${0.8 + 0.2 * tick})` : undefined}}>{done ? 100 : Math.min(99, Math.floor(pct))}%</span>
           </div>
           <div style={{height: 26 * s, borderRadius: 30 * s, background: C.line, overflow: 'hidden'}}>
-            <div style={{width: `${10 + 85 * bar}%`, height: '100%', borderRadius: 30 * s, background: GRAD}} />
+            <div style={{width: `${pct}%`, height: '100%', borderRadius: 30 * s, background: GRAD}} />
           </div>
         </div>
         <div
@@ -307,8 +399,20 @@ const Play: React.FC<{t: TT; dur: number}> = ({t, dur}) => {
             padding: `0 ${50 * s}px`,
           }}
         >
-          <span>{t.web}</span>
-          <span style={{background: C.green, color: '#fff', borderRadius: 24 * s, padding: `${4 * s}px ${28 * s}px`, boxShadow: `0 ${6 * s}px 0 ${C.green7}`}}>lahjio.com</span>
+          {live ? (
+            <>
+              <span>{t.search}</span>
+              <span style={{display: 'flex', alignItems: 'center', gap: 14 * s, background: '#fff', color: C.ink, border: `${3 * s}px solid ${C.line}`, borderRadius: 60 * s, padding: `${6 * s}px ${34 * s}px ${6 * s}px ${24 * s}px`, boxShadow: '0 10px 24px rgba(15,23,42,0.12)'}}>
+                <SearchIcon size={44 * s} />
+                {t.searchTerm}
+              </span>
+            </>
+          ) : (
+            <>
+              <span>{t.web}</span>
+              <span style={{background: C.green, color: '#fff', borderRadius: 24 * s, padding: `${4 * s}px ${28 * s}px`, boxShadow: `0 ${6 * s}px 0 ${C.green7}`}}>lahjio.com</span>
+            </>
+          )}
         </div>
       </div>
     </AbsoluteFill>
@@ -346,12 +450,27 @@ const Outro: React.FC<{t: TT; slam: number; yallaAt: number}> = ({t, slam: slamA
   );
 };
 
-export type ComingSoonProps = {lang: Lang; bgm: boolean};
+export type ComingSoonProps = {lang: Lang; bgm: boolean; live?: boolean};
 
-export const ComingSoon: React.FC<ComingSoonProps> = ({lang, bgm}) => {
-  const T = csTimeline(lang);
-  const t = T_[lang];
-  const vo = CS_VO[lang];
+export const ComingSoon: React.FC<ComingSoonProps> = (p) =>
+  p.live ? (
+    <AbsoluteFill>
+      <Sequence from={CS_COVER}>
+        <Body {...p} />
+      </Sequence>
+      <Sequence durationInFrames={CS_COVER + COVER_FADE}>
+        <Cover lang={p.lang} />
+      </Sequence>
+    </AbsoluteFill>
+  ) : (
+    <Body {...p} />
+  );
+
+const Body: React.FC<ComingSoonProps> = ({lang, bgm, live = false}) => {
+  const T0 = csTimeline(lang, live);
+  const T = {...T0, total: T0.total - (live ? CS_COVER : 0)};
+  const t = live ? LIVE_T[lang] : T_[lang];
+  const vo = vos(lang, live);
   const voice = [
     {from: T.hook.from + T.hook.vo, src: vo.hook.src, len: F(vo.hook.sec)},
     {from: T.play.from + T.play.vo, src: vo.play.src, len: F(vo.play.sec)},
@@ -371,6 +490,7 @@ export const ComingSoon: React.FC<ComingSoonProps> = ({lang, bgm}) => {
     {from: T.play.from + 12, src: 'sfx/shimmer-sparkle-sweep.mp3', volume: 0.28, dur: 40},
     {from: T.play.from + 30, src: 'sfx/clock-knob-spin.mp3', volume: 0.25, dur: 60},
     {from: T.play.from + 72, src: 'sfx/pop.mp3', volume: 0.3},
+    ...(live ? [{from: T.play.from + 112, src: 'sfx/sparkle.mp3', volume: 0.3}] : []),
     {from: T.outro.from, src: 'sfx/riser-cine.mp3', volume: 0.35, dur: T.outro.slam},
     {from: T.outro.from + T.outro.slam, src: 'sfx/impact-cine-big.mp3', volume: 0.6, dur: 80},
     {from: T.outro.from + T.outro.slam + 6, src: 'sfx/sparkle.mp3', volume: 0.3},
@@ -388,13 +508,13 @@ export const ComingSoon: React.FC<ComingSoonProps> = ({lang, bgm}) => {
     <AbsoluteFill>
       <Background />
       <Sequence from={T.hook.from} durationInFrames={T.hook.dur}>
-        <Hook t={t} dur={T.hook.dur} />
+        <Hook t={t} dur={T.hook.dur} live={live} />
       </Sequence>
       <Sequence from={T.phone.from} durationInFrames={T.phone.dur}>
-        <Phone t={t} lang={lang} dur={T.phone.dur} stampAt={T.phone.stamp} />
+        <Phone t={t} lang={lang} dur={T.phone.dur} stampAt={T.phone.stamp} live={live} />
       </Sequence>
       <Sequence from={T.play.from} durationInFrames={T.play.dur}>
-        <Play t={t} dur={T.play.dur} />
+        <Play t={t} dur={T.play.dur} live={live} />
       </Sequence>
       <Sequence from={T.outro.from} durationInFrames={T.outro.dur}>
         <Outro t={t} slam={T.outro.slam} yallaAt={T.outro.yalla} />

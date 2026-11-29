@@ -51,7 +51,12 @@ The user will keep asking for new videos (e.g. one per feature). Reuse this proj
 - Compositions `ComingSoon-{BN,EN}-{9x16,4x5,16x9}`. Narrator clips: `public/audio/{bn,en}/cs-hook.mp3`, `cs-play.mp3`.
 - QA: `node scripts/stills-cs.mjs <frames> [scale]` · render: `node scripts/render-coming-soon.mjs` → `out/coming-soon/{bangla,english}/` (+ `POSTING.md`).
 - Google Drive: folder "Lahjio Android App – Coming Soon" (https://drive.google.com/drive/folders/1DHrmB9viPE2c4wy2h2RksxfQ0pT3etk1) with `Bangla/` and `English/` subfolders + captions txt. Other Drive folders: "Lahjio Promo Videos", "Lahjio Daily Phrases – Week 1". Upload with the Drive connector `create_file` (base64Content as a sha256 file reference).
-- The app is not on Play yet; when it launches, make a "now available" version (change badge text to "GET IT ON").
+- **Launch-day version "Now on Google Play" (made 2026-11-29, app not live yet then):** same component with `live: true`
+  (text `LIVE_T`, green "এসে গেছে! / Out now!" stamp, install bar to ✓ Installed, "Search Lahjio on Google Play" chip, badge "GET IT ON" / "এখনই পাবেন",
+  20-frame `Cover` first). Narration `public/audio/bn/live-{hook,play}.mp3` (Shadhin) and `en/sarah-live-{hook,play}.mp3` (Sarah), lengths in `LIVE_VO`;
+  ElevenLabs flow "Lahjio – Now on Google Play narration" `mmKA0xybF2S6rMvngMFl`. Compositions `NowOnPlay-{BN,EN}-{9x16,16x9}`.
+  QA `node scripts/render-now-on-play.mjs --stills=0,200,470` → `out/qa/now-on-play/`; render `node scripts/render-now-on-play.mjs` → `out/now-on-play/` (+ `POSTING.md`, add the Play link there).
+  Upload package folder: `Launch-Day_Now-On-Google-Play_post-when-the-app-is-live`.
 
 ## "Learn Saudi Arabic in English" (made 2026-11-26)
 - For English speakers anywhere (Philippines/India/UK/USA). lahjio.com has an EN/हि/اُر/বাং language switch; lessons for English speakers exist.

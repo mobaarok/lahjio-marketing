@@ -9,6 +9,7 @@ Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Vid
 |---|---|---|---|
 | Promo #1 (app intro) | 9:16, 16:9, music + noMusic, thumbnails, Reel covers | `out/final/`, `out/thumbnails/` | Yes: "Lahjio Promo Videos" |
 | Android "coming soon" teaser | 9:16, 4:5, 16:9, noMusic | `out/coming-soon/` | Yes: "Lahjio Android App – Coming Soon" |
+| "Now on Google Play" launch-day teaser (2026-11-29, ready, post when the app is live) | 9:16, 16:9 (cover first) | `out/now-on-play/` | Manual upload: `Launch-Day_Now-On-Google-Play_…` in `out/LAHJIO-UPLOAD` |
 | Learn Saudi Arabic in English (global, ~59 s, EN only) | 9:16, 16:9, music + noMusic, YouTube thumbnail + Reel cover | `out/global-english/`, `out/thumbnails/global-en*` | Yes: "Lahjio – Learn Saudi Arabic in English" (smaller copies; thumbnails added 2026-11-29) |
 | Learn Saudi Arabic in Bangla (global, ~59 s, BN only) | 9:16, 16:9, music + noMusic, YouTube thumbnail + Reel cover | `out/global-bangla/`, `out/thumbnails/global-bn*` | Yes: "Lahjio – Learn Saudi Arabic in Bangla" (smaller copies; thumbnails added 2026-11-29) |
 | Daily phrase days 1–7 (week 1) | 9:16, 4:5, 16:9, noMusic | `out/daily/day-01` … `day-07` | Yes: "Lahjio Daily Phrases – Week 1" |
@@ -38,7 +39,6 @@ Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and
 ## Pending / ideas not made yet
 - Daily phrase day 10 onward (the series is planned to continue).
 - Survival Saudi Arabic seasons 4–7 (next: Bank & money transfer), funny skit #2+.
-- "Now available on Google Play" version of the coming-soon teaser once the app launches.
 - 4:5 versions of promo #1 and the global videos (offered, not made).
 - Video ideas list (not started): job-specific phrase packs, "don't say this" corrections, Bengali–Arabic shared words,
   numbers and money, directions, Ramadan/Eid specials, weekly recap, long YouTube compilation, comment-reply videos.

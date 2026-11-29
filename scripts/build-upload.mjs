@@ -173,6 +173,17 @@ for (const lang of ['bn', 'en']) {
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), cap.join('\n').replace(/\*\*/g, ''));
     rows.push({day, name: dname, video: !!v, ig: imgs.length});
   }
+  // launch-day video: not in the numbered calendar, post it the day the app goes live on Google Play
+  {
+    const nop = read(path.join(OUT, 'now-on-play/POSTING.md'));
+    const folder = L[lang].toLowerCase();
+    const dir = path.join(base, 'Launch-Day_Now-On-Google-Play_post-when-the-app-is-live');
+    link(path.join(OUT, `now-on-play/${folder}/${V9}`), path.join(dir, V9));
+    link(path.join(OUT, `now-on-play/${folder}/${V16}`), path.join(dir, V16));
+    const title = lang === 'bn' ? 'Lahjio অ্যান্ড্রয়েড অ্যাপ এখন Google Play-তে! | Lahjio' : 'The Lahjio Android app is out now on Google Play | Lahjio';
+    const text = section(nop, lang === 'bn' ? /^## Bangla caption/ : /^## English caption/);
+    fs.writeFileSync(path.join(dir, 'CAPTION.txt'), ['=== VIDEO ===', `YouTube title: ${title}`, '', text, '', 'Note: post only when the app is live. Replace [PLAY LINK] with the store link. Pin this video (replaces the coming-soon pin).', ''].join('\n'));
+  }
   // app-only season episodes (website + app lesson player), never posted on social
   for (const d of DIALOGS.filter((x) => !PUBLIC_EPS.includes(x.id))) {
     const src = path.join(dlgDir(d.id), L[lang].toLowerCase());
@@ -188,6 +199,7 @@ const order = ['# Posting order: day by day checklist', '', 'One folder per day,
   '| Day | Folder | Video (TikTok, Reels, Shorts, FB Reel) | Instagram image post | Bangla ✓ | English ✓ |', '|---|---|---|---|---|---|',
   '| 0 | `Day-00_Profile-Setup` | none | profile + 5 highlights | ☐ | ☐ |',
   ...summary.bn.map((r) => `| ${r.day} | \`${r.name}\` | ${r.video ? 'yes' : 'none'} | ${r.ig ? (r.ig > 1 ? r.ig + ' posts' : '1 post') : 'none'} | ☐ | ☐ |`),
-  '', 'Milestones: post `Milestones_…` images when you reach 100 and 1000 followers.'];
+  '', 'Milestones: post `Milestones_…` images when you reach 100 and 1000 followers.',
+  '', 'Launch day: post `Launch-Day_Now-On-Google-Play_…` the day the Android app is live on Google Play (add the store link to the caption first).'];
 fs.writeFileSync(path.join(PKG, '01-POSTING-ORDER.md'), order.join('\n') + '\n');
 console.log('built', PKG, Object.fromEntries(Object.entries(summary).map(([k, v]) => [k, v.length + ' days'])));

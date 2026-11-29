@@ -67,6 +67,16 @@ const Root: React.FC = () =>
         });
       }),
     ),
+    // Launch-day version of the teaser: NowOnPlay-BN-9x16, NowOnPlay-EN-16x9 (2 files per language)
+    (["bn", "en"] as const).flatMap((lang) =>
+      DAILY_SIZES.filter((z) => z.fmt !== '4x5').map((z) => {
+        const id = `NowOnPlay-${lang.toUpperCase()}-${z.fmt}`;
+        return React.createElement(Composition<any, ComingSoonProps>, {
+          key: id, id, component: ComingSoon, durationInFrames: csTimeline(lang, true).total,
+          fps: 30, width: z.w, height: z.h, defaultProps: {lang, bgm: true, live: true},
+        });
+      }),
+    ),
     // "Learn Saudi Arabic" global video: Global-EN-9x16 (English speakers worldwide), Global-BN-9x16 (Bengali speakers), 16x9
     (['en', 'bn'] as const).flatMap((lang) =>
       DAILY_SIZES.filter((z) => z.fmt !== '4x5').map((z) => {

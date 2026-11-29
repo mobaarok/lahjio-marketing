@@ -4,25 +4,28 @@
 // Usage: node scripts/render-dialog.mjs           (all dialogues)
 //        node scripts/render-dialog.mjs 1 [--lang=EN]
 import {bundle} from '@remotion/bundler';
-import {renderMedia, selectComposition} from '@remotion/renderer';
+import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import {execFileSync} from 'node:child_process';
+import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// slugs come from src/videos/dialogs.ts (season 1 = ids 1–10, season 2 will be 11–20, ...)
-const SLUGS = {1: 'shop-water', 2: 'shop-cheaper', 3: 'shop-out-of-stock', 4: 'shop-pay-by-card', 5: 'shop-where-is-it', 6: 'shop-by-the-kilo', 7: 'shop-no-change', 8: 'shop-expired', 9: 'shop-phone-credit', 10: 'shop-opening-hours'};
+// slugs come from src/videos/dialogs.ts (season 1 = ids 1–10, season 2 = 11–20, ...)
+const SLUGS = {1: 'shop-water', 2: 'shop-cheaper', 3: 'shop-out-of-stock', 4: 'shop-pay-by-card', 5: 'shop-where-is-it', 6: 'shop-by-the-kilo', 7: 'shop-no-change', 8: 'shop-expired', 9: 'shop-phone-credit', 10: 'shop-opening-hours',
+  11: 'taxi-where-to', 12: 'taxi-directions', 13: 'taxi-cant-find-you', 14: 'taxi-slow-down', 15: 'taxi-fix-the-fare', 16: 'taxi-traffic', 17: 'taxi-wait-for-me', 18: 'taxi-ac-please', 19: 'taxi-cash-or-card', 20: 'taxi-forgot-phone'};
 // optional: --lang=EN or --lang=BN to render one language only
 const args = process.argv.slice(2);
 const langArg = args.find((a) => a.startsWith('--lang='))?.slice(7).toUpperCase();
 const days = args.filter((a) => !a.startsWith('--')).map(Number);
 const todo = days.length ? days : Object.keys(SLUGS).map(Number);
 
-// file name = where to post it
+// file name = where to post it. Only these 2 files per language (user rule 2026-11-29).
+// Every video opens with its thumbnail, and the same frame is embedded as the mp4 cover art.
 const OUTPUTS = [
   {fmt: '9x16', bgm: true, name: 'TikTok-Reels-Shorts_9x16'},
-  {fmt: '9x16', bgm: false, name: 'TikTok_9x16_noMusic'},
-  {fmt: '4x5', bgm: true, name: 'Instagram-Facebook-Feed_4x5'},
   {fmt: '16x9', bgm: true, name: 'YouTube-Facebook_16x9'},
 ];
+const KEEP = new Set(OUTPUTS.map((o) => o.name + '.mp4'));
 
 // optional: REMOTION_BROWSER=/path/to/chrome-headless-shell (e.g. in a cloud container with no download access)
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
@@ -32,13 +35,22 @@ for (const day of todo) {
   for (const [lang, folder] of [['BN', 'bangla'], ['EN', 'english']].filter(([l]) => !langArg || l === langArg)) {
     const dir = `out/dialogs/dialog-${dd}-${SLUGS[day]}/${folder}`;
     fs.mkdirSync(dir, {recursive: true});
+    // remove files from the old 4-file layout (noMusic, 4:5)
+    for (const f of fs.readdirSync(dir)) if (f.endsWith('.mp4') && !KEEP.has(f)) fs.rmSync(path.join(dir, f));
     for (const o of OUTPUTS) {
       const id = `Dialog-D${dd}-${lang}-${o.fmt}`;
       const inputProps = {id: day, lang: lang.toLowerCase(), bgm: o.bgm};
       const composition = await selectComposition({serveUrl, id, inputProps, browserExecutable});
       const outputLocation = `${dir}/${o.name}.mp4`;
       const t0 = Date.now();
-      await renderMedia({serveUrl, composition, codec: "h264", crf: 18, outputLocation, inputProps, browserExecutable});
+      const raw = path.join(os.tmpdir(), `lahjio-dlg-${dd}-${lang}-${o.fmt}.mp4`);
+      const cover = raw.replace(/.mp4$/, '.png');
+      await renderMedia({serveUrl, composition, codec: 'h264', crf: 18, outputLocation: raw, inputProps, browserExecutable});
+      await renderStill({serveUrl, composition, output: cover, frame: 0, inputProps, browserExecutable});
+      // embed the thumbnail as cover art (no separate thumbnail file is kept)
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-i', cover, '-map', '0', '-map', '1', '-c', 'copy', '-disposition:v:1', 'attached_pic', '-movflags', '+faststart', outputLocation]);
+      fs.rmSync(raw);
+      fs.rmSync(cover);
       console.log(`${outputLocation}  (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
     }
   }

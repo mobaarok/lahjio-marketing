@@ -9,7 +9,7 @@
 
 type T2 = {bn: string; en: string};
 export type Line = {who: 'them' | 'you'; ar: string; tr: T2; mean: T2; audio: string; sec: number; rep: {src: T2; sec: {bn: number; en: number}}};
-export type Kind = 'saudi' | 'shop' | 'worker';
+export type Kind = 'saudi' | 'shop' | 'worker' | 'driver';
 export type Dialog = {
   id: number;
   slug: string;
@@ -45,6 +45,21 @@ const AS_SHOPKEEPER = {
   you: {bn: 'তুমি · দোকানদার', en: 'You · shopkeeper'},
   themKind: 'saudi' as Kind,
   youKind: 'shop' as Kind,
+};
+const S2 = {n: 2, name: {bn: 'ট্যাক্সিতে', en: 'Taxi / Uber'}};
+// you = driver, Saudi = passenger
+const AS_DRIVER = {
+  them: {bn: 'সৌদি যাত্রী', en: 'Saudi passenger'},
+  you: {bn: 'তুমি · ড্রাইভার', en: 'You · driver'},
+  themKind: 'saudi' as Kind,
+  youKind: 'driver' as Kind,
+};
+// you = passenger, Saudi = driver
+const AS_PASSENGER = {
+  them: {bn: 'সৌদি ড্রাইভার', en: 'Saudi driver'},
+  you: {bn: 'তুমি · যাত্রী', en: 'You · passenger'},
+  themKind: 'saudi' as Kind,
+  youKind: 'worker' as Kind,
 };
 // you = customer, Saudi = shopkeeper
 const AS_CUSTOMER = {
@@ -163,6 +178,117 @@ export const DIALOGS: Dialog[] = [
       ['you', 'نسكر نص الليل', 'নসাক্কির নুস আল-লেইল', 'nsakkir nuss al-layl', 'মাঝরাতে বন্ধ করি', 'We close at midnight', 1.6, 1.52, 1.68],
       ['them', 'وتفتحون الجمعة؟', 'ওয়া তিফতাহূন আল-জুমআ?', "w-tiftahoon al-jum'a?", 'শুক্রবার খোলা থাকে?', 'Are you open on Friday?', 1.52, 1.84, 2.08],
       ['you', 'إيه، بعد الصلاة', "ঈহ, বা'দ আস-সালাহ", "eeh, ba'd as-salah", 'হ্যাঁ, নামাজের পরে', 'Yes, after the prayer', 1.68, 1.6, 1.92],
+    ]),
+  },
+  // ───────── Season 2: Taxi / Uber (ids 11–20) ─────────
+  {
+    id: 11, slug: 'taxi-where-to', season: S2, ep: 1, ...AS_DRIVER,
+    hook: {bn: 'যাত্রী উঠলে প্রথমে কী বলবে?', en: 'A passenger gets in. What do you say first?'},
+    hookSec: {bn: 2.24, en: 2.96},
+    lines: mk(11, [
+      ['you', 'وين تبغى؟', 'ওয়েন তাবগা?', 'wein tabgha?', 'কোথায় যাবেন?', 'Where to?', 1.04, 0.96, 1.04],
+      ['them', 'البطحاء لو سمحت', 'আল-বাতহা লাও সামাহত', 'al-batha law samaht', 'বাতহা, প্লিজ', 'To Batha, please', 1.84, 1.84, 1.92],
+      ['you', 'تمام، اركب', 'তামাম, ইরকাব', 'tamam, irkab', 'ঠিক আছে, উঠুন', 'OK, get in', 1.44, 1.36, 1.84],
+      ['them', 'يعطيك العافية', 'ইয়াতীক আল-আফিয়া', "ya'teek al-'afya", 'ধন্যবাদ, আল্লাহ সুস্থ রাখুক', 'Thanks, God bless you', 1.2, 1.28, 1.52],
+    ]),
+  },
+  {
+    id: 12, slug: 'taxi-directions', season: S2, ep: 2, ...AS_PASSENGER,
+    hook: {bn: 'ড্রাইভারকে রাস্তা বলবে কীভাবে?', en: 'How do you give the driver directions?'},
+    hookSec: {bn: 2.08, en: 2.32},
+    lines: mk(12, [
+      ['you', 'لف يمين هنا', 'লিফ ইয়ামীন হিনা', 'liff yameen hina', 'এখানে ডানে ঘোরেন', 'Turn right here', 1.36, 1.84, 2.16],
+      ['them', 'هنا؟', 'হিনা?', 'hina?', 'এখানে?', 'Here?', 0.72, 0.72, 0.8],
+      ['you', 'لا، سيدا، بعدين يسار', 'লা, সীদা, বাদেইন ইয়াসার', "la, seeda, ba'dain yasaar", 'না, সোজা, তারপর বামে', 'No, straight, then left', 2.72, 2.4, 2.64],
+      ['them', 'تمام', 'তামাম', 'tamam', 'ঠিক আছে', 'OK', 0.64, 0.72, 0.88],
+    ]),
+  },
+  {
+    id: 13, slug: 'taxi-cant-find-you', season: S2, ep: 3, ...AS_PASSENGER,
+    hook: {bn: 'ড্রাইভার তোমাকে খুঁজে পাচ্ছে না! কী বলবে?', en: "The driver can't find you! What do you say?"},
+    hookSec: {bn: 2.72, en: 3.04},
+    lines: mk(13, [
+      ['them', 'وينك؟', 'ওয়েনাক?', 'weenak?', 'আপনি কোথায়?', 'Where are you?', 0.88, 0.88, 0.8],
+      ['you', 'أنا قدام المسجد', 'আনা গুদ্দাম আল-মাসজিদ', 'ana guddaam al-masjid', 'আমি মসজিদের সামনে', "I'm in front of the mosque", 1.6, 1.52, 1.76],
+      ['them', 'طيب، دقيقتين', 'তাইয়েব, দাগীগাতেইন', 'tayyib, dagiigatain', 'আচ্ছা, দুই মিনিট', 'OK, two minutes', 1.6, 1.68, 1.84],
+      ['you', 'تمام، أنتظرك', 'তামাম, আনতাযিরাক', 'tamam, antadhirak', 'ঠিক আছে, অপেক্ষা করছি', "OK, I'll wait for you", 1.6, 1.68, 1.84],
+    ]),
+  },
+  {
+    id: 14, slug: 'taxi-slow-down', season: S2, ep: 4, ...AS_PASSENGER,
+    hook: {bn: 'ড্রাইভার খুব জোরে চালাচ্ছে? এটা বলো।', en: 'Driver going too fast? Say this.'},
+    hookSec: {bn: 2.72, en: 2.64},
+    lines: mk(14, [
+      ['you', 'شوي شوي الله يخليك', 'শুওয়াই শুওয়াই, আল্লাহ ইখাল্লীক', 'shway shway, allah ykhalleek', 'আস্তে চালান, প্লিজ', 'Slowly, please', 2.0, 1.92, 2.24],
+      ['them', 'أبشر', 'আবশির', 'abshir', 'ঠিক আছে', 'Sure', 0.8, 0.88, 0.8],
+      ['you', 'باقي كثير؟', 'বাগী কাসীর?', 'baagi katheer?', 'আর অনেক দূর?', 'Is it still far?', 1.44, 1.28, 1.44],
+      ['them', 'لا، خمس دقايق', 'লা, খামস দাগায়েগ', 'la, khams dagaayig', 'না, পাঁচ মিনিট', 'No, five minutes', 1.76, 1.6, 1.92],
+    ]),
+  },
+  {
+    id: 15, slug: 'taxi-fix-the-fare', season: S2, ep: 5, ...AS_PASSENGER,
+    hook: {bn: 'ট্যাক্সিতে ওঠার আগে ভাড়া ঠিক করো!', en: 'Fix the fare before you get in!'},
+    hookSec: {bn: 2.16, en: 2.48},
+    lines: mk(15, [
+      ['you', 'كم للمطار؟', 'কাম লিল-মাতার?', 'kam lil-mataar?', 'এয়ারপোর্ট যেতে কত?', 'How much to the airport?', 1.2, 1.28, 1.52],
+      ['them', 'بمية', 'বি-মিয়া', 'b-miya', 'একশো রিয়াল', 'A hundred', 0.72, 0.88, 0.96],
+      ['you', 'كثير، بسبعين؟', 'কাসীর, বি-সাবঈন?', "katheer, b-sab'een?", 'বেশি, সত্তরে হবে?', 'Too much, seventy?', 1.92, 1.92, 2.24],
+      ['them', 'خلاص، تعال', 'খালাস, তাআল', "khalas, ta'aal", 'ঠিক আছে, আসেন', 'Fine, come', 1.52, 1.44, 1.68],
+    ]),
+  },
+  {
+    id: 16, slug: 'taxi-traffic', season: S2, ep: 6, ...AS_DRIVER,
+    hook: {bn: 'জ্যামে আটকে গেছ? যাত্রীকে কী বলবে?', en: 'Stuck in traffic? What do you tell the passenger?'},
+    hookSec: {bn: 2.8, en: 3.04},
+    lines: mk(16, [
+      ['them', 'ليش واقفين؟', 'লেশ ওয়াগফীন?', 'laish waagfeen?', 'থেমে আছি কেন?', 'Why are we stopped?', 1.2, 1.12, 1.28],
+      ['you', 'فيه زحمة', 'ফীহ যাহমা', 'feeh zahma', 'জ্যাম আছে', "There's traffic", 1.2, 1.28, 1.28],
+      ['them', 'كم باقي؟', 'কাম বাগী?', 'kam baagi?', 'আর কতক্ষণ?', 'How long left?', 0.96, 0.96, 1.04],
+      ['you', 'عشر دقايق تقريبا', 'আশর দাগায়েগ তাগরীবান', "'ashr dagaayig tagreeban", 'প্রায় দশ মিনিট', 'About ten minutes', 1.68, 1.44, 1.68],
+    ]),
+  },
+  {
+    id: 17, slug: 'taxi-wait-for-me', season: S2, ep: 7, ...AS_PASSENGER,
+    hook: {bn: 'ড্রাইভারকে অপেক্ষা করতে বলবে কীভাবে?', en: 'How do you ask the driver to wait?'},
+    hookSec: {bn: 2.48, en: 2.24},
+    lines: mk(17, [
+      ['you', 'انتظرني هنا لو سمحت', 'ইনতাযিরনী হিনা লাও সামাহত', 'intadhirni hina law samaht', 'এখানে আমার জন্য অপেক্ষা করেন', 'Wait for me here, please', 1.92, 1.92, 1.92],
+      ['them', 'كم دقيقة؟', 'কাম দাগীগা?', 'kam dagiiga?', 'কত মিনিট?', 'How many minutes?', 1.12, 1.12, 1.2],
+      ['you', 'خمس دقايق بس', 'খামস দাগায়েগ বাস', 'khams dagaayig bas', 'মাত্র পাঁচ মিনিট', 'Just five minutes', 1.44, 1.36, 1.52],
+      ['them', 'ولا يهمك', 'ওয়ালা ইহিম্মাক', 'wala yhimmak', 'কোনো সমস্যা নেই', 'No problem', 1.36, 1.44, 1.36],
+    ]),
+  },
+  {
+    id: 18, slug: 'taxi-ac-please', season: S2, ep: 8, ...AS_DRIVER,
+    hook: {bn: 'যাত্রী এসি চালাতে বললে কী বলবে?', en: 'The passenger wants the AC on. What do you say?'},
+    hookSec: {bn: 2.4, en: 3.52},
+    lines: mk(18, [
+      ['them', 'شغل المكيف لو سمحت', 'শাগগিল আল-মুকাইয়িফ লাও সামাহত', 'shaghghil al-mukayyif law samaht', 'এসি চালান, প্লিজ', 'Turn on the AC, please', 1.76, 1.68, 2.0],
+      ['you', 'أبشر، كذا زين؟', 'আবশির, কিযা যেইন?', 'abshir, kidha zain?', 'অবশ্যই, এভাবে ঠিক আছে?', 'Sure, is this OK?', 1.84, 1.84, 2.0],
+      ['them', 'أبرد شوي', 'আবরাদ শুওয়াই', 'abrad shway', 'আরেকটু ঠান্ডা', 'A bit colder', 1.04, 0.96, 1.04],
+      ['you', 'تمام', 'তামাম', 'tamam', 'ঠিক আছে', 'OK', 0.8, 0.72, 0.72],
+    ]),
+  },
+  {
+    id: 19, slug: 'taxi-cash-or-card', season: S2, ep: 9, ...AS_DRIVER,
+    hook: {bn: 'ভাড়া নেওয়ার সময় কী বলবে?', en: 'Getting paid for the ride? Say this.'},
+    hookSec: {bn: 1.84, en: 2.64},
+    lines: mk(19, [
+      ['them', 'كم الحساب؟', 'কাম আল-হিসাব?', 'kam al-hisaab?', 'ভাড়া কত?', 'How much is it?', 1.2, 1.12, 1.28],
+      ['you', 'خمسة وعشرين', 'খামসা ওয়া ইশরীন', "khamsa w 'ishreen", 'পঁচিশ রিয়াল', 'Twenty-five', 1.2, 1.36, 1.6],
+      ['them', 'كاش ولا شبكة؟', 'কাশ ওয়াল্লা শাবাকা?', 'kaash walla shabaka?', 'ক্যাশ না কার্ড?', 'Cash or card?', 1.76, 1.52, 1.76],
+      ['you', 'اللي يناسبك', 'ইল্লি ইনাসবাক', 'illi ynaasbak', 'যেটা আপনার সুবিধা', 'Whatever suits you', 1.28, 1.28, 1.2],
+    ]),
+  },
+  {
+    id: 20, slug: 'taxi-forgot-phone', season: S2, ep: 10, ...AS_PASSENGER,
+    hook: {bn: 'গাড়িতে ফোন ফেলে এসেছ? এভাবে বলো।', en: 'Left your phone in the car? Say this.'},
+    hookSec: {bn: 2.8, en: 2.64},
+    lines: mk(20, [
+      ['you', 'نسيت جوالي في السيارة', 'নিসীত জাওয়ালী ফিস-সাইয়ারা', 'nseet jawwaali fis-sayyaara', 'গাড়িতে ফোন ভুলে গেছি', 'I left my phone in the car', 1.92, 1.92, 2.08],
+      ['them', 'وين نزلت؟', 'ওয়েন নিযালত?', 'wein nizalt?', 'কোথায় নেমেছিলেন?', 'Where did you get out?', 1.12, 1.04, 1.12],
+      ['you', 'عند البقالة', 'ইন্দ আল-বাগালা', "'ind al-bagaala", 'মুদি দোকানের সামনে', 'At the grocery shop', 1.44, 1.36, 1.52],
+      ['them', 'طيب، جاي الحين', 'তাইয়েব, জাই আল-হীন', 'tayyib, jaay al-heen', 'আচ্ছা, এখনই আসছি', 'OK, coming now', 1.6, 1.52, 1.76],
     ]),
   },
 ];

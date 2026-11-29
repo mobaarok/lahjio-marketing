@@ -15,6 +15,8 @@ Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Vid
 | Daily phrase days 8–9 | 9:16, 4:5, 16:9, noMusic | `out/daily/day-08`, `day-09` | Yes: "Lahjio Daily Phrases – Week 2" |
 | Mini dialogue #1: at the shop (water) | 9:16, 4:5, 16:9, noMusic | `out/dialogs/dialog-01-shop-water/` | Yes: "Lahjio Mini Dialogues" (9:16 + 16:9 as smaller copies) |
 | Funny skit #1: يبغى vs أبغى | 9:16, 4:5, 16:9, noMusic | `out/skits/skit-01-yabgha-abgha/` | Yes: "Lahjio Funny Skits" (9:16 + 16:9 as smaller copies) |
+| Survival Saudi Arabic S1 "At the shop" (ids 1–10, incl. mini dialogue #1) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/dialog-01` … `dialog-10` | Not yet (S1 was re-rendered 2026-11-29 under the 2-file rule) |
+| Survival Saudi Arabic S2 "Taxi / Uber" (ids 11–20) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/dialog-11` … `dialog-20` | Not yet |
 
 Posting captions and order: `out/PUBLISH-ORDER.md`, `out/daily/POSTING-SCHEDULE.md`, and `POSTING.md` in each video folder.
 
@@ -34,7 +36,7 @@ Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and
 
 ## Pending / ideas not made yet
 - Daily phrase day 10 onward (the series is planned to continue).
-- Mini dialogue #2+, funny skit #2+.
+- Survival Saudi Arabic seasons 3–7 (next: Worksite), funny skit #2+.
 - Re-voice older English videos with Sarah (daily days 1–9 EN, dialogue #1 EN hook, coming-soon EN still use Leo).
 - "Now available on Google Play" version of the coming-soon teaser once the app launches.
 - 4:5 versions of promo #1 and the global videos (offered, not made).

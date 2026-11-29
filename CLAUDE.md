@@ -155,7 +155,7 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 ## Thumbnails and Reel covers (2026-11-26)
 - `src/thumbs/root.tsx` (own entry): `yt--promo1-{en,bn}` (1280×720 YouTube) and `reel--promo1-{en,bn}` (1080×1920 Reel cover; key content inside y 240–1680 for the 3:4 grid crop).
 - Render: `node scripts/render-thumbs.mjs [filter]` → `out/thumbnails/*.jpg` (+ png). Promo #1 ones are on Drive in "Lahjio Promo Videos" as `Thumbnail-YouTube-Bangla.jpg`, `ReelCover-{English,Bangla}.jpg`.
-- Season thumbnails: `src/thumbs/season.tsx` (`SEASON_THUMBS`, short titles + bubble line per episode in `EP`) → `out/thumbnails/season1/epNN-{bn,en}.jpg` (YouTube/app 1280×720) and `epNN-{bn,en}-reel-cover.jpg`. Render: `node scripts/render-thumbs.mjs s1-`.
+- Season thumbnails: `src/thumbs/season.tsx` (short titles + bubble line per episode in `EP`). Since 2026-11-29 they are **only used as the first frames of each episode video** (no jpg deliverables); `SEASON_THUMBS` compositions remain for previewing in Studio.
 - Global EN video (2026-11-29): `yt--global-en`, `reel--global-en` ("LEARN SAUDI ARABIC / IN ENGLISH", PH/IN/UK/US flags via the exported `Flag`
   from `Global.tsx`, plane on a dotted path, bubble with transliteration big + Arabic small). On Drive in "Lahjio – Learn Saudi Arabic in English"
   as `Thumbnail-YouTube-English.jpg`, `ReelCover-English.jpg`.
@@ -188,3 +188,11 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - EN your-turn/outro use Sarah (`sarah-your-turn.mp3`, `sarah-outro.mp3`); EN hooks Sarah (ep 1 hook re-voiced). ElevenLabs flow
   "Lahjio – Season 1 At the shop (ep 2–10)" `GWrXhGQPZmwljVMpDWHk`.
 - Downloading many clips: `creative_get_flow_run_status` takes 20 session ids and returns signed `content_url`s (faster than get_generations).
+- **Season 2 "Taxi / Uber" (ids 11–20, made 2026-11-29):** viewer is the driver (new `driver` avatar: black cap with a yellow checker band,
+  grey shirt) in 11, 16, 18, 19 and the passenger (`worker`) in the rest. ElevenLabs flow "Lahjio – Season 2 Taxi (ep 11–20)" `rdNup6xlWzjS0gXSuBAq`.
+  YouTube picks: eps 1, 2, 5 (ids 11, 12, 15). Avatars now live in `src/videos/avatars.tsx` (re-exported from `Dialogue.tsx`).
+- **Output rule (user, 2026-11-29): only 2 files per language**: `TikTok-Reels-Shorts_9x16.mp4` + `YouTube-Facebook_16x9.mp4` (both with music).
+  No noMusic and no 4:5 for these. `render-dialog.mjs` deletes the old extra files.
+- **Every episode opens with its thumbnail**: `DLG_COVER` (20 frames) shows `SeasonReel` (portrait) / `SeasonYT` (16:9) from `src/thumbs/season.tsx`,
+  then fades into the hook. `render-dialog.mjs` also embeds frame 0 as mp4 cover art (`attached_pic`). **No separate thumbnail jpg files**
+  (season1 jpgs were removed). New seasons: add the titles to `EP` and a top decoration in `TopDeco` (shop = awning, taxi = checker band).

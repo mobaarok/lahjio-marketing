@@ -5,7 +5,7 @@ import {Daily, DailyProps, timeline} from './daily/Daily';
 import {PHRASES} from './daily/phrases';
 import {ComingSoon, ComingSoonProps, csTimeline} from './videos/ComingSoon';
 import {Global, GlobalProps, gTimeline} from './videos/Global';
-import {Dialogue, DialogueProps, dlgTimeline} from './videos/Dialogue';
+import {DLG_COVER, Dialogue, DialogueProps, dlgTimeline} from './videos/Dialogue';
 import {DIALOGS} from './videos/dialogs';
 import {Skit, SkitProps, skitTimeline} from './videos/Skit';
 import {SKITS} from './videos/skits';
@@ -83,7 +83,7 @@ const Root: React.FC = () =>
         DAILY_SIZES.map((z) => {
           const id = `Dialog-D${String(d.id).padStart(2, '0')}-${lang.toUpperCase()}-${z.fmt}`;
           return React.createElement(Composition<any, DialogueProps>, {
-            key: id, id, component: Dialogue, durationInFrames: dlgTimeline(d, lang).total,
+            key: id, id, component: Dialogue, durationInFrames: DLG_COVER + dlgTimeline(d, lang).total,
             fps: 30, width: z.w, height: z.h, defaultProps: {id: d.id, lang, bgm: true},
           });
         }),

@@ -15,14 +15,14 @@ YouTube and social media bring new learners in. The app keeps them by giving the
 | Season | Situation | Status |
 |---|---|---|
 | 1 | 🛒 At the shop | ✅ Episodes 1–10 made |
-| 2 | 🚕 Taxi / Uber | next |
+| 2 | 🚕 Taxi / Uber | ✅ Episodes 11–20 made |
 | 3 | 🏥 Hospital & pharmacy | |
 | 4 | 🛂 Jawazat, police & government | |
 | 5 | 🏦 Bank & money transfer | |
 | 6 | 🍽️ Restaurant (customer + worker) | |
 | 7 | 🏗️ Worksite & boss | |
 
-Suggested order after Season 1: Taxi → Worksite → Bank → Hospital → Jawazat → Restaurant.
+Suggested order after Season 2: Worksite → Bank → Hospital → Jawazat → Restaurant.
 
 ---
 
@@ -44,6 +44,23 @@ Suggested order after Season 1: Taxi → Worksite → Bank → Hospital → Jawa
 **Why only 3 on YouTube:** those three are the most searched and the most shareable. The other 7 give people a reason to open the app.
 Facebook and Instagram can get a few more (for example episodes 2 and 9) if you want more posts, but keep at least half of every season app-only.
 
+## 2b. Where each episode goes (Season 2: Taxi / Uber)
+
+In Season 2 the viewer is sometimes the **driver** (yellow checker cap) and sometimes the **passenger**.
+
+| Ep (id) | Topic | You are | YouTube Shorts / Reels / TikTok | App + website |
+|---|---|---|---|---|
+| 1 (11) | Where to? | driver | ▶️ yes | 📱 yes |
+| 2 (12) | Giving directions | passenger | ▶️ yes | 📱 |
+| 3 (13) | Driver can't find you | passenger | – | 📱 |
+| 4 (14) | Slow down, please | passenger | – | 📱 |
+| 5 (15) | Fix the fare first | passenger | ▶️ yes | 📱 |
+| 6 (16) | Stuck in traffic | driver | – | 📱 |
+| 7 (17) | Wait for me | passenger | – | 📱 |
+| 8 (18) | AC, please | driver | – | 📱 |
+| 9 (19) | Cash or card? | driver | – | 📱 |
+| 10 (20) | Forgot my phone | passenger | – | 📱 |
+
 ### Extra YouTube formats (from the same files)
 - **Season compilation (16:9, about 3–4 min):** after a season is finished, join the 3 public episodes and add a short "7 more conversations in the Lahjio app" card at the end.
 - **Mega video (15–20 min):** every 2–3 seasons, "All conversations in one video". People save it and keep it playing in the background.
@@ -53,14 +70,14 @@ Facebook and Instagram can get a few more (for example episodes 2 and 9) if you 
 
 ## 3. Which file to upload where
 
-Every episode has these files in `out/dialogs/dialog-NN-<slug>/{bangla,english}/`:
+Every episode has **only 2 files per language** in `out/dialogs/dialog-NN-<slug>/{bangla,english}/`:
 
 | File | Upload to |
 |---|---|
-| `TikTok-Reels-Shorts_9x16.mp4` | YouTube Shorts, Instagram Reels, Facebook Reels, TikTok |
-| `TikTok_9x16_noMusic.mp4` | TikTok (add a trending sound in the app, kept low under the voices) |
-| `Instagram-Facebook-Feed_4x5.mp4` | Instagram feed, Facebook feed |
-| `YouTube-Facebook_16x9.mp4` | **App and website video player**, YouTube long-form compilations |
+| `TikTok-Reels-Shorts_9x16.mp4` | YouTube Shorts, Instagram Reels, Facebook Reels, TikTok (and the Instagram/Facebook feed) |
+| `YouTube-Facebook_16x9.mp4` | **App and website video player**, YouTube long-form compilations, Facebook |
+
+- **Thumbnail:** every video **opens with its own thumbnail** (Reel cover in 9:16, YouTube thumbnail in 16:9), and the same image is embedded as the mp4 cover art. There are no separate thumbnail files. On YouTube/Instagram, pick the first frame as the cover.
 
 - **App/website:** use the **16:9** file in the lesson player (it suits phones held sideways and laptops). If the player is portrait-only, use the 9:16 one.
 - **Bangla vs English:** Bangla files → @lahjiobn, Bangla YouTube and the app in Bangla mode. English files → @lahjioapp and the app's English mode.
@@ -92,6 +109,6 @@ Every episode has these files in `out/dialogs/dialog-NN-<slug>/{bangla,english}/
   - Repeat: **Mobarok Bangla / Mobarok English**, at a normal speaking pace (no `[slowly]` tag).
   - Narrators: Shadhin (Bangla) and Sarah (English).
 - **On-screen text:** the **transliteration is the big line** and the Arabic script is small, because most learners can't read Arabic.
-- Always make Bangla and English versions, in 9:16 + 4:5 + 16:9, with and without music.
+- Always make Bangla and English versions: **only 9:16 + 16:9, with music** (2 files per language). Every video starts with its thumbnail (no separate jpg files).
 - Keep dialogues to **4 short lines**. Avoid words that sound rude in Bangla (for example غالي).
 - Episode ids: Season 1 = 1–10, Season 2 = 11–20, and so on (`src/videos/dialogs.ts`).

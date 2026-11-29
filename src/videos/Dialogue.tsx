@@ -1,11 +1,14 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {SeasonReel, SeasonYT} from '../thumbs/season';
 import {Lang} from '../copy';
 import {Outro, useL} from '../daily/Daily';
 import {BN_OUTRO, BN_YOUR_TURN} from '../daily/phrases';
 import {ArText, Background, Logo} from '../parts';
 import {C, EASE_IO, FBN, GRAD, GRAD_CARD, ease, lin, num, pop} from '../theme';
 import {DIALOGS, DUI, Dialog, Kind} from './dialogs';
+export {Person} from './avatars';
+import {Person} from './avatars';
 
 // English narration uses Sarah (one native voice for all new English videos)
 const EN_YOUR_TURN = {src: 'audio/en/sarah-your-turn.mp3', sec: 1.68};
@@ -48,7 +51,39 @@ type TL = ReturnType<typeof dlgTimeline>;
 
 export type DialogueProps = {id: number; lang: Lang; bgm: boolean};
 
-export const Dialogue: React.FC<DialogueProps> = ({id, lang, bgm}) => {
+// Every episode opens with its thumbnail (user rule 2026-11-29): the first DLG_COVER frames show the
+// 16:9 thumbnail (landscape) or the Reel cover (portrait / 4:5), then it fades into the hook.
+export const DLG_COVER = 20;
+const COVER_FADE = 8;
+const Cover: React.FC<{id: number; lang: Lang}> = ({id, lang}) => {
+  const f = useCurrentFrame();
+  const {width, height} = useVideoConfig();
+  const land = width > height;
+  const [cw, ch] = land ? [1280, 720] : [1080, 1920];
+  const k = Math.max(width / cw, height / ch);
+  const o = interpolate(f, [DLG_COVER, DLG_COVER + COVER_FADE], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const z = interpolate(f, [DLG_COVER, DLG_COVER + COVER_FADE], [1, 1.06], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{opacity: o, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: (width - cw * k) / 2, top: (height - ch * k) / 2, width: cw, height: ch, transform: `scale(${k * z})`, transformOrigin: 'top left'}}>
+        {land ? <SeasonYT id={id} lang={lang} /> : <SeasonReel id={id} lang={lang} />}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const Dialogue: React.FC<DialogueProps> = (p) => (
+  <AbsoluteFill>
+    <Sequence from={DLG_COVER}>
+      <DialogueBody {...p} />
+    </Sequence>
+    <Sequence durationInFrames={DLG_COVER + COVER_FADE}>
+      <Cover id={p.id} lang={p.lang} />
+    </Sequence>
+  </AbsoluteFill>
+);
+
+const DialogueBody: React.FC<DialogueProps> = ({id, lang, bgm}) => {
   const d = DIALOGS.find((x) => x.id === id)!;
   const T = dlgTimeline(d, lang);
 
@@ -117,74 +152,6 @@ export const Dialogue: React.FC<DialogueProps> = ({id, lang, bgm}) => {
   );
 };
 
-// ───────────── avatars (flat SVG) ─────────────
-export const Person: React.FC<{kind: Kind; size: number; talk: number; f: number; uid: string}> = ({kind, size, talk, f, uid}) => {
-  const mouth = 2 + 7 * talk * (0.45 + 0.55 * Math.abs(Math.sin(f * 0.85)));
-  const pid = `gh-${uid}`;
-  const cid = `cl-${uid}`;
-  return (
-    <svg width={size} height={size} viewBox="0 0 200 200">
-      <defs>
-        <pattern id={pid} width="12" height="12" patternUnits="userSpaceOnUse">
-          <rect width="12" height="12" fill="#fff" />
-          <path d="M0 0h6v6H0zM6 6h6v6H6z" fill="#dc2626" />
-        </pattern>
-        <clipPath id={cid}>
-          <circle cx="100" cy="100" r="100" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${cid})`}>
-        <circle cx="100" cy="100" r="100" fill={kind === 'saudi' ? '#fef3c7' : kind === 'worker' ? '#dbeafe' : '#d1fae5'} />
-        {kind === 'worker' ? (
-          <>
-            {/* the viewer as a customer: blue collared work shirt, short hair, light beard */}
-            <path d="M30 200 Q34 158 100 152 Q166 158 170 200Z" fill="#1d4ed8" />
-            <path d="M80 152 L100 182 L120 152 L112 150 L100 166 L88 150Z" fill="#dbeafe" />
-            <ellipse cx="100" cy="104" rx="36" ry="42" fill="#a86b3c" />
-            <path d="M66 112 Q70 146 100 148 Q130 146 134 112 Q126 134 100 136 Q74 134 66 112Z" fill="#2b1a10" opacity="0.85" />
-            <path d="M62 96 Q58 58 100 56 Q142 58 138 96 Q130 74 100 74 Q70 74 62 96Z" fill="#111827" />
-            <path d="M80 94 h12 M108 94 h12" stroke="#111827" strokeWidth="4" strokeLinecap="round" />
-            <circle cx="86" cy="104" r="4.5" fill="#1f2937" />
-            <circle cx="114" cy="104" r="4.5" fill="#1f2937" />
-            <ellipse cx="100" cy="126" rx="8" ry={mouth} fill="#7f1d1d" />
-          </>
-        ) : kind === 'saudi' ? (
-          <>
-            <path d="M44 92 Q40 150 22 200 L178 200 Q160 150 156 92 Z" fill={`url(#${pid})`} />
-            <path d="M34 200 Q36 160 100 154 Q164 160 166 200Z" fill="#fff" stroke="#e2e8f0" strokeWidth="2" />
-            <ellipse cx="100" cy="104" rx="37" ry="43" fill="#d9a066" />
-            <path d="M64 108 Q68 150 100 153 Q132 150 136 108 Q128 132 100 134 Q72 132 64 108Z" fill="#3b2617" />
-            <path d="M54 98 Q56 46 100 44 Q144 46 146 98 Q124 72 100 72 Q76 72 54 98Z" fill={`url(#${pid})`} />
-            <ellipse cx="100" cy="60" rx="42" ry="11" fill="none" stroke="#111827" strokeWidth="6" />
-            <ellipse cx="100" cy="54" rx="38" ry="9" fill="none" stroke="#111827" strokeWidth="5" />
-            <path d="M78 90 h14 M108 90 h14" stroke="#3b2617" strokeWidth="4" strokeLinecap="round" />
-            <circle cx="86" cy="101" r="4.5" fill="#1f2937" />
-            <circle cx="114" cy="101" r="4.5" fill="#1f2937" />
-            <ellipse cx="100" cy="124" rx="9" ry={mouth} fill="#7f1d1d" />
-          </>
-        ) : (
-          <>
-            <path d="M30 200 Q34 158 100 152 Q166 158 170 200Z" fill={C.green} />
-            <path d="M82 154 L100 176 L118 154 Z" fill="#fff" />
-            <ellipse cx="100" cy="104" rx="36" ry="42" fill="#a86b3c" />
-            <path d="M64 92 Q62 66 100 64 Q138 66 136 92 Q120 80 100 80 Q80 80 64 92Z" fill="#111827" />
-            <path d="M60 82 Q62 44 100 42 Q138 44 140 82Z" fill="#0f766e" />
-            <path d="M56 84 Q100 74 156 84 Q158 94 144 92 Q100 84 60 92Z" fill="#115e59" />
-            <circle cx="100" cy="62" r="9" fill="#fff" />
-            <text x="100" y="67" fontSize="13" fontWeight="800" textAnchor="middle" fill="#0f766e" fontFamily="Arial">
-              J
-            </text>
-            <path d="M80 94 h12 M108 94 h12" stroke="#111827" strokeWidth="4" strokeLinecap="round" />
-            <circle cx="86" cy="104" r="4.5" fill="#1f2937" />
-            <circle cx="114" cy="104" r="4.5" fill="#1f2937" />
-            <path d="M86 117 Q100 110 114 117 Q100 121 86 117Z" fill="#1f1308" />
-            <ellipse cx="100" cy="128" rx="8" ry={mouth} fill="#7f1d1d" />
-          </>
-        )}
-      </g>
-    </svg>
-  );
-};
 
 export const Mic: React.FC<{size: number; color: string}> = ({size, color}) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

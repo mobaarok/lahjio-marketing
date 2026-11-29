@@ -1,12 +1,13 @@
 // Season thumbnails ("Survival Saudi Arabic"): one YouTube/app thumbnail (1280x720) and one Reel cover (1080x1920)
 // per episode and language. Ids: yt--s1-ep02-bn, reel--s1-ep02-bn -> out/thumbnails/season1/ep02-bn(.jpg|-reel-cover.jpg)
 // Text rule: transliteration BIG, Arabic small.
+// Since 2026-11-29 these are shown as the first frames of every episode video (no separate jpg deliverables).
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Logo} from '../parts';
 import {C, FAR, FBN} from '../theme';
 import {DIALOGS, Dialog} from '../videos/dialogs';
-import {Person} from '../videos/Dialogue';
+import {Person} from '../videos/avatars';
 
 type L = 'bn' | 'en';
 const YELLOW = '#fde047';
@@ -25,6 +26,16 @@ const EP: Record<number, {t: {bn: string; en: string}; line: number}> = {
   8: {t: {bn: 'মেয়াদ শেষ!', en: "IT'S EXPIRED!"}, line: 0},
   9: {t: {bn: 'রিচার্জ চাই', en: 'PHONE CREDIT'}, line: 0},
   10: {t: {bn: 'কখন বন্ধ?', en: 'WHEN DO YOU CLOSE?'}, line: 0},
+  11: {t: {bn: 'কোথায় যাবেন?', en: 'WHERE TO?'}, line: 0},
+  12: {t: {bn: 'ডানে ঘোরো!', en: 'TURN RIGHT!'}, line: 0},
+  13: {t: {bn: 'কোথায় তুমি?', en: 'WHERE ARE YOU?'}, line: 0},
+  14: {t: {bn: 'আস্তে চালাও!', en: 'SLOW DOWN!'}, line: 0},
+  15: {t: {bn: 'আগে ভাড়া ঠিক!', en: 'FIX THE FARE!'}, line: 0},
+  16: {t: {bn: 'জ্যাম!', en: 'STUCK IN TRAFFIC'}, line: 1},
+  17: {t: {bn: 'একটু দাঁড়ান!', en: 'WAIT FOR ME!'}, line: 0},
+  18: {t: {bn: 'এসি চালাও!', en: 'AC, PLEASE!'}, line: 0},
+  19: {t: {bn: 'ক্যাশ না কার্ড?', en: 'CASH OR CARD?'}, line: 2},
+  20: {t: {bn: 'ফোন ফেলে এসেছি!', en: 'I FORGOT MY PHONE!'}, line: 0},
 };
 const UI = {
   bn: {season: (d: Dialog) => `সিজন ${BNUM(d.season.n)} · ${d.season.name.bn}`, ep: (n: number) => `পর্ব ${BNUM(n)}`, how: 'শোনো → মানে বোঝো → নিজে বলো'},
@@ -43,6 +54,22 @@ const Awning: React.FC<{w: number; h: number}> = ({w, h}) => (
     ))}
   </div>
 );
+// taxi checker band along the top edge
+const Checker: React.FC<{w: number; h: number}> = ({w, h}) => {
+  const q = h / 2;
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, overflow: 'hidden', boxShadow: '0 6px 14px rgba(0,0,0,0.25)'}}>
+      {[0, 1].map((r) => (
+        <div key={r} style={{display: 'flex', height: q}}>
+          {Array.from({length: Math.ceil(w / q)}).map((_, i) => (
+            <div key={i} style={{flex: `0 0 ${q}px`, height: q, background: (i + r) % 2 ? '#111827' : '#facc15'}} />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+};
+const TopDeco: React.FC<{d: Dialog; w: number; h: number}> = ({d, w, h}) => (d.season.n === 2 ? <Checker w={w} h={h} /> : <Awning w={w} h={h} />);
 const Brand: React.FC<{size: number}> = ({size}) => (
   <div style={{display: 'flex', alignItems: 'center', gap: size * 0.22}}>
     <div style={{borderRadius: size * 0.3, boxShadow: '0 6px 18px rgba(0,0,0,0.25)'}}>
@@ -89,13 +116,13 @@ const Avatar: React.FC<{kind: Dialog['themKind']; size: number; uid: string; rin
 const speaker = (d: Dialog) => d.lines[EP[d.id].line].who;
 
 // YouTube / app thumbnail 1280x720 (bottom-right kept clear for YouTube's timestamp)
-const SeasonYT: React.FC<{id: number; lang: L}> = ({id, lang}) => {
+export const SeasonYT: React.FC<{id: number; lang: L}> = ({id, lang}) => {
   const d = DIALOGS.find((x) => x.id === id)!;
   const youTalk = speaker(d) === 'you';
   return (
     <AbsoluteFill style={BG}>
       <Glow x="74%" y="52%" />
-      <Awning w={1280} h={34} />
+      <TopDeco d={d} w={1280} h={34} />
       <div style={{position: 'absolute', left: 52, top: 66}}><Brand size={62} /></div>
       <div style={{position: 'absolute', left: 52, top: 158}}><SeasonPill d={d} lang={lang} size={30} /></div>
       <div style={{position: 'absolute', left: 50, top: 236}}><Title text={EP[id].t[lang]} lang={lang} size={lang === 'bn' ? 104 : 96} width={600} /></div>
@@ -110,13 +137,13 @@ const SeasonYT: React.FC<{id: number; lang: L}> = ({id, lang}) => {
 };
 
 // Reel cover 1080x1920 (key content inside y 240..1680 for the 3:4 grid crop)
-const SeasonReel: React.FC<{id: number; lang: L}> = ({id, lang}) => {
+export const SeasonReel: React.FC<{id: number; lang: L}> = ({id, lang}) => {
   const d = DIALOGS.find((x) => x.id === id)!;
   const youTalk = speaker(d) === 'you';
   return (
     <AbsoluteFill style={BG}>
       <Glow x="50%" y="62%" />
-      <Awning w={1080} h={60} />
+      <TopDeco d={d} w={1080} h={60} />
       <div style={{position: 'absolute', top: 270, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><Brand size={80} /></div>
       <div style={{position: 'absolute', top: 400, left: 0, right: 0, textAlign: 'center'}}><SeasonPill d={d} lang={lang} size={40} /></div>
       <div style={{position: 'absolute', top: 500, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><Title text={EP[id].t[lang]} lang={lang} size={lang === 'bn' ? 150 : 132} align="center" width={960} /></div>
@@ -128,7 +155,7 @@ const SeasonReel: React.FC<{id: number; lang: L}> = ({id, lang}) => {
   );
 };
 
-export const SEASON_THUMBS = DIALOGS.filter((d) => d.season.n === 1).flatMap((d) =>
+export const SEASON_THUMBS = DIALOGS.filter((d) => EP[d.id]).flatMap((d) =>
   (['bn', 'en'] as const).flatMap((lang) => {
     const key = `s${d.season.n}-ep${String(d.ep).padStart(2, '0')}-${lang}`;
     return [

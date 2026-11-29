@@ -1,4 +1,4 @@
-# Survival Saudi Arabic (Season 1: At the shop): posting notes
+# Survival Saudi Arabic (Season 1: At the shop · Season 2: Taxi / Uber): posting notes
 
 Where each episode goes (YouTube vs app-only): see `GUIDELINE.md`. Episode 1 was first posted as "Mini dialogue #1"; it has been re-rendered as Season 1 · Episode 1.
 
@@ -317,3 +317,320 @@ Comment which line you could say 👇
 Full series in the Lahjio app 👉 lahjio.com
 
 #SaudiArabic #LearnArabic #GulfArabic #ArabicForBeginners #Lahjio #SaudiArabia
+
+
+---
+
+# Season 2: Taxi / Uber (ids 11–20)
+
+Each episode folder has 2 files per language: `TikTok-Reels-Shorts_9x16.mp4` and `YouTube-Facebook_16x9.mp4`. Each video opens with its thumbnail, and the same image is embedded as the cover art.
+
+
+## S2 · Ep 1: A passenger gets in. What do you say first? (`dialog-11-taxi-where-to`) ▶️ YouTube + social + app
+
+### Bangla
+যাত্রী উঠলে প্রথমে কী বলবে? 🚕
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+ওয়েন তাবগা? (وين تبغى؟) = কোথায় যাবেন?
+আল-বাতহা লাও সামাহত (البطحاء لو سمحت) = বাতহা, প্লিজ
+তামাম, ইরকাব (تمام، اركب) = ঠিক আছে, উঠুন
+ইয়াতীক আল-আফিয়া (يعطيك العافية) = ধন্যবাদ, আল্লাহ সুস্থ রাখুক
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #ট্যাক্সি #Lahjio #SaudiArabic
+
+### English
+A passenger gets in. What do you say first? 🚕
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+wein tabgha? (وين تبغى؟) = Where to?
+al-batha law samaht (البطحاء لو سمحت) = To Batha, please
+tamam, irkab (تمام، اركب) = OK, get in
+ya'teek al-'afya (يعطيك العافية) = Thanks, God bless you
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia
+
+
+## S2 · Ep 2: How do you give the driver directions? (`dialog-12-taxi-directions`) ▶️ YouTube + social + app
+
+### Bangla
+ড্রাইভারকে রাস্তা বলবে কীভাবে? 🚕
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+লিফ ইয়ামীন হিনা (لف يمين هنا) = এখানে ডানে ঘোরেন
+হিনা? (هنا؟) = এখানে?
+লা, সীদা, বাদেইন ইয়াসার (لا، سيدا، بعدين يسار) = না, সোজা, তারপর বামে
+তামাম (تمام) = ঠিক আছে
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #ট্যাক্সি #Lahjio #SaudiArabic
+
+### English
+How do you give the driver directions? 🚕
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+liff yameen hina (لف يمين هنا) = Turn right here
+hina? (هنا؟) = Here?
+la, seeda, ba'dain yasaar (لا، سيدا، بعدين يسار) = No, straight, then left
+tamam (تمام) = OK
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia
+
+
+## S2 · Ep 3: The driver can't find you! What do you say? (`dialog-13-taxi-cant-find-you`) 📱 app/website only
+
+### Bangla
+ড্রাইভার তোমাকে খুঁজে পাচ্ছে না! কী বলবে? 🚕
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+ওয়েনাক? (وينك؟) = আপনি কোথায়?
+আনা গুদ্দাম আল-মাসজিদ (أنا قدام المسجد) = আমি মসজিদের সামনে
+তাইয়েব, দাগীগাতেইন (طيب، دقيقتين) = আচ্ছা, দুই মিনিট
+তামাম, আনতাযিরাক (تمام، أنتظرك) = ঠিক আছে, অপেক্ষা করছি
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #ট্যাক্সি #Lahjio #SaudiArabic
+
+### English
+The driver can't find you! What do you say? 🚕
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+weenak? (وينك؟) = Where are you?
+ana guddaam al-masjid (أنا قدام المسجد) = I'm in front of the mosque
+tayyib, dagiigatain (طيب، دقيقتين) = OK, two minutes
+tamam, antadhirak (تمام، أنتظرك) = OK, I'll wait for you
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia
+
+
+## S2 · Ep 4: Driver going too fast? Say this. (`dialog-14-taxi-slow-down`) 📱 app/website only
+
+### Bangla
+ড্রাইভার খুব জোরে চালাচ্ছে? এটা বলো। 🚕
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+শুওয়াই শুওয়াই, আল্লাহ ইখাল্লীক (شوي شوي الله يخليك) = আস্তে চালান, প্লিজ
+আবশির (أبشر) = ঠিক আছে
+বাগী কাসীর? (باقي كثير؟) = আর অনেক দূর?
+লা, খামস দাগায়েগ (لا، خمس دقايق) = না, পাঁচ মিনিট
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #ট্যাক্সি #Lahjio #SaudiArabic
+
+### English
+Driver going too fast? Say this. 🚕
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+shway shway, allah ykhalleek (شوي شوي الله يخليك) = Slowly, please
+abshir (أبشر) = Sure
+baagi katheer? (باقي كثير؟) = Is it still far?
+la, khams dagaayig (لا، خمس دقايق) = No, five minutes
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia
+
+
+## S2 · Ep 5: Fix the fare before you get in! (`dialog-15-taxi-fix-the-fare`) ▶️ YouTube + social + app
+
+### Bangla
+ট্যাক্সিতে ওঠার আগে ভাড়া ঠিক করো! 🚕
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+কাম লিল-মাতার? (كم للمطار؟) = এয়ারপোর্ট যেতে কত?
+বি-মিয়া (بمية) = একশো রিয়াল
+কাসীর, বি-সাবঈন? (كثير، بسبعين؟) = বেশি, সত্তরে হবে?
+খালাস, তাআল (خلاص، تعال) = ঠিক আছে, আসেন
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #ট্যাক্সি #Lahjio #SaudiArabic
+
+### English
+Fix the fare before you get in! 🚕
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+kam lil-mataar? (كم للمطار؟) = How much to the airport?
+b-miya (بمية) = A hundred
+katheer, b-sab'een? (كثير، بسبعين؟) = Too much, seventy?
+khalas, ta'aal (خلاص، تعال) = Fine, come
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia
+
+
+## S2 · Ep 6: Stuck in traffic? What do you tell the passenger? (`dialog-16-taxi-traffic`) 📱 app/website only
+
+### Bangla
+জ্যামে আটকে গেছ? যাত্রীকে কী বলবে? 🚕
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+লেশ ওয়াগফীন? (ليش واقفين؟) = থেমে আছি কেন?
+ফীহ যাহমা (فيه زحمة) = জ্যাম আছে
+কাম বাগী? (كم باقي؟) = আর কতক্ষণ?
+আশর দাগায়েগ তাগরীবান (عشر دقايق تقريبا) = প্রায় দশ মিনিট
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #ট্যাক্সি #Lahjio #SaudiArabic
+
+### English
+Stuck in traffic? What do you tell the passenger? 🚕
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+laish waagfeen? (ليش واقفين؟) = Why are we stopped?
+feeh zahma (فيه زحمة) = There's traffic
+kam baagi? (كم باقي؟) = How long left?
+'ashr dagaayig tagreeban (عشر دقايق تقريبا) = About ten minutes
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia
+
+
+## S2 · Ep 7: How do you ask the driver to wait? (`dialog-17-taxi-wait-for-me`) 📱 app/website only
+
+### Bangla
+ড্রাইভারকে অপেক্ষা করতে বলবে কীভাবে? 🚕
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+ইনতাযিরনী হিনা লাও সামাহত (انتظرني هنا لو سمحت) = এখানে আমার জন্য অপেক্ষা করেন
+কাম দাগীগা? (كم دقيقة؟) = কত মিনিট?
+খামস দাগায়েগ বাস (خمس دقايق بس) = মাত্র পাঁচ মিনিট
+ওয়ালা ইহিম্মাক (ولا يهمك) = কোনো সমস্যা নেই
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #ট্যাক্সি #Lahjio #SaudiArabic
+
+### English
+How do you ask the driver to wait? 🚕
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+intadhirni hina law samaht (انتظرني هنا لو سمحت) = Wait for me here, please
+kam dagiiga? (كم دقيقة؟) = How many minutes?
+khams dagaayig bas (خمس دقايق بس) = Just five minutes
+wala yhimmak (ولا يهمك) = No problem
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia
+
+
+## S2 · Ep 8: The passenger wants the AC on. What do you say? (`dialog-18-taxi-ac-please`) 📱 app/website only
+
+### Bangla
+যাত্রী এসি চালাতে বললে কী বলবে? 🚕
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+শাগগিল আল-মুকাইয়িফ লাও সামাহত (شغل المكيف لو سمحت) = এসি চালান, প্লিজ
+আবশির, কিযা যেইন? (أبشر، كذا زين؟) = অবশ্যই, এভাবে ঠিক আছে?
+আবরাদ শুওয়াই (أبرد شوي) = আরেকটু ঠান্ডা
+তামাম (تمام) = ঠিক আছে
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #ট্যাক্সি #Lahjio #SaudiArabic
+
+### English
+The passenger wants the AC on. What do you say? 🚕
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+shaghghil al-mukayyif law samaht (شغل المكيف لو سمحت) = Turn on the AC, please
+abshir, kidha zain? (أبشر، كذا زين؟) = Sure, is this OK?
+abrad shway (أبرد شوي) = A bit colder
+tamam (تمام) = OK
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia
+
+
+## S2 · Ep 9: Getting paid for the ride? Say this. (`dialog-19-taxi-cash-or-card`) 📱 app/website only
+
+### Bangla
+ভাড়া নেওয়ার সময় কী বলবে? 🚕
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+কাম আল-হিসাব? (كم الحساب؟) = ভাড়া কত?
+খামসা ওয়া ইশরীন (خمسة وعشرين) = পঁচিশ রিয়াল
+কাশ ওয়াল্লা শাবাকা? (كاش ولا شبكة؟) = ক্যাশ না কার্ড?
+ইল্লি ইনাসবাক (اللي يناسبك) = যেটা আপনার সুবিধা
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #ট্যাক্সি #Lahjio #SaudiArabic
+
+### English
+Getting paid for the ride? Say this. 🚕
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+kam al-hisaab? (كم الحساب؟) = How much is it?
+khamsa w 'ishreen (خمسة وعشرين) = Twenty-five
+kaash walla shabaka? (كاش ولا شبكة؟) = Cash or card?
+illi ynaasbak (اللي يناسبك) = Whatever suits you
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia
+
+
+## S2 · Ep 10: Left your phone in the car? Say this. (`dialog-20-taxi-forgot-phone`) 📱 app/website only
+
+### Bangla
+গাড়িতে ফোন ফেলে এসেছ? এভাবে বলো। 🚕
+৩ বার শোনো: 1️⃣ শুধু শোনো 2️⃣ মানেসহ শোনো 3️⃣ এবার তুমি বলো! 🎙️
+
+নিসীত জাওয়ালী ফিস-সাইয়ারা (نسيت جوالي في السيارة) = গাড়িতে ফোন ভুলে গেছি
+ওয়েন নিযালত? (وين نزلت؟) = কোথায় নেমেছিলেন?
+ইন্দ আল-বাগালা (عند البقالة) = মুদি দোকানের সামনে
+তাইয়েব, জাই আল-হীন (طيب، جاي الحين) = আচ্ছা, এখনই আসছি
+
+কমেন্টে লেখো: তুমি কোন লাইনটা বলতে পেরেছ? 👇
+পুরো সিরিজ Lahjio অ্যাপে 👉 lahjio.com
+
+#সৌদিআরবি #আরবিশিক্ষা #প্রবাসী #সৌদিপ্রবাসী #ট্যাক্সি #Lahjio #SaudiArabic
+
+### English
+Left your phone in the car? Say this. 🚕
+Watch 3 times: 1️⃣ Just listen 2️⃣ With meaning 3️⃣ Your turn! 🎙️
+
+nseet jawwaali fis-sayyaara (نسيت جوالي في السيارة) = I left my phone in the car
+wein nizalt? (وين نزلت؟) = Where did you get out?
+'ind al-bagaala (عند البقالة) = At the grocery shop
+tayyib, jaay al-heen (طيب، جاي الحين) = OK, coming now
+
+Comment which line you could say 👇
+Full series in the Lahjio app 👉 lahjio.com
+
+#SaudiArabic #LearnArabic #GulfArabic #TaxiArabic #Lahjio #SaudiArabia

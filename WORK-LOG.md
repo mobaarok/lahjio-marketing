@@ -38,7 +38,6 @@ Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and
 ## Pending / ideas not made yet
 - Daily phrase day 10 onward (the series is planned to continue).
 - Survival Saudi Arabic seasons 4–7 (next: Bank & money transfer), funny skit #2+.
-- Re-voice older English videos with Sarah (daily days 1–9 EN, dialogue #1 EN hook, coming-soon EN still use Leo).
 - "Now available on Google Play" version of the coming-soon teaser once the app launches.
 - 4:5 versions of promo #1 and the global videos (offered, not made).
 - Video ideas list (not started): job-specific phrase packs, "don't say this" corrections, Bengali–Arabic shared words,

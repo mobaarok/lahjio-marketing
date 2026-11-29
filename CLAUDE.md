@@ -97,7 +97,7 @@ The user will keep asking for new videos (e.g. one per feature). Reuse this proj
 - **All new English narration uses one clear native English voice: "Sarah – Warm & Conversational"** `h1Q2hoJVsQ8dXy9QYQN5`, eleven_v4.
   Don't use Leo (South Asian accent) for new videos. Sarah versions of the shared lines: `public/audio/en/sarah-your-turn.mp3` (1.68 s,
   "Your turn. Say it!") and `sarah-outro.mp3` (5.60 s, "Follow Lahjio for new Saudi Arabic every day. Start free at lahjio dot com.").
-- Older videos (daily days 1–9 EN, Mini dialogue #1 EN hook, Coming soon EN) still use Leo until they're re-voiced.
+- Older videos (daily days 1–9 EN, Mini dialogue #1 EN hook, Coming soon EN) use Leo and **stay as they are** (user 2026-11-29: no re-voicing).
 
 ## "Funny mistakes" skits (started 2026-11-28)
 - Skit where a wrong word causes confusion, then the fix: hook → skit with the mistake (red bubble, the Saudi looks around with "?" marks)

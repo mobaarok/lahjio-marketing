@@ -204,8 +204,8 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 ## Google Play store listing (made 2026-12-29)
 - Icon, banner (1024×500), 8 screenshots (1080×1920) per language and texts. `node scripts/build-play-store.mjs [bn|en|check]` builds them and checks Google's size and character limits.
   App screens `src/play/screens/{bn,en}/N-name.png` → `out/play-store/`; texts `out/play-store/LISTING.md`. Upload folder `Google-Play-Store_launch-day`.
-- **The screens come from the website app, not the Android app** (its project isn't on this computer; it has its own design in `../lahjio-web/project-files/docs/android-app-design`).
-  When Android screenshots exist, replace the files in `src/play/screens` and re-run. Google requires real screens of the app itself.
+- **The screenshots are final (user, 2026-12-29):** they come from the website app, and the user confirmed the Android app looks the same. Its project isn't on this computer.
+  If the app's design changes, replace the files in `src/play/screens` and re-run: Google requires real screens of the app.
 - How they were made: a temporary copy of the web app outside the project, with a made-up learner ("Rahim") and a mock API, driven by headless Chrome. Never use the user's own account.
 - Google's rules: no "free / new / best / #1 / download now" in the images, name or short description; caption max 20% of a screenshot; no phone picture or store badge in the banner.
 - 217 of the 2,616 words had no recorded audio on 2026-12-29, so don't write "every word has audio" in new texts until that is fixed.

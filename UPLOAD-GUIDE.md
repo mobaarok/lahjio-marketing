@@ -94,7 +94,7 @@ Folder: `Google-Play-Store_launch-day` (next to `Bangla/` and `English/`). Do th
 
 1. Open `LISTING.md`. Copy the app name, short description and full description for English, then add the Bangla translation.
 2. Upload `app-icon-512.png`, then the banner and the 8 screenshots for each language, in number order.
-3. **Compare the screenshots with the Android app.** They were taken from the Lahjio website app. If the Android app looks different, replace them: Google wants pictures of the real app.
+3. The screenshots are final (the Android app looks the same as the website app). If the app's design changes later, make new ones.
 4. On the day the app is live, post `Launch-Day_Now-On-Google-Play_…`.
 
 ## "Before you fly" pack

@@ -1,6 +1,7 @@
 // Google Play listing images, Bangla + English: node scripts/build-play-store.mjs
 // → out/play-store/app-icon-512.png, out/play-store/{bangla,english}/{feature-banner-1024x500.png, screenshot-1..8_*.png (1080x1920)}
 // App screens: src/play/screens/{bn,en}/<n>-<name>.png. To use screenshots from the Android app, replace those files (same names, portrait) and re-run.
+// Second style: node scripts/build-play-store.mjs angled [bn|en] → out/play-store/angled/{bangla,english}/ (same captions and screens, tilted 3D phones)
 // Google's rules (checked 2026-12-29, support.google.com/googleplay/android-developer/answer/9866151): real app screens, caption max 20% of the image,
 // no "Free / New / Best / #1", no "Download now", no phone picture or store badge in the banner. Texts: out/play-store/LISTING.md (limits are checked below).
 import fs from 'node:fs';
@@ -32,6 +33,35 @@ const shot = (lang, [file, bg, fg, bn, en]) => {
   return page(lang, W, H, `body{background:${bg};color:${fg}}`, `
     <div style="position:absolute;left:40px;right:40px;top:14px;height:${CAP - 28}px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${lang === 'bn' ? 102 : 100}px;line-height:1.18;font-weight:700;letter-spacing:-.01em"><div>${lang === 'bn' ? bn : en}</div></div>
     <img src="${pathToFileURL(path.resolve(img))}" style="position:absolute;left:${(W - w) / 2}px;top:${CAP}px;width:${w}px;border-radius:52px;box-shadow:0 0 0 12px ${K},0 30px 70px rgba(19,16,43,.35)">`);
+};
+// ── Style 2: angled 3D phones. Each phone: [screen, centre x, centre y, width, rotateX, rotateY, rotateZ] (px, degrees); later ones are in front ──
+const ANGLED = {
+  '1-home': [['1-home', 555, 1120, 880, 14, -20, 7]],
+  '2-lesson': [['2-lesson', 530, 1115, 880, 12, 20, -7]],
+  '3-quiz': [['3-quiz', 540, 1185, 870, 0, 0, -7]],
+  '4-conversation': [['5-your-turn', 760, 1010, 720, 10, -22, 8], ['4-conversation', 420, 1190, 790, 10, -22, 8]],
+  '5-your-turn': [['5-your-turn', 550, 1120, 880, 14, -20, 7]],
+  '6-job-packs': [['6-job-packs', 530, 1115, 880, 12, 20, -7]],
+  '7-review': [['2-lesson', 320, 1010, 720, 10, 22, -8], ['7-review', 660, 1190, 790, 10, 22, -8]],
+  '8-progress': [['8-progress', 540, 1185, 870, 0, 0, 7]],
+};
+const phone = (lang, [name, cx, cy, w, rx, ry, rz]) => {
+  const img = `src/play/screens/${lang}/${name}.png`, s = size(img), h = Math.round((w * s.h) / s.w), b = Math.round(w * 0.018), rad = Math.round(w * 0.075);
+  const box = `position:absolute;left:${-b}px;top:${-b}px;width:${w + 2 * b}px;height:${h + 2 * b}px;border-radius:${rad + b}px`;
+  const depth = rx || ry ? 16 : 0; // body thickness, only visible on tilted phones
+  return `<div style="position:absolute;left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px;transform-style:preserve-3d;transform:perspective(2600px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)">
+    <div style="${box};transform:translateZ(-60px);box-shadow:0 40px 90px 10px rgba(19,16,43,.45)"></div>
+    ${Array.from({length: depth}, (_, i) => `<div style="${box};transform:translateZ(${-(depth - i) * 3}px);background:${i < 2 ? '#0b0920' : '#3a3560'}"></div>`).join('')}
+    <div style="${box};background:${K}"></div>
+    <img src="${pathToFileURL(path.resolve(img))}" style="position:absolute;inset:0;width:${w}px;height:${h}px;border-radius:${rad}px;transform:translateZ(.5px)">
+  </div>`;
+};
+const angled = (lang, [file, bg, fg, bn, en]) => {
+  const shape = bg === I ? '#6459ee' : bg === L ? '#b4e04f' : '#e7e3fb';
+  return page(lang, W, H, `body{background:${bg};color:${fg}}`, `
+    <svg width="1080" height="1920" style="position:absolute;inset:0"><circle cx="540" cy="1290" r="600" fill="${shape}"/></svg>
+    ${ANGLED[file].map((p) => phone(lang, p)).join('')}
+    <div style="position:absolute;left:40px;right:40px;top:20px;height:${CAP - 40}px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${lang === 'bn' ? 102 : 100}px;line-height:1.18;font-weight:700;letter-spacing:-.01em"><div>${lang === 'bn' ? bn : en}</div></div>`);
 };
 const bub = (big, small, bg, fg, sub, x, y, rot, r) => `<div style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg);background:${bg};color:${fg};border-radius:26px;border-bottom-${r}-radius:6px;padding:10px 26px 14px;white-space:nowrap"><div style="font-size:36px;font-weight:700;line-height:1.25">${big}</div><div style="font-size:22px;line-height:1.25;color:${sub}">${small}</div></div>`;
 const banner = (lang) => {
@@ -65,16 +95,18 @@ const toRgba = (f) => {
   fs.writeFileSync(f, Buffer.concat([b.subarray(0, 8), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(out, {level: 9})), chunk('IEND', Buffer.alloc(0))]));
 };
 
-const only = process.argv[2]; // bn | en | check
+const args = process.argv.slice(2), tilt = args.includes('angled');
+const only = args.find((a) => a !== 'angled'); // bn | en | check
+const ROOT = tilt ? 'out/play-store/angled' : 'out/play-store';
 const tmp = (n) => `out/qa/play/${n}.html`;
 fs.mkdirSync('out/qa/play', {recursive: true});
 if (only !== 'check') {
-  screenshot(icon, tmp('icon'), 'out/play-store/app-icon-512.png', 512, 512);
+  if (!tilt) screenshot(icon, tmp('icon'), 'out/play-store/app-icon-512.png', 512, 512);
   toRgba('out/play-store/app-icon-512.png');
   for (const [lang, dir] of [['bn', 'bangla'], ['en', 'english']]) {
     if (only && only !== lang) continue;
-    screenshot(banner(lang), tmp('banner-' + lang), `out/play-store/${dir}/feature-banner-1024x500.png`, 1024, 500);
-    for (const s of SHOTS) screenshot(shot(lang, s), tmp(`shot-${lang}`), `out/play-store/${dir}/screenshot-${s[0].replace('-', '_')}.png`, W, H);
+    if (!tilt) screenshot(banner(lang), tmp('banner-' + lang), `out/play-store/${dir}/feature-banner-1024x500.png`, 1024, 500);
+    for (const s of SHOTS) screenshot((tilt ? angled : shot)(lang, s), tmp(`shot-${lang}${tilt ? '-angled' : ''}`), `${ROOT}/${dir}/screenshot-${s[0].replace('-', '_')}.png`, W, H);
   }
 }
 // ── check against Google's limits ──
@@ -83,8 +115,9 @@ const ok = (c, m) => { if (!c) { bad++; console.log('PROBLEM', m); } };
 const img = (f, w, h, kb) => { const s = size(f); ok(s.w === w && s.h === h, `${f} is ${s.w}x${s.h}`); ok(s.kb <= kb, `${f} is ${s.kb} KB`); return s; };
 ok(img('out/play-store/app-icon-512.png', 512, 512, 1024).type === 6, 'the icon is not a 32-bit PNG');
 for (const d of ['bangla', 'english']) {
+  if (!fs.existsSync(`${ROOT}/${d}/screenshot-8_progress.png`)) { console.log(`${d}: not built yet`); continue; }
   const fsz = [img(`out/play-store/${d}/feature-banner-1024x500.png`, 1024, 500, 8192)];
-  for (const s of SHOTS) fsz.push(img(`out/play-store/${d}/screenshot-${s[0].replace('-', '_')}.png`, W, H, 8192));
+  for (const s of SHOTS) fsz.push(img(`${ROOT}/${d}/screenshot-${s[0].replace('-', '_')}.png`, W, H, 8192));
   ok(fsz.every((x) => x.type === 2), `${d}: a PNG has transparency (Google wants 24-bit without alpha)`);
   console.log(d, fsz.length, 'images, biggest', Math.max(...fsz.map((x) => x.kb)), 'KB');
 }

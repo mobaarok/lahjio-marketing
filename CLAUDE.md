@@ -204,6 +204,7 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 ## Google Play store listing (made 2026-12-29)
 - Icon, banner (1024×500), 8 screenshots (1080×1920) per language and texts. `node scripts/build-play-store.mjs [bn|en|check]` builds them and checks Google's size and character limits.
   App screens `src/play/screens/{bn,en}/N-name.png` → `out/play-store/`; texts `out/play-store/LISTING.md`. Upload folder `Google-Play-Store_launch-day`.
+- **Second style (user asked): tilted 3D phones**, `node scripts/build-play-store.mjs angled [bn|en]` → `out/play-store/angled/`, positions and angles in `ANGLED`. Upload folder `…/Style-2-Angled/`. Keep both styles.
 - **The screenshots are final (user, 2026-12-29):** they come from the website app, and the user confirmed the Android app looks the same. Its project isn't on this computer.
   If the app's design changes, replace the files in `src/play/screens` and re-run: Google requires real screens of the app.
 - How they were made: a temporary copy of the web app outside the project, with a made-up learner ("Rahim") and a mock API, driven by headless Chrome. Never use the user's own account.

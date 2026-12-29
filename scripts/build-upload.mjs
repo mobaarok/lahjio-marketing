@@ -359,9 +359,9 @@ for (const lang of ['bn', 'en']) {
   const dst = path.join(PKG, 'Google-Play-Store_launch-day');
   link(path.join(S, 'app-icon-512.png'), path.join(dst, 'app-icon-512.png'));
   link(path.join(S, 'LISTING.md'), path.join(dst, 'LISTING.md'));
-  for (const l of Object.values(L)) for (const f of fs.readdirSync(path.join(S, l.toLowerCase()))) link(path.join(S, l.toLowerCase(), f), path.join(dst, l, f));
-  // second style: tilted 3D phones (screenshots only; same icon, banner and texts)
-  for (const l of Object.values(L)) for (const f of fs.readdirSync(path.join(S, 'angled', l.toLowerCase()))) link(path.join(S, 'angled', l.toLowerCase(), f), path.join(dst, 'Style-2-Angled', l, f));
+  for (const l of Object.values(L)) for (const f of fs.readdirSync(path.join(S, l.toLowerCase()))) link(path.join(S, l.toLowerCase(), f), path.join(dst, f.startsWith('screenshot-') ? 'Backup_Straight-Style' : '', l, f)); // banner + backup screenshots
+  // final screenshots (user, 2026-12-29): tilted 3D phones
+  for (const l of Object.values(L)) for (const f of fs.readdirSync(path.join(S, 'angled', l.toLowerCase()))) link(path.join(S, 'angled', l.toLowerCase(), f), path.join(dst, l, f));
 }
 // the guide + a full day-by-day checklist (same folder names in Bangla/ and English/)
 fs.copyFileSync('UPLOAD-GUIDE.md', path.join(PKG, '00-START-HERE.md'));

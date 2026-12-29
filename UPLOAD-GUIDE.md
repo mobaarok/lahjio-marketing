@@ -94,7 +94,7 @@ Folder: `Google-Play-Store_launch-day` (next to `Bangla/` and `English/`). Do th
 
 1. Open `LISTING.md`. Copy the app name, short description and full description for English, then add the Bangla translation.
 2. Upload `app-icon-512.png`, then the banner and the 8 screenshots for each language, in number order.
-   Two screenshot styles: straight (in `Bangla/`, `English/`) and angled 3D phones (in `Style-2-Angled/`). Use **one** style, the same in both languages. Icon, banner and texts are the same for both.
+   The angled 3D screenshots in `Bangla/` and `English/` are the **final set**. `Backup_Straight-Style/` is only for if Google objects to the tilted phones: then swap all 8, in both languages.
 3. The screenshots are final (the Android app looks the same as the website app). If the app's design changes later, make new ones.
 4. On the day the app is live, post `Launch-Day_Now-On-Google-Play_…`.
 

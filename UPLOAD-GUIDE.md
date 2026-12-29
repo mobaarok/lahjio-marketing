@@ -1,93 +1,91 @@
-# Lahjio upload package: start here
+# Lahjio posting guide: start here
 
-This folder holds the **original, full-quality videos** and every Instagram image, sorted in the order you post them.
-Upload the whole `LAHJIO-UPLOAD` folder to Google Drive as it is. Then post one `Day-NN` folder per day.
+**The rule: one `Day-NN` folder per day, on every platform, the same evening.**
+Everything for that day is inside the folder: the videos, the images and `CAPTION.txt` (copy and paste).
 
-```
-LAHJIO-UPLOAD/
-  00-START-HERE.md          ← this guide
-  Bangla/                   ← Bangla accounts (@lahjiobn, Bangla Facebook page, Bangla YouTube, Bangla TikTok)
-    Day-00_Profile-Setup/   ← profile picture, 5 highlight covers, SETUP.txt (name, bio, link)
-    Day-01_Promo-…/         ← day 1
-    Day-02_Daily-01-…/      ← day 2
-    …
-    Day-51_Instagram-…/     ← day 51
-    Milestones_…/           ← post when you reach 100 / 1000 followers
-    Viral-Reels_post-any-day/ ← 3 short Reels + captions (Reels, TikTok, Shorts)
-    App-Website-Only/       ← season episodes for the Lahjio app and website (don't post these on social)
-  English/                  ← the same for the English accounts (@lahjioapp, …)
-```
+- Tick off each day in `01-POSTING-ORDER.md`.
+- `Bangla/` is for the Bangla accounts (@lahjiobn). `English/` is for the English accounts (@lahjioapp).
+- Post **Bangla at 8 pm** and **English at 10 pm**, Saudi time.
 
-## Every video has only 2 files
+## Before day 1 (once)
 
-| File | Use it for |
+1. Upload the whole `LAHJIO-UPLOAD` folder to Google Drive. Remove the old green videos there so you don't mix them up.
+2. Instagram, TikTok, YouTube: open `Day-00_Profile-Setup`. Set the profile picture, name, bio and link from `SETUP.txt`.
+   Add the 5 highlight covers on Instagram.
+3. Facebook and LinkedIn: use the pictures and `SETUP.md` in `Facebook-LinkedIn-Profile-Setup`.
+
+**Already posted some days with the old green design?** Leave those posts up. Carry on from your next day with the new files.
+
+## Every day: 6 steps
+
+1. Open today's `Day-NN` folder and its `CAPTION.txt`.
+2. **TikTok:** upload `TikTok-Reels-Shorts_9x16.mp4`, paste the video caption. Don't add a TikTok sound: it covers the Arabic voice.
+3. **Instagram Reel:** same file, same caption. Turn on "Also share to feed".
+4. **Instagram post:** upload the `IG-…` image with its own caption from `CAPTION.txt`. Share it to your story.
+5. **YouTube Short:** same 9x16 file. Title = the "YouTube title" line + `#Shorts`. First line of the description: `lahjio.com`.
+6. **Facebook Reel:** same 9x16 file, same caption.
+
+Then reply to comments for the first hour. It helps the post reach more people.
+
+**On days 1, 11, 13 and 14–22 also do this:** upload `YouTube-Facebook_16x9.mp4` as a normal YouTube video and as a Facebook page video.
+On days 2–10 skip the 16x9 file (it would be the same phrase twice).
+
+## Which cover to choose
+
+| Days | Cover |
 |---|---|
-| `TikTok-Reels-Shorts_9x16.mp4` | **TikTok, Instagram Reels, YouTube Shorts, Facebook Reels** |
-| `YouTube-Facebook_16x9.mp4` | **YouTube normal video, Facebook page video, the app and website** |
+| 1 and 13 | Use the ready files: `COVER-Reel.jpg` (Instagram, TikTok, Facebook) and `THUMBNAIL-YouTube.jpg` |
+| 2–10, 11, 12 | Slide to about **2 seconds**, where the big text is. The first frame is empty |
+| 14–22, Viral Reels, Launch Day | The **first frame** |
+| AI presenter | Any frame where the face and text look good |
 
-Season episodes open with their own thumbnail, which is also built into the file as its cover.
-When a platform asks for a cover, choose the **first frame**.
+YouTube Shorts: choose the frame in the YouTube phone app while you upload.
 
-## What is inside each Day folder
+## The plan
 
-- `TikTok-Reels-Shorts_9x16.mp4` and `YouTube-Facebook_16x9.mp4`: that day's video (days 1–22)
-- `IG-….png`: that day's Instagram post. `IG-carousel_slide-1…` means one carousel post: upload all slides together, in order.
-- `CAPTION.txt`: copy-paste text for everything in the folder: the YouTube title, the video caption with hashtags, the Instagram caption, and sometimes a note (for example "pin this", or a quiz answer to pin the next day).
+The folder number is the **posting day**. The phrase videos and their images also show "Day 1" to "Day 9" on screen: that is the **phrase number**.
+The promo takes posting day 1, so the phrase video that says "Day 1" goes out on posting day 2, and "Day 9" on posting day 10. That is correct.
 
-## The posting order (one Day folder per day)
+| Posting day | Video | Instagram image | Extra |
+|---|---|---|---|
+| 1 | Promo: what is Lahjio | 9 launch posts, in order 01 → 09 | Pin the video |
+| 2 | Phrase 1 | Carousel: 5 first phrases (upload all slides together) | |
+| 3–10 | Phrases 2–9 | 1 post a day | Day 4 is a quiz: pin the answer the next day |
+| 11 | Android app coming soon | 1 carousel | Pin it instead of the promo |
+| 12 | Funny skit 1 | 1 post | |
+| 13 | Learn Saudi Arabic in Bangla / in English | 1 post | |
+| 14–16 | Season 1, at the shop: episodes 1, 4, 7 | 1 post a day | |
+| 17–19 | Season 2, taxi: episodes 1, 2, 5 | 1 post a day | |
+| 20–22 | Season 3, at work: episodes 2, 5, 7 | 1 post a day | |
+| 23–51 | No video | 1 post a day | Good days for the extra videos below |
 
-| Day | Video | Instagram image |
-|---|---|---|
-| 0 | none | Set up profiles (`SETUP.txt`) |
-| 1 | Promo: what is Lahjio (pin it) | The 9 launch-grid posts, one after another (1 → 9) |
-| 2–10 | Daily phrase 1–9 | Week 1 posts (day 2 = carousel), then week 2 |
-| 11 | Android app coming soon (pin it) | More post 01 |
-| 12 | Funny skit 1: يبغى vs أبغى | More post 02 |
-| 13 | Learn Saudi Arabic in Bangla / in English | More post 03 |
-| 14–16 | Season 1 (shop): Ep 1, 4, 7 | More posts 04–06 |
-| 17–19 | Season 2 (taxi): Ep 1, 2, 5 | More posts 07–09 |
-| 20–22 | Season 3 (work): Ep 2, 5, 7 | More posts 10–12 |
-| 23–51 | none | More posts 13–41, one a day |
+Several `IG-carousel_slide-…` files = one carousel post. Select all the slides together, in order.
 
-After day 22, new videos (new daily phrases, new seasons) will be added as new Day folders.
+## Extra videos (not tied to a day)
 
-## Posting time
+| Folder | When |
+|---|---|
+| `Viral-Reels_post-any-day` | 3 short Reels, 9x16 only. Post 03 first, then 01, then 02. Best from day 23, when there is no other video |
+| `AI-Presenter-Video_post-any-day` | Any free day. **Switch on the "AI-generated" label** on every platform |
+| `Launch-Day_Now-On-Google-Play_…` | Only on the day the Android app is live. First replace `[PLAY LINK]` in the caption. Pin it. If the app is live before day 11, post this instead of "coming soon" |
+| `Milestones_…` | When you reach 100, 500 and 1000 followers. Pick indigo (`green` in the file name) or light, so it alternates with your last post |
 
-- **Bangla: 8 pm Saudi time** (11 pm Bangladesh). **English: 10 pm Saudi time**.
-- Same day folder on all platforms, in the same evening.
-- Reply to comments in the first hour; this pushes the post to more people.
+**Don't post `App-Website-Only/`.** Those 21 episodes are only for the Lahjio app and website, so people have a reason to open the app.
 
-## How to post on each platform
+## The files
 
-### TikTok
-1. Upload `TikTok-Reels-Shorts_9x16.mp4`.
-2. Cover: pick the first frame.
-3. Caption: the video caption from `CAPTION.txt` (shorten it if needed; keep the hashtags).
-4. Keep the video's own music. Don't add a TikTok sound on top: it would cover the Arabic voices.
+| File | Where it goes |
+|---|---|
+| `TikTok-Reels-Shorts_9x16.mp4` | TikTok, Instagram Reels, YouTube Shorts, Facebook Reels |
+| `YouTube-Facebook_16x9.mp4` | Normal YouTube video, Facebook page video, app and website |
+| `COVER-Reel.jpg`, `THUMBNAIL-YouTube.jpg` | Covers for days 1 and 13 |
+| `IG-….png` | Instagram post (you can also post it on the Facebook page) |
+| `CAPTION.txt` | All text for the day, plus notes such as "pin this" |
 
-### Instagram (Bangla → @lahjiobn, English → @lahjioapp)
-1. **Reel:** upload `TikTok-Reels-Shorts_9x16.mp4`. Cover: "Choose from video" → first frame. Turn **"Also share to feed"** on.
-2. **Image post:** upload the `IG-….png` file(s) as a normal post (several `IG-carousel_slide` files = one carousel).
-3. Paste each caption from `CAPTION.txt`. Put `lahjio.com` in the bio link (captions can't have clickable links).
-4. Share the new post to your story (add a poll or quiz sticker on quiz days).
+## Small tips
 
-### YouTube
-- **Short:** upload `TikTok-Reels-Shorts_9x16.mp4`. Title: the "YouTube title" line, plus `#Shorts`. Description: the video caption.
-- **Normal video (16:9):** upload `YouTube-Facebook_16x9.mp4` for the promo (day 1), coming soon (day 11), the Learn Saudi Arabic video (day 13) and the season episodes (days 14–22).
-  For daily phrases (days 2–10), post only the Short; later you can join a week into one 16:9 video.
-- Every upload: first line of the description `lahjio.com`; language Bengali or English; add it to a playlist
-  ("Saudi phrase of the day", "Survival Saudi Arabic – Season 1/2/3", "About Lahjio"); pin a comment "ফ্রি শুরু করো 👉 lahjio.com" / "Start free 👉 lahjio.com".
-- Thumbnail: choose the first frame (it is the thumbnail).
-
-### Facebook page
-1. **Reel:** upload `TikTok-Reels-Shorts_9x16.mp4` with the video caption.
-2. **Page video:** for the same videos as YouTube normal video, also upload `YouTube-Facebook_16x9.mp4` as a page video.
-3. The Instagram images can also be posted on the page with the same captions.
-4. Pin the promo (day 1), then replace it with "coming soon" (day 11).
-5. Share Bangla Reels into Bangladeshi-expat-in-Saudi groups where the rules allow it.
-
-## App and website (`App-Website-Only/`)
-
-All season episodes go into the Lahjio app and website lesson player (use the 16:9 file; the 9:16 file if the player is portrait).
-The 9 public episodes are inside their Day folders; the other 21 are in `App-Website-Only/`, sorted by season and episode.
-These 21 are never posted on social media: they give people a reason to open the app.
+- **YouTube playlists:** "Saudi phrase of the day", "Survival Saudi Arabic" (one per season), "About Lahjio".
+  Set the video language to Bengali or English. Pin a comment: "ফ্রি শুরু করো 👉 lahjio.com" / "Start free 👉 lahjio.com".
+- **Instagram:** links in captions can't be clicked, so keep `lahjio.com` in the bio.
+- **Facebook:** share the Bangla Reels in groups for Bangladeshis in Saudi Arabia, where the group rules allow it.
+- **Missed a day?** Just post the next folder tomorrow. Don't post two days at once.

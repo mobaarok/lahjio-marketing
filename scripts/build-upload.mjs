@@ -110,15 +110,15 @@ const PUBLIC_EPS = [1, 4, 7, 11, 12, 15, 22, 25, 27]; // YouTube/social picks (G
 const videoDays = (lang) => {
   const folder = L[lang].toLowerCase();
   const days = [
-    {name: 'Promo-What-is-Lahjio', v9: `final/Lahjio-${lang.toUpperCase()}-9x16.mp4`, v16: `final/Lahjio-${lang.toUpperCase()}-16x9.mp4`, cap: promoCap(lang), note: 'Pin this video to the top of the Facebook page and the YouTube channel.'},
-    ...Array.from({length: 9}, (_, i) => ({name: `Daily-${pad(i + 1)}-${dByDay(i + 1).replace(/^day-\d+-/, '')}`, v9: `daily/${dByDay(i + 1)}/${folder}/${V9}`, v16: `daily/${dByDay(i + 1)}/${folder}/${V16}`, cap: dailyCap(i + 1, lang), note: 'Post the 9:16 as Reel/Short/TikTok. Keep the 16:9 for a weekly YouTube compilation or the website.'})),
-    {name: 'Android-App-Coming-Soon', v9: `coming-soon/${folder}/${V9}`, v16: `coming-soon/${folder}/${V16}`, cap: csCap(lang), note: 'Pin this one (replace the promo pin).'},
-    {name: 'Funny-Skit-01-Yabgha-vs-Abgha', v9: `skits/skit-01-yabgha-abgha/${folder}/${V9}`, v16: `skits/skit-01-yabgha-abgha/${folder}/${V16}`, cap: skitCap(lang)},
-    {name: lang === 'bn' ? 'Learn-Saudi-Arabic-in-Bangla' : 'Learn-Saudi-Arabic-in-English', v9: `${lang === 'bn' ? 'global-bangla' : 'global-english'}/${V9}`, v16: `${lang === 'bn' ? 'global-bangla' : 'global-english'}/${V16}`, cap: globalCap(lang)},
+    {name: 'Promo-What-is-Lahjio', label: 'Promo: what is Lahjio (pin it)', thumb: `promo1-${lang}`, v9: `final/Lahjio-${lang.toUpperCase()}-9x16.mp4`, v16: `final/Lahjio-${lang.toUpperCase()}-16x9.mp4`, cap: promoCap(lang), note: 'Pin this video to the top of the Facebook page and the YouTube channel.'},
+    ...Array.from({length: 9}, (_, i) => ({name: `Daily-${pad(i + 1)}-${dByDay(i + 1).replace(/^day-\d+-/, '')}`, label: `Phrase ${i + 1}: ${(daily.match(new RegExp(`^## Day ${i + 1} · (.*)$`, 'm')) || [, ''])[1]}`, v9: `daily/${dByDay(i + 1)}/${folder}/${V9}`, v16: `daily/${dByDay(i + 1)}/${folder}/${V16}`, cap: dailyCap(i + 1, lang), note: 'Post the 9:16 as Reel/Short/TikTok. Keep the 16:9 for a weekly YouTube compilation or the website.'})),
+    {name: 'Android-App-Coming-Soon', label: 'Android app coming soon (pin it)', v9: `coming-soon/${folder}/${V9}`, v16: `coming-soon/${folder}/${V16}`, cap: csCap(lang), note: 'Pin this one (replace the promo pin).'},
+    {name: 'Funny-Skit-01-Yabgha-vs-Abgha', label: 'Funny skit 1', v9: `skits/skit-01-yabgha-abgha/${folder}/${V9}`, v16: `skits/skit-01-yabgha-abgha/${folder}/${V16}`, cap: skitCap(lang)},
+    {name: lang === 'bn' ? 'Learn-Saudi-Arabic-in-Bangla' : 'Learn-Saudi-Arabic-in-English', label: 'Learn Saudi Arabic in Bangla / in English', thumb: `global-${lang}`, v9: `${lang === 'bn' ? 'global-bangla' : 'global-english'}/${V9}`, v16: `${lang === 'bn' ? 'global-bangla' : 'global-english'}/${V16}`, cap: globalCap(lang)},
     ...PUBLIC_EPS.map((id) => {
       const d = DIALOGS.find((x) => x.id === id);
       const dir = path.relative(OUT, dlgDir(id)).replace(/\\/g, '/');
-      return {name: `S${d.season.n}-Ep${pad(d.ep)}-${d.slug}`, v9: `${dir}/${folder}/${V9}`, v16: `${dir}/${folder}/${V16}`, cap: dlgCap(d, lang)};
+      return {name: `S${d.season.n}-Ep${pad(d.ep)}-${d.slug}`, label: `Season ${d.season.n} (${d.season.name.en}), episode ${d.ep}`, v9: `${dir}/${folder}/${V9}`, v16: `${dir}/${folder}/${V16}`, cap: dlgCap(d, lang)};
     }),
   ];
   return days;
@@ -160,6 +160,10 @@ for (const lang of ['bn', 'en']) {
     if (v) {
       link(path.join(OUT, v.v9), path.join(dir, V9));
       link(path.join(OUT, v.v16), path.join(dir, V16));
+      if (v.thumb) {
+        link(path.join(OUT, 'thumbnails', `${v.thumb}-reel-cover.jpg`), path.join(dir, 'COVER-Reel.jpg'));
+        link(path.join(OUT, 'thumbnails', `${v.thumb}.jpg`), path.join(dir, 'THUMBNAIL-YouTube.jpg'));
+      }
       cap.push(`=== VIDEO ===`, `YouTube title: ${v.cap.title}`, '', v.cap.text, '');
       if (v.cap.ytDesc) cap.push('YouTube description:', v.cap.ytDesc, '');
       if (v.note) cap.push(`Note: ${v.note}`, '');
@@ -176,7 +180,7 @@ for (const lang of ['bn', 'en']) {
       if (c && c.quiz) cap.push(`Next day, pin a comment with the answer: ${c.quiz}`, '');
     });
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), cap.join('\n').replace(/\*\*/g, ''));
-    rows.push({day, name: dname, video: !!v, ig: imgs.length});
+    rows.push({day, name: dname, video: !!v, ig: imgs.length, label: v?.label ?? 'Instagram post only', yt: day === 1 || (day >= 11 && !!v && day !== 12)});
   }
   // launch-day video: not in the numbered calendar, post it the day the app goes live on Google Play
   {
@@ -232,12 +236,17 @@ for (const lang of ['bn', 'en']) {
 }
 // the guide + a full day-by-day checklist (same folder names in Bangla/ and English/)
 fs.copyFileSync('UPLOAD-GUIDE.md', path.join(PKG, '00-START-HERE.md'));
-const order = ['# Posting order: day by day checklist', '', 'One folder per day, same order in `Bangla/` and `English/`. Tick each box when posted.', '',
-  '| Day | Folder | Video (TikTok, Reels, Shorts, FB Reel) | Instagram image post | Bangla ✓ | English ✓ |', '|---|---|---|---|---|---|',
-  '| 0 | `Day-00_Profile-Setup` | none | profile + 5 highlights | ☐ | ☐ |',
-  ...summary.bn.map((r) => `| ${r.day} | \`${r.name}\` | ${r.video ? 'yes' : 'none'} | ${r.ig ? (r.ig > 1 ? r.ig + ' posts' : '1 post') : 'none'} | ☐ | ☐ |`),
-  '', 'Milestones: post `Milestones_…` images when you reach 100 and 1000 followers.',
-  '', 'Launch day: post `Launch-Day_Now-On-Google-Play_…` the day the Android app is live on Google Play (add the store link to the caption first).',
-  '', 'Any day: post `AI-Presenter-Video_post-any-day` whenever you like (switch on the AI-generated label).'];
+const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm) and `English/` (10 pm, Saudi time). Tick a box when that day is posted everywhere.', 'How to post, and which cover to choose: `00-START-HERE.md`.', '',
+  '"16x9 too" = also upload `YouTube-Facebook_16x9.mp4` as a normal YouTube video and Facebook page video.', '',
+  '| Day | What it is | Folder | Video | Instagram | Bangla | English |', '|---|---|---|---|---|---|---|',
+  '| 0 | Set up the profiles | `Day-00_Profile-Setup` | none | picture + 5 highlights | ☐ | ☐ |',
+  ...summary.bn.map((r) => `| ${r.day} | ${r.label} | \`${r.name}\`${summary.en[r.day - 1].name !== r.name ? ` (English: \`${summary.en[r.day - 1].name}\`)` : ''} | ${r.video ? (r.yt ? 'yes, 16x9 too' : 'yes') : 'none'} | ${r.ig ? (r.ig > 1 ? r.ig + ' posts' : '1 post') : 'none'} | ☐ | ☐ |`),
+  '', '## Not tied to a day', '', '| Folder | When | Bangla | English |', '|---|---|---|---|',
+  '| `Viral-Reels_post-any-day`: video 03 | any free day, best from day 23 | ☐ | ☐ |',
+  '| `Viral-Reels_post-any-day`: video 01 | the next free day | ☐ | ☐ |',
+  '| `Viral-Reels_post-any-day`: video 02 | the next free day | ☐ | ☐ |',
+  '| `AI-Presenter-Video_post-any-day` | any free day (switch on the AI-generated label) | ☐ | ☐ |',
+  '| `Launch-Day_Now-On-Google-Play_…` | the day the Android app is live (add the store link to the caption first) | ☐ | ☐ |',
+  '| `Milestones_…` | at 100, 500 and 1000 followers | ☐ | ☐ |', '', 'Never post `App-Website-Only/`: it is for the app and website.'];
 fs.writeFileSync(path.join(PKG, '01-POSTING-ORDER.md'), order.join('\n') + '\n');
 console.log('built', PKG, Object.fromEntries(Object.entries(summary).map(([k, v]) => [k, v.length + ' days'])));

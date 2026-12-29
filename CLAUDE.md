@@ -25,9 +25,9 @@ The user will keep asking for new videos (e.g. one per feature). Reuse this proj
 
 ## User preferences (decided 2026-11-26)
 - Make **Bengali and English** versions of every video.
-- Formats: **9:16** (Reels/TikTok/Shorts) and **16:9** (YouTube/Facebook). 4:5 is not made yet; it was offered as an option.
+- Formats: **9:16** (Reels/TikTok/Shorts) and **16:9** (YouTube/Facebook). No 4:5.
 - Promo #1 had no narrator. For the daily series the user asked for a **Bangladeshi Bengali ElevenLabs voice** (see Daily series). Always keep big on-screen captions. Real **Saudi Arabic pronunciation clips** from ElevenLabs are welcome.
-- Always render a **music** and a **noMusic** version (`--props=props-nobgm.json`).
+- **Exactly 2 files per video and language, both with music** (`TikTok-Reels-Shorts_9x16.mp4`, `YouTube-Facebook_16x9.mp4`; Viral Reels: 9:16 only). No noMusic files (rule since 2026-11-29, now used for all videos).
 - The user wants Claude to decide the creative direction and deliver finished videos ("you decide all") instead of approving each step.
 - The user has the **ElevenLabs** connector. Use it for Arabic word audio; it costs about 5–9 credits per short clip. Generate 1 take each.
 
@@ -36,7 +36,7 @@ The user will keep asking for new videos (e.g. one per feature). Reuse this proj
   (scenes hook → Arabic card → meaning + word parts → "your turn" replay → follow/CTA; timing is computed from clip lengths).
 - Compositions `Daily-D{NN}-{BN,EN}-{9x16,4x5,16x9}` in `src/index.ts`. QA: `node scripts/qa-daily.mjs <day> 0.35 [frames]`.
 - Render: `node scripts/render-daily.mjs [days...]` → **videos only** go to `out/daily/day-NN-<slug>/{bangla,english}/`,
-  named by platform: `TikTok-Reels-Shorts_9x16`, `TikTok_9x16_noMusic`, `Instagram-Facebook-Feed_4x5`, `YouTube-Facebook_16x9`.
+  named by platform: `TikTok-Reels-Shorts_9x16`, `YouTube-Facebook_16x9`.
   Code stays in this project (user: "video only separate folder, tools in same").
 - Captions per day: `out/daily/POSTING-SCHEDULE.md`. To add day 8+: generate clips, measure with ffprobe, add a `PHRASES` entry and a `SLUGS` entry in the render script.
 - **Bengali narrator (user asked 2026-11-26):** ElevenLabs "Shadhin Bangla" (Bangladeshi male) `voice_id: OHhJ32z5ulznaiTfV1cI`, eleven_v4.
@@ -45,7 +45,7 @@ The user will keep asking for new videos (e.g. one per feature). Reuse this proj
   `voice_id: YHpqahXF7GW5T7hG65Yd`, eleven_v4. Same structure in `public/audio/en/`; lengths in `EN_VO` in `phrases.ts`.
   Render one language with `node scripts/render-daily.mjs [days] --lang=EN`.
   Bengali lines cost ~30–65 credits each. Files: `public/audio/bn/d{N}-hook.mp3`, `d{N}-mean.mp3`.
-- Separate Bangla and English videos; one file per platform (incl. 4:5 feed).
+- Separate Bangla and English videos. Phrases 1–9 exist; next new one is phrase 10. New English lines use Sarah, not Leo (see "English narrator").
 - Day 8 (ما في مشكلة, "No problem") starts week 2: Drive folder "Lahjio Daily Phrases – Week 2" (https://drive.google.com/drive/folders/1ItMjri7SYSBVWJzBQiVajgdb_HgnmFOT). Folder ids per day in `out/daily/.drive-folders.json`.
 
 ## "Android app coming soon" teaser (made 2026-11-26)
@@ -55,7 +55,7 @@ The user will keep asking for new videos (e.g. one per feature). Reuse this proj
 - QA: `node scripts/stills-cs.mjs <frames> [scale]` · render: `node scripts/render-coming-soon.mjs` → `out/coming-soon/{bangla,english}/` (+ `POSTING.md`).
 - Google Drive: folder "Lahjio Android App – Coming Soon" (https://drive.google.com/drive/folders/1DHrmB9viPE2c4wy2h2RksxfQ0pT3etk1) with `Bangla/` and `English/` subfolders + captions txt. Other Drive folders: "Lahjio Promo Videos", "Lahjio Daily Phrases – Week 1". Upload with the Drive connector `create_file` (base64Content as a sha256 file reference).
 - **Launch-day version "Now on Google Play" (made 2026-11-29, app not live yet then):** same component with `live: true`
-  (text `LIVE_T`, green "এসে গেছে! / Out now!" stamp, install bar to ✓ Installed, "Search Lahjio on Google Play" chip, badge "GET IT ON" / "এখনই পাবেন",
+  (text `LIVE_T`, indigo "এসে গেছে! / Out now!" stamp, install bar to ✓ Installed, "Search Lahjio on Google Play" chip, badge "GET IT ON" / "এখনই পাবেন",
   20-frame `Cover` first). Narration `public/audio/bn/live-{hook,play}.mp3` (Shadhin) and `en/sarah-live-{hook,play}.mp3` (Sarah), lengths in `LIVE_VO`;
   ElevenLabs flow "Lahjio – Now on Google Play narration" `mmKA0xybF2S6rMvngMFl`. Compositions `NowOnPlay-{BN,EN}-{9x16,16x9}`.
   QA `node scripts/render-now-on-play.mjs --stills=0,200,470` → `out/qa/now-on-play/`; render `node scripts/render-now-on-play.mjs` → `out/now-on-play/` (+ `POSTING.md`, add the Play link there).
@@ -90,7 +90,7 @@ The user will keep asking for new videos (e.g. one per feature). Reuse this proj
   round 1 just listen (Arabic only) → round 2 with transliteration + meaning → round 3 "your turn": the "you" lines are
   silent pauses with a mic badge and a countdown bar (the viewer speaks). Hook question → rounds → reused Daily `Outro`.
 - Code: `src/videos/dialogs.ts` (data: lines, clip lengths, UI text `DUI`) and `src/videos/Dialogue.tsx` (timing computed
-  from clip lengths in `dlgTimeline`; flat SVG avatars `Person` kinds `saudi` (ghutra) / `shop` (green cap + polo); layout anchors per format in `L`).
+  from clip lengths in `dlgTimeline`; flat SVG avatars `Person` kinds `saudi` (ghutra) / `shop` (indigo cap + polo); layout anchors per format in `L`).
 - Voices: "them" = Abdulrahman `KfYUTAF49N2CPU3iKuMi`; "you" = **"Fahad - Saudi Professional & Warm"** `YCN2uLvOoKxKJtRmeub3` (a second Saudi
   voice so the two speakers sound different). Clips `public/audio/dialog/d{N}-l{i}.mp3`. Hook narration `public/audio/{bn,en}/dlg{N}-hook.mp3`
   (Shadhin / Leo); round 3 reuses `your-turn.mp3`, outro reuses `outro.mp3`.
@@ -203,7 +203,7 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   "Mobarok English" `4KVzGfTxLD7fdrQOQGKC` (EN), normal pace (no `[slowly]` tag: user said it was too slow). Clips
   `public/audio/mobarok/{bn,en}-d{N}-l{i}.mp3`, lengths in each line's `rep.sec`; a "আবার শোনো / Listen again" chip shows meanwhile.
 - **Bubbles: transliteration BIG, Arabic script small** (user rule, all rounds), meaning from round 2. Labels "সিজন ১ · দোকানে" / "পর্ব N".
-- Avatars: `saudi` (ghutra), `shop` (viewer as shopkeeper, green Lahjio cap), `worker` (viewer as customer, blue shirt).
+- Avatars: `saudi` (ghutra), `shop` (viewer as shopkeeper, indigo Lahjio cap), `worker` (viewer as customer, blue shirt).
   Season 1: viewer is the customer in eps 2–6, 8; the shopkeeper in 1, 7, 9, 10.
 - EN your-turn/outro use Sarah (`sarah-your-turn.mp3`, `sarah-outro.mp3`); EN hooks Sarah (ep 1 hook re-voiced). ElevenLabs flow
   "Lahjio – Season 1 At the shop (ep 2–10)" `GWrXhGQPZmwljVMpDWHk`.
@@ -239,6 +239,11 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   `{Bangla,English}/Day-NN_<title>/` = one folder per posting day (2 videos + that day's Instagram images + `CAPTION.txt`),
   `Day-00_Profile-Setup`, `Milestones_…`, `App-Website-Only/Season-N_…/EpNN-…` (the 21 non-public season episodes),
   plus `00-START-HERE.md` (copy of `UPLOAD-GUIDE.md`, the platform guide) and `01-POSTING-ORDER.md` (day-by-day checklist).
+- **The user follows `UPLOAD-GUIDE.md` + `01-POSTING-ORDER.md` (rewritten 2026-12-29).** Keep both simple and correct: when folders, days or files change, edit `UPLOAD-GUIDE.md`,
+  re-run the build, and check the two agree. `out/PUBLISH-ORDER.md` is retired. The checklist is generated (labels in `videoDays()`), so don't edit it in the package.
+- **Posting day ≠ phrase number:** phrase N is on posting day N+1 (day 1 = promo). Always say which one you mean; the user mixed them up.
+- Covers: only season episodes, Viral Reels and Launch Day open on their cover (frame 0). Promo and global have `COVER-Reel.jpg` + `THUMBNAIL-YouTube.jpg` in their day folder;
+  daily phrases, coming soon and the skit start on an empty frame, so the guide says to pick the frame at ~2 s.
 - Order: day 1 promo + launch grid, days 2–10 daily phrases + week posts, 11 coming soon, 12 skit, 13 global, 14–22 the 9 public
   season episodes (`PUBLIC_EPS`), days 23–51 Instagram "more posts". When new videos are made, add them to `videoDays()` and re-run. Viral Reels go to `{Bangla,English}/Viral-Reels_post-any-day/` (built from `out/viral video/`).
 

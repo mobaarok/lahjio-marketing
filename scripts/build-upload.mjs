@@ -76,6 +76,11 @@ const dailyCap = (day, lang) => {
 };
 const csCap = (lang) => ({title: lang === 'bn' ? 'Lahjio অ্যান্ড্রয়েড অ্যাপ আসছে! | Lahjio' : 'The Lahjio Android app is coming soon | Lahjio', text: section(cs, lang === 'bn' ? /^## Bangla caption/ : /^## English caption/)});
 const skitCap = (lang) => ({title: lang === 'bn' ? 'একটা অক্ষরের ভুল: يبغى না أبغى? | Lahjio' : 'One letter, big mistake: يبغى vs أبغى | Lahjio', text: section(skit, lang === 'bn' ? /^### Bangla/ : /^### English/)});
+const aip = read(path.join(OUT, 'ai-presenter/POSTING.md'));
+const aiCap = (lang) => {
+  const sec = section(aip, lang === 'bn' ? /^### Bangla/ : /^### English/);
+  return {title: sec.match(/\*\*Title:\*\* (.*)/)[1].trim(), text: sec.split(/\r?\n/).filter((l) => l.startsWith('>')).map((l) => l.replace(/^> ?/, '')).join('\n')};
+};
 const globalCap = (lang) => {
   const g = read(path.join(OUT, lang === 'bn' ? 'global-bangla/POSTING.md' : 'global-english/POSTING.md'));
   const yt = section(g, /^## YouTube title/);
@@ -115,6 +120,8 @@ const videoDays = (lang) => {
       const dir = path.relative(OUT, dlgDir(id)).replace(/\\/g, '/');
       return {name: `S${d.season.n}-Ep${pad(d.ep)}-${d.slug}`, v9: `${dir}/${folder}/${V9}`, v16: `${dir}/${folder}/${V16}`, cap: dlgCap(d, lang)};
     }),
+    // added last so days already posted keep their numbers
+    ...(lang !== 'bn' ? [] : [{name: 'AI-Presenter-Ask-the-Price', v9: `ai-presenter/${folder}/${V9}`, v16: `ai-presenter/${folder}/${V16}`, cap: aiCap(lang), note: 'Switch on the AI-generated content label on every platform.'}]), // Bangla only
   ];
   return days;
 };

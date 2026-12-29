@@ -240,3 +240,16 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   plus `00-START-HERE.md` (copy of `UPLOAD-GUIDE.md`, the platform guide) and `01-POSTING-ORDER.md` (day-by-day checklist).
 - Order: day 1 promo + launch grid, days 2–10 daily phrases + week posts, 11 coming soon, 12 skit, 13 global, 14–22 the 9 public
   season episodes (`PUBLIC_EPS`), days 23–51 Instagram "more posts". When new videos are made, add them to `videoDays()` and re-run.
+
+## Realistic AI presenter video (made 2026-12-29)
+- User asked for "a real like human avatar marketing video". **Male presenter only (user: "i only need the male face")**, Bangla only so far. `out/ai-presenter/bangla/` (9:16 + 16:9, ~31 s, `POSTING.md`).
+- Code: `src/videos/Presenter.tsx`, data + word timings `src/videos/presenterData.ts`. Compositions `Presenter-BN-{9x16,16x9}`.
+  Render `node scripts/render-presenter.mjs [--fmt=9x16] [--bundle=<dir>]`; QA stills with `--stills=0,275 --scale=0.35`
+  (`--bundle=<dir> --bundle-only` first, then parallel runs can share the bundle).
+- **HeyGen** connector: Free plan = **1 video a month, 720p, HeyGen watermark** (don't crop or cover the watermark; it sits lower right).
+  One `create_video_from_studio` call can hold several scenes with different avatars, so several clips fit in one render
+  (video `cbdec623606fe18b1a68d66ee334468e`) ; its first 28.00 s = `public/video/presenter-bn.mp4` (git-ignored; download again from HeyGen if missing).
+- AI presenter (fictional, made from a prompt): Bangla man `401b4706a0a2f520c43655012da1735f`. Use this one for new presenter videos.
+- Voice: Shadhin, 3 lines in `public/audio/avatar/bn-{1,2,3}.mp3`, joined as `-full.mp3` with a 2.2 s pause where
+  the Saudi clip `kam-assir.mp3` plays. ElevenLabs `creative_get_flow_run_status` returns per-word timings (used for the captions).
+- Keep the "AI presenter" label and never script the avatar as a real student or testimonial.

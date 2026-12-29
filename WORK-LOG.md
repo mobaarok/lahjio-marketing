@@ -1,7 +1,14 @@
 # Lahjio marketing: work log
 
-What's been made, where it is, and what's still to do. Last updated 2026-11-28.
+What's been made, where it is, and what's still to do. Last updated 2026-12-29.
 Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Videos and images are on Google Drive (not in git).
+
+## Rebrand (2026-12-29)
+- lahjio.com was redesigned (indigo + lime + midnight, smile logo, "lahjio." wordmark, 2,600+ words, 257 lessons). All 182 published videos
+  (9:16 + 16:9, BN + EN) and the 8 promo/global thumbnails are being re-rendered in the new look with the same audio (batch running 2026-12-29: 116 of 182 done at this commit; `out/render-rebrand.log`; `scripts/render-all.mjs` resumes it). Old files: `out/_old-green-design/`.
+- **Google Drive still holds the old green videos** (manual upload by the user from `out/LAHJIO-UPLOAD/`).
+- Instagram images (224: 112 per language), Facebook covers, LinkedIn cover and all profile pictures were redone the same day, with matching captions.
+  Everything on Drive / already on the pages is still the old look until the user uploads the new files.
 
 ## Videos (every one is made in Bangla + English unless noted)
 
@@ -21,6 +28,7 @@ Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Vid
 | Survival Saudi Arabic S2 "Taxi / Uber" (ids 11–20) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/season-2-taxi/` | Not yet |
 | Survival Saudi Arabic S3 "At work / boss" (ids 21–30) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/season-3-worksite/` | Not yet |
 | Viral Reels (2026-11-29): 01 Book vs Saudi Arabic, 02 What Saudis say vs mean, 03 3-second challenge (23–30 s) | 9:16 only (user: "reels only, keep it short"), music, hook = cover frame | `out/viral video/{Bangla,English}/` (+ `POSTING.md`) | Not yet |
+| Realistic AI presenter "Can't ask the price?" (2026-12-29, ~31 s, HeyGen avatar, Free-plan watermark) | 9:16, 16:9, music | `out/ai-presenter/bangla/` (Bangla, male presenter only) (+ `POSTING.md`) | Not yet |
 
 Posting captions and order: `out/PUBLISH-ORDER.md`, `out/daily/POSTING-SCHEDULE.md`, and `POSTING.md` in each video folder.
 

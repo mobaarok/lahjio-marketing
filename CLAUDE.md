@@ -243,7 +243,7 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   season episodes (`PUBLIC_EPS`), days 23–51 Instagram "more posts". When new videos are made, add them to `videoDays()` and re-run.
 
 ## Realistic AI presenter video (made 2026-12-29)
-- User asked for "a real like human avatar marketing video". **Male presenter only (user: "i only need the male face")**, Bangla only so far. `out/ai-presenter/bangla/` (9:16 + 16:9, ~31 s, `POSTING.md`).
+- User asked for "a real like human avatar marketing video". **Male presenter only (user: "i only need the male face")**, **Bangla only: no English version** (user decided 2026-12-29). `out/ai-presenter/bangla/` (9:16 + 16:9, ~31 s, `POSTING.md`).
 - Code: `src/videos/Presenter.tsx`, data + word timings `src/videos/presenterData.ts`. Compositions `Presenter-BN-{9x16,16x9}`.
   Render `node scripts/render-presenter.mjs [--fmt=9x16] [--bundle=<dir>]`; QA stills with `--stills=0,275 --scale=0.35`
   (`--bundle=<dir> --bundle-only` first, then parallel runs can share the bundle).

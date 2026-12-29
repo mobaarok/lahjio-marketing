@@ -218,6 +218,21 @@ for (const lang of ['bn', 'en']) {
     }
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), out.join('\n'));
   }
+  // Viral images: 8 stand-alone Instagram/Facebook posts (user, 2026-12-29)
+  {
+    const src = path.join(ig, '07-viral');
+    const dir = path.join(base, 'Viral-Images_post-any-day');
+    const md = read(path.join(OUT, 'instagram/viral-captions.md'));
+    const out = ['Post on Instagram and Facebook (feed + story). Post in pairs before the normal evening post: day 25 = 01 + 02, day 31 = 03 + 04, day 37 = 05 + 06, day 43 = 07 + 08.', ''];
+    for (const file of fs.readdirSync(src).sort()) {
+      link(path.join(src, file), path.join(dir, file));
+      const sec = section(md, new RegExp('^## ' + file.replace('.png', '') + '$'));
+      const cap = (lang === 'bn' ? sec.split('**EN**')[0].replace('**BN**', '') : sec.split('**EN**')[1] ?? '').trim();
+      if (!cap) throw new Error('no caption for ' + file);
+      out.push(`=== ${file} ===`, cap.replace(/\*\*(Pin the next day:)\*\* /, '\n(Next day, pin this comment) '), '');
+    }
+    fs.writeFileSync(path.join(dir, 'CAPTION.txt'), out.join('\n'));
+  }
   // app-only season episodes (website + app lesson player), never posted on social
   for (const d of DIALOGS.filter((x) => !PUBLIC_EPS.includes(x.id))) {
     const src = path.join(dlgDir(d.id), L[lang].toLowerCase());
@@ -245,6 +260,7 @@ const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm)
   '| `Viral-Reels_post-any-day`: video 03 | any free day, best from day 23 | ☐ | ☐ |',
   '| `Viral-Reels_post-any-day`: video 01 | the next free day | ☐ | ☐ |',
   '| `Viral-Reels_post-any-day`: video 02 | the next free day | ☐ | ☐ |',
+  ...[[25, '01 + 02'], [31, '03 + 04'], [37, '05 + 06'], [43, '07 + 08']].map(([d, n]) => `| \`Viral-Images_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
   '| `AI-Presenter-Video_post-any-day` | any free day (switch on the AI-generated label) | ☐ | ☐ |',
   '| `Launch-Day_Now-On-Google-Play_…` | the day the Android app is live (add the store link to the caption first) | ☐ | ☐ |',
   '| `Milestones_…` | at 100, 500 and 1000 followers | ☐ | ☐ |', '', 'Never post `App-Website-Only/`: it is for the app and website.'];

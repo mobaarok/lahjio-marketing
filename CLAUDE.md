@@ -173,6 +173,13 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   bubble কাম আস-সি'র? = দাম কত?). Text per language in `GTXT`. On Drive in "Lahjio – Learn Saudi Arabic in Bangla" as
   `Thumbnail-YouTube-Bangla.jpg`, `ReelCover-Bangla.jpg`.
 
+## Viral image posts (made 2026-12-29)
+- 8 shareable posts per language (shared words, "on the way" meme, one-word chat, bingo, levels, price-tag test, miss you, 3 words). Code `src/insta/viral.tsx`,
+  still ids `ig--<lang>--07-viral--NN-slug` → `out/instagram/{bangla,english}/07-viral/`; captions `out/instagram/viral-captions.md`.
+- Upload folder `Viral-Images_post-any-day`. Post in pairs (odd = indigo, even = light) before an odd "more post" (days 25, 31, 37, 43) so the grid stays a checkerboard.
+- To add more: new component + `VIRAL_POSTS` entry (always in pairs) + caption section with the same slug. No invented statistics ("90% fail") and no jokes about religion or Saudis.
+- User decision 2026-12-29: **no new videos for days 23+ for now, images only.**
+
 ## Instagram images (made 2026-11-26)
 - **Two accounts:** Bangla = **@lahjiobn**, English = **@lahjioapp** (user corrected this; don't swap them). Same designs, text per language.
 - Remotion stills in `src/insta/` with their own entry `src/insta/root.tsx` (not in `src/index.ts`). `kit.tsx` = frame/header/footer, icons, cards,

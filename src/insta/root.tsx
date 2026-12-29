@@ -8,6 +8,7 @@ import {WEEK1} from './week1';
 import {WEEK2} from './week2';
 import {MILESTONES, MORE} from './more';
 import {GridDay9, GridLaunch, GridWeek, HL, Profile} from './extras';
+import {VIRAL_POSTS} from './viral';
 import {Lang, LangProvider} from './kit';
 import {SOCIAL} from '../social/social';
 
@@ -27,6 +28,7 @@ const stillsFor = (lang: Lang): S[] => {
     ...WEEK2.map((p) => ({id: id('04-week-2/' + p.file), C: p.C, w: 1080, h: 1350})),
     ...MORE.map((p) => ({id: id('05-more-posts/' + p.file), C: p.C, w: 1080, h: 1350})),
     ...MILESTONES.map((p) => ({id: id('06-milestones/' + p.file), C: p.C, w: 1080, h: 1350})),
+    ...VIRAL_POSTS.map((p) => ({id: id('07-viral/' + p.file), C: p.C, w: 1080, h: 1350})),
   ];
   return list.map((s) => {
     const Inner = s.C;

@@ -201,12 +201,18 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - QA: `powershell -ExecutionPolicy Bypass -File scripts/pdf-to-png.ps1 <pdf> <out-dir>` renders the real PDF pages (Windows' own engine). Long phrases put the Arabic on the second line.
 - Upload folder `Free-PDF_50-Saudi-Phrases`. The numbers on the last page (2,600+, 13 job packs, free for now) must match lahjio.com.
 
+## "Before you fly" pack (made 2026-12-29)
+- 10-page PDF (checklist, 36 phrases, emergency numbers), one-page A4 sheet with an agency stamp box, announcement post ("comment FLY"), agency text. BN is for Bangladeshis (BMET card); EN is for any country.
+  Data `src/pdf/fly.mjs`, layout `scripts/build-fly-pack.mjs` → `out/fly-pack/` (+ `messages.md`). Upload folder `Before-You-Fly-Pack`. Links and QR go to `/{bn,en}/blog/50-phrases-before-flying/`.
+- The phrase-guide design (`guideCss`, `phrasePages`, `guideFoot`) lives in `src/pdf/kit.mjs` and is shared with the driver PDF: rebuild and check both after changing it.
+- Practical facts (emergency numbers, SFDA medicine permit, BMET card) were checked on 2026-12-29. Re-check before a reprint, and don't add rules without a source.
+
 ## Driver phrase PDF + A4 QR poster (made 2026-12-29)
 - Data `src/pdf/driver.mjs` (36 phrases in 6 pages, marked say/hear, fare numbers, 8 poster phrases), layout `scripts/build-driver-poster.mjs`, shared print bits + `qr()` in `src/pdf/kit.mjs`.
   Output `out/driver-pdf/` and `out/poster/` (`{bangla,english}/` + `messages.md`), PDFs in git. For another job: add a data file and reuse the `guide` layout.
 - **`lahjio.com/en` and `/bn` show a 404 page** (the server still answers 200, so curl doesn't notice). The home page opens in Bangla for new visitors and has no language link, so the EN poster QR goes to
   `/en/learn/` and the driver PDFs go to `/{bn,en}/blog/arabic-for-drivers/`. Printed QR codes can't be changed: those addresses must keep working.
-- After any change, decode the QR from the rendered page (jsqr + pngjs, install them outside the project). In Git Bash, don't run `pdf-to-png.ps1` with `&` + `wait`: it never returns.
+- After any change, decode the QR from the rendered page (jsqr + pngjs, install them outside the project). Run `pdf-to-png.ps1` with the PowerShell tool: started from Git Bash it renders the pages but often never returns.
 - Upload folders `Free-PDF_Driver-Phrases` and `Poster-A4_print-and-hang`.
 
 ## WhatsApp cards (made 2026-12-29)

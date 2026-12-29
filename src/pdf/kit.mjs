@@ -46,3 +46,54 @@ export const printPdf = (html, htmlFile, pdf) => {
   const raw = fs.readFileSync(pdf).toString('latin1');
   console.log(pdf, Math.round(raw.length / 1024) + ' KB', (raw.match(/\/Type\s*\/Page\b/g) || []).length + ' page(s)', (raw.match(/\/URI \(/g) || []).length + ' links');
 };
+
+// ── "Phrase guide" design (driver PDF, before-you-fly PDF): 720x1018 pages, 6 phrases a page, say/hear icons ──
+export const icon = (d, size, color, w = 2.4) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:block">${d}</svg>`;
+const MOUTH = '<path d="M3 4h18v13H11l-6 4v-4H3z"/><path d="M7.500 8.500h9M7.500 12.500h5"/>';
+const EAR = '<path d="M3 15v-3a9 9 0 0 1 18 0v3"/><path d="M3 15h3v6H4.5A1.5 1.5 0 0 1 3 19.5z"/><path d="M21 15h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5z"/>'; // headphones
+export const CHECK = '<path d="M4 12.5l5 5L20 6.5"/>';
+
+export const guideCss = `${baseCss('720px', '1018px')}
+.p{background:#f6f4ef;padding:44px 48px 0}
+.ind{background:#5145e5;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:24px;font-weight:700;background:#eeecff;color:#3b30c4;border-radius:99px;padding:6px 22px}
+h2{font-size:44px;line-height:1.2;margin:18px 0 12px}
+.key{display:flex;gap:26px;font-size:21px;color:#4a4660;margin-bottom:12px}.key span{display:flex;align-items:center;gap:9px}
+.rows{flex:1;display:flex;flex-direction:column;gap:10px}
+.r{flex:1;background:#fff;border:2px solid #e9e5dd;border-radius:20px;display:flex;align-items:center;padding:0 22px 0 16px;gap:18px}
+.w{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.k{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.say{background:#c8f26d}.hear{background:#ffd9cd}
+.g{flex:1;min-width:0}
+.tr{font-size:32px;font-weight:700;line-height:1.2;color:#3b30c4;white-space:nowrap}
+.me{font-size:23px;line-height:1.35;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.me .ar{font-size:25px;color:#6e6a80;line-height:1.3}
+.mis{background:#13102b;color:#fff;border-radius:22px;padding:14px 24px 16px;margin-top:14px;font-size:23px;line-height:1.35}
+.mis b{color:#c8f26d;font-weight:700}
+.foot{height:60px;display:flex;align-items:center;justify-content:space-between;font-size:20px;color:#6e6a80;flex-shrink:0}
+.foot a{color:#3b30c4;font-weight:700}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1}
+.num div{background:#fff;border:2px solid #e9e5dd;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.num b{font-size:46px;font-weight:800;line-height:1.05}
+`;
+export const guideFoot = (lang, url) => `<div class="foot"><span>${lang === 'bn' ? 'শুনে শুনে শেখো, ফ্রি' : 'Learn with audio, free'}</span><a href="${url}">lahjio.com</a></div>`;
+const chip = (who, big) => `<i class="${big ? 'w' : 'k'} ${who}">${icon(who === 'say' ? MOUTH : EAR, big ? 30 : 20, '#13102b')}</i>`;
+// from = number of the first phrase page, total = number shown after the slash
+export const phrasePages = (PAGES, lang, {foot, total, from = 1}) => {
+  const k = lang === 'bn' ? 0 : 1;
+  const t = (b, e) => (k ? e : b);
+  const n = (x) => (k ? String(x) : bnNum(x));
+  return PAGES.map((p, i) => `<section class="p">
+    <div class="top">${logo}<span class="tag">${n(i + from)} / ${n(total)}</span></div>
+    <h2><span class="mark">${p.title[k]}</span></h2>
+    <div class="key"><span>${chip('say')}${t('তুমি বলবে', 'You say')}</span><span>${chip('hear')}${t('তুমি শুনবে', 'You hear')}</span></div>
+    <div class="rows">${p.rows.map((r) => `<div class="r">${chip(r[0], true)}<div class="g"><div class="tr">${r[2 + k]}</div><div class="me"><span>${r[4 + k]}</span><span class="ar">${[r[1]].flat()[k] ?? r[1]}</span></div></div></div>`).join('')}</div>
+    <div class="mis"><b>${p.tip[k][0]}</b> ${p.tip[k][1]}</div>${foot}
+  </section>`).join('');
+};
+export const screenshot = (html, htmlFile, png, w, h) => {
+  fs.mkdirSync(path.dirname(png), {recursive: true});
+  fs.writeFileSync(htmlFile, html);
+  execFileSync(chrome(), ['--headless', '--disable-gpu', '--allow-file-access-from-files', '--virtual-time-budget=4000', `--screenshot=${path.resolve(png)}`, `--window-size=${w},${h}`, '--hide-scrollbars', String(pathToFileURL(path.resolve(htmlFile)))], {stdio: 'ignore'});
+};

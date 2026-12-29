@@ -50,6 +50,7 @@ Posting captions and order: `UPLOAD-GUIDE.md` (the guide), `out/LAHJIO-UPLOAD/01
 | 12 – Job phrase sheets (2026-12-29) | 12 | Not yet: `Job-Phrase-Sheets_post-any-day` in the upload folder |
 | 13 – Driver phrase PDF, 36 phrases, 9 pages (2026-12-29) | 1 PDF | Not yet: `Free-PDF_Driver-Phrases` in the upload folder |
 | 14 – A4 poster with QR code (2026-12-29) | 1 PDF | Not yet: `Poster-A4_print-and-hang` in the upload folder (print it) |
+| 15 – "Before you fly" pack (2026-12-29) | 2 PDFs + 1 image | Not yet: `Before-You-Fly-Pack` in the upload folder |
 
 Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and `MORE-POSTS-PLAN.md`.
 

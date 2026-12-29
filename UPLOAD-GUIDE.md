@@ -88,6 +88,16 @@ Folder: `Free-PDF_50-Saudi-Phrases`. A 10-page PDF for people in their first wee
 4. Send the reply text by direct message to everyone who comments "PDF". Try to do it the same day.
 5. On WhatsApp, send the PDF file itself with the WhatsApp text.
 
+## "Before you fly" pack
+
+Folder: `Before-You-Fly-Pack`. For people who are about to leave for Saudi, and for the agencies that send them.
+
+1. **Post:** upload the PDF to Google Drive (**Anyone with the link → Viewer**) and put your link in place of `[PDF LINK]` in `CAPTION.txt`. Post `IG-Post_Before-You-Fly.png`,
+   then send the reply text to everyone who comments "FLY". Don't post it in the same week as the "50 phrases" PDF post.
+2. **WhatsApp and Facebook groups:** send the PDF to people who are about to fly.
+3. **Agencies:** send the agency text first. If they say yes, send the A4 sheet and the PDF. The sheet has a box for the agency's name and stamp.
+   Print it at **Actual size (100%)**.
+
 ## Free PDF for drivers
 
 Folder: `Free-PDF_Driver-Phrases`. 36 phrases for taxi, house and delivery drivers, plus the numbers for the fare (9 pages).

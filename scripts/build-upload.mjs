@@ -291,6 +291,20 @@ for (const lang of ['bn', 'en']) {
     link(path.join(OUT, 'poster', low, `Lahjio-Poster-A4-${L[lang]}.pdf`), path.join(pos, `Lahjio-Poster-A4-${L[lang]}.pdf`));
     fs.writeFileSync(path.join(pos, 'HOW-TO.txt'), ['Print: A4, colour, "Actual size" (100%). Scan the QR with your own phone before you print many.', 'Ask the owner before you hang it.', '', '=== WHAT TO SAY TO THE SHOP ===', part(read(path.join(OUT, 'poster/messages.md')), 'SHOP'), ''].join('\n'));
   }
+  // "Before you fly" pack: PDF, A4 sheet, announcement post, texts (user, 2026-12-29)
+  {
+    const src = path.join(OUT, 'fly-pack', L[lang].toLowerCase());
+    const dir = path.join(base, 'Before-You-Fly-Pack');
+    for (const file of fs.readdirSync(src)) link(path.join(src, file), path.join(dir, file));
+    const md = read(path.join(OUT, 'fly-pack/messages.md'));
+    const part = (h) => {
+      const sec = section(md, new RegExp('^## ' + h + '$'));
+      const x = (lang === 'bn' ? sec.split('**EN**')[0].replace('**BN**', '') : sec.split('**EN**')[1] ?? '').trim();
+      if (!x) throw new Error('no fly-pack text for ' + h);
+      return x;
+    };
+    fs.writeFileSync(path.join(dir, 'CAPTION.txt'), ['=== INSTAGRAM + FACEBOOK POST (IG-Post_Before-You-Fly.png) ===', part('INSTAGRAM'), '', '=== REPLY to everyone who comments FLY (put your PDF link in first) ===', part('REPLY'), '', '=== WHATSAPP (send the PDF file with this text) ===', part('WHATSAPP'), '', '=== TRAVEL AND RECRUITMENT AGENCIES (send first, then the A4 sheet and the PDF) ===', part('AGENCY'), ''].join('\n'));
+  }
   // WhatsApp cards: 12 square images to forward (user, 2026-12-29)
   {
     const src = path.join(ig, '09-whatsapp');
@@ -355,6 +369,7 @@ const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm)
   ...[25, 29, 31, 35, 37, 41, 43, 47].map((d, i) => [d, `${pad(i * 2 + 1)} + ${pad(i * 2 + 2)}`]).map(([d, n]) => `| \`Viral-Images_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
   ...JOB_PAIRS.map(([d, n]) => `| \`Job-Phrase-Sheets_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
   '| `Free-PDF_50-Saudi-Phrases` | any day, then pin the post | ☐ | ☐ |',
+  '| `Before-You-Fly-Pack` | any day, then send it to agencies | ☐ | ☐ |',
   '| `Free-PDF_Driver-Phrases` | any day, WhatsApp and Facebook groups | ☐ | ☐ |',
   '| `Poster-A4_print-and-hang` | print it, any time | ☐ | ☐ |',
   '| `WhatsApp-Cards_send-2-or-3-a-week`: 01 to 12 | WhatsApp only, 2 or 3 a week, start any time | ☐ | ☐ |',

@@ -2,42 +2,13 @@
 // → out/driver-pdf/{bangla,english}/Lahjio-Driver-Phrases-*.pdf (9 pages, same size as the "50 phrases" PDF)
 // → out/poster/{bangla,english}/Lahjio-Poster-A4-*.pdf (1 page, 10 mm white margin so any printer can print it)
 import {PAGES, NUMBERS, POSTER} from '../src/pdf/driver.mjs';
-import {baseCss, logo, bnNum, qr, printPdf} from '../src/pdf/kit.mjs';
+import {baseCss, logo, bnNum, qr, printPdf, icon, CHECK, guideCss, phrasePages, guideFoot} from '../src/pdf/kit.mjs';
 
 // QR and link targets. lahjio.com/en and /bn are NOT pages (they show 404): only use addresses checked in a browser.
 // utm_* = how scans show up in Google Analytics.
 const DRIVER_URL = (l) => `https://lahjio.com/${l}/blog/arabic-for-drivers/?utm_source=driver-pdf`;
 const POSTER_URL = {bn: 'https://lahjio.com/?utm_source=poster', en: 'https://lahjio.com/en/learn/?utm_source=poster'};
 
-const icon = (d, size, color, w = 2.4) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:block">${d}</svg>`;
-const MOUTH = '<path d="M3 4h18v13H11l-6 4v-4H3z"/><path d="M7.500 8.500h9M7.500 12.500h5"/>';
-const EAR = '<path d="M3 15v-3a9 9 0 0 1 18 0v3"/><path d="M3 15h3v6H4.5A1.5 1.5 0 0 1 3 19.5z"/><path d="M21 15h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5z"/>'; // headphones
-const CHECK = '<path d="M4 12.5l5 5L20 6.5"/>';
-
-const guideCss = `${baseCss('720px', '1018px')}
-.p{background:#f6f4ef;padding:44px 48px 0}
-.ind{background:#5145e5;color:#fff}
-.top{display:flex;justify-content:space-between;align-items:center}
-.tag{font-size:24px;font-weight:700;background:#eeecff;color:#3b30c4;border-radius:99px;padding:6px 22px}
-h2{font-size:44px;line-height:1.2;margin:18px 0 12px}
-.key{display:flex;gap:26px;font-size:21px;color:#4a4660;margin-bottom:12px}.key span{display:flex;align-items:center;gap:9px}
-.rows{flex:1;display:flex;flex-direction:column;gap:10px}
-.r{flex:1;background:#fff;border:2px solid #e9e5dd;border-radius:20px;display:flex;align-items:center;padding:0 22px 0 16px;gap:18px}
-.w{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.k{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center}
-.say{background:#c8f26d}.hear{background:#ffd9cd}
-.g{flex:1;min-width:0}
-.tr{font-size:32px;font-weight:700;line-height:1.2;color:#3b30c4;white-space:nowrap}
-.me{font-size:23px;line-height:1.35;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.me .ar{font-size:25px;color:#6e6a80;line-height:1.3}
-.mis{background:#13102b;color:#fff;border-radius:22px;padding:14px 24px 16px;margin-top:14px;font-size:23px;line-height:1.35}
-.mis b{color:#c8f26d;font-weight:700}
-.foot{height:60px;display:flex;align-items:center;justify-content:space-between;font-size:20px;color:#6e6a80;flex-shrink:0}
-.foot a{color:#3b30c4;font-weight:700}
-.num{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1}
-.num div{background:#fff;border:2px solid #e9e5dd;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.num b{font-size:46px;font-weight:800;line-height:1.05}
-`;
 const car = `<svg width="624" height="250" viewBox="0 0 624 250" style="display:block">
   <rect x="0" y="222" width="624" height="8" rx="4" fill="#3b30c4"/>
   <path d="M176 126 L226 50 Q234 38 250 38 H384 Q400 38 410 50 L466 126 Z" fill="#c8f26d"/>
@@ -54,8 +25,7 @@ const guide = (lang) => {
   const n = (x) => (k ? String(x) : bnNum(x));
   const url = DRIVER_URL(lang);
   const total = PAGES.reduce((a, p) => a + p.rows.length, 0);
-  const foot = `<div class="foot"><span>${t('শুনে শুনে শেখো, ফ্রি', 'Learn with audio, free')}</span><a href="${url}">lahjio.com</a></div>`;
-  const chip = (who, big) => `<i class="${big ? 'w' : 'k'} ${who}">${icon(who === 'say' ? MOUTH : EAR, big ? 30 : 20, '#13102b')}</i>`;
+  const foot = guideFoot(lang, url);
   const cover = `<section class="p ind">
     <div class="top">${logo}<span class="tag" style="background:#13102b;color:#c8f26d">${t('ফ্রি PDF', 'Free PDF')}</span></div>
     <div style="font-size:${t(80, 78)}px;font-weight:700;line-height:1.14;margin-top:44px">${t('ড্রাইভারের<br><span style="color:#c8f26d">সৌদি আরবি</span>', 'Saudi Arabic<br><span style="color:#c8f26d">for drivers</span>')}</div>
@@ -66,13 +36,7 @@ const guide = (lang) => {
     </div>
     <div style="position:absolute;left:48px;right:48px;bottom:40px;display:flex;justify-content:space-between;font-size:25px"><span>${t('ট্যাক্সি · বাসার ড্রাইভার · ডেলিভারি', 'Taxi · house driver · delivery')}</span><a href="${url}" style="color:#c8f26d;font-weight:800">lahjio.com</a></div>
   </section>`;
-  const pages = PAGES.map((p, i) => `<section class="p">
-    <div class="top">${logo}<span class="tag">${n(i + 1)} / ${n(PAGES.length + 1)}</span></div>
-    <h2><span class="mark">${p.title[k]}</span></h2>
-    <div class="key"><span>${chip('say')}${t('তুমি বলবে', 'You say')}</span><span>${chip('hear')}${t('তুমি শুনবে', 'You hear')}</span></div>
-    <div class="rows">${p.rows.map((r) => `<div class="r">${chip(r[0], true)}<div class="g"><div class="tr">${r[2 + k]}</div><div class="me"><span>${r[4 + k]}</span><span class="ar">${r[1]}</span></div></div></div>`).join('')}</div>
-    <div class="mis"><b>${p.tip[k][0]}</b> ${p.tip[k][1]}</div>${foot}
-  </section>`).join('');
+  const pages = phrasePages(PAGES, lang, {foot, total: PAGES.length + 1});
   const numbers = `<section class="p">
     <div class="top">${logo}<span class="tag">${n(PAGES.length + 1)} / ${n(PAGES.length + 1)}</span></div>
     <h2><span class="mark">${t('ভাড়ার সংখ্যা', 'Numbers for the fare')}</span></h2>

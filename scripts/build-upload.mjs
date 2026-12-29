@@ -120,8 +120,6 @@ const videoDays = (lang) => {
       const dir = path.relative(OUT, dlgDir(id)).replace(/\\/g, '/');
       return {name: `S${d.season.n}-Ep${pad(d.ep)}-${d.slug}`, v9: `${dir}/${folder}/${V9}`, v16: `${dir}/${folder}/${V16}`, cap: dlgCap(d, lang)};
     }),
-    // added last so days already posted keep their numbers
-    {name: 'AI-Presenter-Ask-the-Price', v9: `ai-presenter/${folder}/${V9}`, v16: `ai-presenter/${folder}/${V16}`, cap: aiCap(lang), note: 'Switch on the AI-generated content label on every platform.'},
   ];
   return days;
 };
@@ -191,6 +189,15 @@ for (const lang of ['bn', 'en']) {
     const text = section(nop, lang === 'bn' ? /^## Bangla caption/ : /^## English caption/);
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), ['=== VIDEO ===', `YouTube title: ${title}`, '', text, '', 'Note: post only when the app is live. Replace [PLAY LINK] with the store link. Pin this video (replaces the coming-soon pin).', ''].join('\n'));
   }
+  // AI presenter video: stand-alone folder, not in the numbered calendar (user, 2026-12-29)
+  {
+    const folder = L[lang].toLowerCase();
+    const dir = path.join(base, 'AI-Presenter-Video_post-any-day');
+    link(path.join(OUT, `ai-presenter/${folder}/${V9}`), path.join(dir, V9));
+    link(path.join(OUT, `ai-presenter/${folder}/${V16}`), path.join(dir, V16));
+    const c = aiCap(lang);
+    fs.writeFileSync(path.join(dir, 'CAPTION.txt'), ['=== VIDEO ===', `YouTube title: ${c.title}`, '', c.text, '', 'Note: Switch on the AI-generated content label on every platform.', ''].join('\n'));
+  }
   // app-only season episodes (website + app lesson player), never posted on social
   for (const d of DIALOGS.filter((x) => !PUBLIC_EPS.includes(x.id))) {
     const src = path.join(dlgDir(d.id), L[lang].toLowerCase());
@@ -214,6 +221,7 @@ const order = ['# Posting order: day by day checklist', '', 'One folder per day,
   '| 0 | `Day-00_Profile-Setup` | none | profile + 5 highlights | ☐ | ☐ |',
   ...summary.bn.map((r) => `| ${r.day} | \`${r.name}\` | ${r.video ? 'yes' : 'none'} | ${r.ig ? (r.ig > 1 ? r.ig + ' posts' : '1 post') : 'none'} | ☐ | ☐ |`),
   '', 'Milestones: post `Milestones_…` images when you reach 100 and 1000 followers.',
-  '', 'Launch day: post `Launch-Day_Now-On-Google-Play_…` the day the Android app is live on Google Play (add the store link to the caption first).'];
+  '', 'Launch day: post `Launch-Day_Now-On-Google-Play_…` the day the Android app is live on Google Play (add the store link to the caption first).',
+  '', 'Any day: post `AI-Presenter-Video_post-any-day` whenever you like (switch on the AI-generated label).'];
 fs.writeFileSync(path.join(PKG, '01-POSTING-ORDER.md'), order.join('\n') + '\n');
 console.log('built', PKG, Object.fromEntries(Object.entries(summary).map(([k, v]) => [k, v.length + ' days'])));

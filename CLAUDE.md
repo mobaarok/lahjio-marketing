@@ -255,4 +255,5 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - Voices: BN Shadhin; EN "Mason Reed" (native American male, listed as "Johnny" in results) `II2zvu784M1JmLdcOa7B`, because a male face needs a male voice
   (the cloned "Mobarok English" voice no longer exists in the ElevenLabs account). 3 lines each in `public/audio/avatar/{bn,en}-{1,2,3}.mp3`, joined as `-full.mp3` with a 2.2 s pause where
   the Saudi clip `kam-assir.mp3` plays. ElevenLabs `creative_get_flow_run_status` returns per-word timings (used for the captions).
+- Upload package: stand-alone folder `AI-Presenter-Video_post-any-day` per language, not a numbered day (user, 2026-12-29).
 - Keep the "AI presenter" label and never script the avatar as a real student or testimonial.

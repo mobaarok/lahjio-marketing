@@ -88,6 +88,23 @@ Folder: `Free-PDF_50-Saudi-Phrases`. A 10-page PDF for people in their first wee
 4. Send the reply text by direct message to everyone who comments "PDF". Try to do it the same day.
 5. On WhatsApp, send the PDF file itself with the WhatsApp text.
 
+## Free PDF for drivers
+
+Folder: `Free-PDF_Driver-Phrases`. 36 phrases for taxi, house and delivery drivers, plus the numbers for the fare (9 pages).
+
+1. On WhatsApp, send the PDF file to drivers you know, with the text from `CAPTION.txt`.
+2. For Facebook groups, upload the PDF to Google Drive (**Anyone with the link → Viewer**) and put your link in place of `[PDF LINK]`.
+3. It goes well with sheet 01 (driver) in `Job-Phrase-Sheets_post-any-day`: post the sheet, then send the PDF to people who want more.
+
+## A4 poster with a QR code
+
+Folder: `Poster-A4_print-and-hang`. For Bangladeshi groceries, restaurants, worker housing, barbers and travel agencies.
+
+1. Print it on A4 in colour, at **Actual size (100%)**. Any print shop can do it.
+2. Print one first and scan the QR with your own phone. Then print the rest.
+3. **Ask the owner before you hang it.** What to say is in `HOW-TO.txt`. Near the cash desk, at eye level, works best.
+4. Scans show up in Google Analytics with the source `poster`.
+
 ## WhatsApp cards
 
 Folder: `WhatsApp-Cards_send-2-or-3-a-week`. 12 square cards, one phrase each, made to be forwarded. Start any time.

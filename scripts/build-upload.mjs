@@ -274,6 +274,23 @@ for (const lang of ['bn', 'en']) {
     }
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), out.join('\n'));
   }
+  // Driver phrase PDF + A4 QR poster (user, 2026-12-29)
+  {
+    const part = (md, h) => {
+      const sec = section(md, new RegExp('^## ' + h + '$'));
+      const x = (lang === 'bn' ? sec.split('**EN**')[0].replace('**BN**', '') : sec.split('**EN**')[1] ?? '').trim();
+      if (!x) throw new Error('no text for ' + h);
+      return x;
+    };
+    const low = L[lang].toLowerCase();
+    const drv = path.join(base, 'Free-PDF_Driver-Phrases');
+    link(path.join(OUT, 'driver-pdf', low, `Lahjio-Driver-Phrases-${L[lang]}.pdf`), path.join(drv, `Lahjio-Driver-Phrases-${L[lang]}.pdf`));
+    const dm = read(path.join(OUT, 'driver-pdf/messages.md'));
+    fs.writeFileSync(path.join(drv, 'CAPTION.txt'), ['=== WHATSAPP (send the PDF file with this text) ===', part(dm, 'WHATSAPP'), '', '=== FACEBOOK GROUPS (put your PDF link in first) ===', part(dm, 'FACEBOOK'), ''].join('\n'));
+    const pos = path.join(base, 'Poster-A4_print-and-hang');
+    link(path.join(OUT, 'poster', low, `Lahjio-Poster-A4-${L[lang]}.pdf`), path.join(pos, `Lahjio-Poster-A4-${L[lang]}.pdf`));
+    fs.writeFileSync(path.join(pos, 'HOW-TO.txt'), ['Print: A4, colour, "Actual size" (100%). Scan the QR with your own phone before you print many.', 'Ask the owner before you hang it.', '', '=== WHAT TO SAY TO THE SHOP ===', part(read(path.join(OUT, 'poster/messages.md')), 'SHOP'), ''].join('\n'));
+  }
   // WhatsApp cards: 12 square images to forward (user, 2026-12-29)
   {
     const src = path.join(ig, '09-whatsapp');
@@ -338,6 +355,8 @@ const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm)
   ...[25, 29, 31, 35, 37, 41, 43, 47].map((d, i) => [d, `${pad(i * 2 + 1)} + ${pad(i * 2 + 2)}`]).map(([d, n]) => `| \`Viral-Images_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
   ...JOB_PAIRS.map(([d, n]) => `| \`Job-Phrase-Sheets_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
   '| `Free-PDF_50-Saudi-Phrases` | any day, then pin the post | ☐ | ☐ |',
+  '| `Free-PDF_Driver-Phrases` | any day, WhatsApp and Facebook groups | ☐ | ☐ |',
+  '| `Poster-A4_print-and-hang` | print it, any time | ☐ | ☐ |',
   '| `WhatsApp-Cards_send-2-or-3-a-week`: 01 to 12 | WhatsApp only, 2 or 3 a week, start any time | ☐ | ☐ |',
   '| `AI-Presenter-Video_post-any-day` | any free day (switch on the AI-generated label) | ☐ | ☐ |',
   '| `Launch-Day_Now-On-Google-Play_…` | the day the Android app is live (add the store link to the caption first) | ☐ | ☐ |',

@@ -201,6 +201,14 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - QA: `powershell -ExecutionPolicy Bypass -File scripts/pdf-to-png.ps1 <pdf> <out-dir>` renders the real PDF pages (Windows' own engine). Long phrases put the Arabic on the second line.
 - Upload folder `Free-PDF_50-Saudi-Phrases`. The numbers on the last page (2,600+, 13 job packs, free for now) must match lahjio.com.
 
+## Driver phrase PDF + A4 QR poster (made 2026-12-29)
+- Data `src/pdf/driver.mjs` (36 phrases in 6 pages, marked say/hear, fare numbers, 8 poster phrases), layout `scripts/build-driver-poster.mjs`, shared print bits + `qr()` in `src/pdf/kit.mjs`.
+  Output `out/driver-pdf/` and `out/poster/` (`{bangla,english}/` + `messages.md`), PDFs in git. For another job: add a data file and reuse the `guide` layout.
+- **`lahjio.com/en` and `/bn` show a 404 page** (the server still answers 200, so curl doesn't notice). The home page opens in Bangla for new visitors and has no language link, so the EN poster QR goes to
+  `/en/learn/` and the driver PDFs go to `/{bn,en}/blog/arabic-for-drivers/`. Printed QR codes can't be changed: those addresses must keep working.
+- After any change, decode the QR from the rendered page (jsqr + pngjs, install them outside the project). In Git Bash, don't run `pdf-to-png.ps1` with `&` + `wait`: it never returns.
+- Upload folders `Free-PDF_Driver-Phrases` and `Poster-A4_print-and-hang`.
+
 ## WhatsApp cards (made 2026-12-29)
 - 12 square cards per language (1080×1080), one phrase each, made to be forwarded: `src/insta/whatsapp.tsx` (data in `CARDS`), still ids `ig--<lang>--09-whatsapp--NN-slug`.
   Messages with a tappable link: `out/whatsapp/messages.md`. Upload folder `WhatsApp-Cards_send-2-or-3-a-week` (+ `MESSAGES.txt`).

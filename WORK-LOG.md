@@ -48,6 +48,8 @@ Posting captions and order: `UPLOAD-GUIDE.md` (the guide), `out/LAHJIO-UPLOAD/01
 | 10 – WhatsApp cards, square (2026-12-29) | 12 | Not yet: `WhatsApp-Cards_send-2-or-3-a-week` in the upload folder |
 | 11 – Free PDF "50 Saudi phrases" + announcement post (2026-12-29) | 1 PDF + 1 image | Not yet: `Free-PDF_50-Saudi-Phrases` in the upload folder |
 | 12 – Job phrase sheets (2026-12-29) | 12 | Not yet: `Job-Phrase-Sheets_post-any-day` in the upload folder |
+| 13 – Driver phrase PDF, 36 phrases, 9 pages (2026-12-29) | 1 PDF | Not yet: `Free-PDF_Driver-Phrases` in the upload folder |
+| 14 – A4 poster with QR code (2026-12-29) | 1 PDF | Not yet: `Poster-A4_print-and-hang` in the upload folder (print it) |
 
 Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and `MORE-POSTS-PLAN.md`.
 

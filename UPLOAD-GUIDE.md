@@ -61,7 +61,24 @@ The promo takes posting day 1, so the phrase video that says "Day 1" goes out on
 
 Several `IG-carousel_slide-…` files = one carousel post. Select all the slides together, in order.
 
-## Extra videos (not tied to a day)
+## Ramadan and Eid 2027 (fixed dates)
+
+Folder: `Ramadan-Eid-2027_post-on-the-dates`. 10 images for Instagram and Facebook, feed and story. Go by the **calendar date**, whatever posting day you are on.
+
+| Images | Date | Why |
+|---|---|---|
+| 01 + 02 | Monday 1 February 2027 | One week before Ramadan |
+| 03 + 04 | Sunday 7 February 2027, evening | When the Ramadan moon is announced |
+| 05 + 06 | Sunday 14 February 2027, afternoon | First week of Ramadan |
+| 07 + 08 | Wednesday 24 February 2027, afternoon | Eid shopping time |
+| 09 + 10 | Monday 8 March 2027, evening | When Eid is announced |
+
+- **The moon decides.** Ramadan is expected on 8 February and Eid on 9 March. If it moves by a day, post 03 + 04 and 09 + 10 on the evening it is announced.
+- **Your normal day folder still goes out** on these dates. Post the two Ramadan images before it.
+- **Grid colours:** post first the image whose colour is different from your last post (odd numbers are indigo, even are cream).
+- **If `Viral-Images` are planned for the same day,** post those the next day, with the same colour rule.
+
+## Extra videos and images (not tied to a day)
 
 | Folder | When |
 |---|---|

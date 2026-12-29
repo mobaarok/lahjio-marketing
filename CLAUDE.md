@@ -182,6 +182,12 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - To add more: new component + `VIRAL_POSTS` entry (always in pairs) + caption section with the same slug. No invented statistics ("90% fail") and no jokes about religion or Saudis.
 - User decision 2026-12-29: **no new videos for days 23+ for now, images only.**
 
+## Ramadan and Eid pack 2027 (made 2026-12-29)
+- 10 image posts per language in 5 date-bound pairs (1, 7, 14, 24 Feb and 8 Mar 2027; expected Ramadan 8 Feb, Eid 9 Mar, moon decides). Code `src/insta/ramadan.tsx`,
+  still ids `ig--<lang>--08-ramadan-eid--NN-slug`; captions `out/instagram/ramadan-captions.md`; dates in `RAMADAN` in `build-upload.mjs` and in `UPLOAD-GUIDE.md` (keep both the same).
+- Upload folder `Ramadan-Eid-2027_post-on-the-dates`. Pairs work on any day: the image with the other colour than the last post goes first.
+- QA: `bash scripts/qa-viral-images.sh <id-regex> 08-ramadan-eid` (second argument = folder). Next year: change the dates and re-render.
+
 ## Instagram images (made 2026-11-26)
 - **Two accounts:** Bangla = **@lahjiobn**, English = **@lahjioapp** (user corrected this; don't swap them). Same designs, text per language.
 - Remotion stills in `src/insta/` with their own entry `src/insta/root.tsx` (not in `src/index.ts`). `kit.tsx` = frame/header/footer, icons, cards,

@@ -105,6 +105,15 @@ const dlgDir = (id) => {
   const sdir = fs.readdirSync(path.join(OUT, 'dialogs')).find((f) => f.startsWith(`season-${d.season.n}-`));
   return path.join(OUT, 'dialogs', sdir, `dialog-${pad(id)}-${d.slug}`);
 };
+// Ramadan + Eid pack 2027: 2 images per date (user, 2026-12-29). Dates follow the Umm al-Qura calendar.
+const RAMADAN_DIR = 'Ramadan-Eid-2027_post-on-the-dates';
+const RAMADAN = [
+  ['01 + 02', 'Monday 1 February 2027', 'one week before Ramadan'],
+  ['03 + 04', 'Sunday 7 February 2027, evening', 'when the Ramadan moon is announced'],
+  ['05 + 06', 'Sunday 14 February 2027, afternoon', 'first week of Ramadan'],
+  ['07 + 08', 'Wednesday 24 February 2027, afternoon', 'Eid shopping time'],
+  ['09 + 10', 'Monday 8 March 2027, evening', 'when Eid is announced'],
+];
 const PUBLIC_EPS = [1, 4, 7, 11, 12, 15, 22, 25, 27]; // YouTube/social picks (GUIDELINE.md); the rest are app-only
 
 const videoDays = (lang) => {
@@ -233,6 +242,23 @@ for (const lang of ['bn', 'en']) {
     }
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), out.join('\n'));
   }
+  // Ramadan + Eid pack: 10 dated Instagram/Facebook images
+  {
+    const src = path.join(ig, '08-ramadan-eid');
+    const dir = path.join(base, RAMADAN_DIR);
+    const md = read(path.join(OUT, 'instagram/ramadan-captions.md'));
+    const out = ['Post on Instagram and Facebook (feed + story), 2 images on each date:', ...RAMADAN.map(([n, d, w]) => `  ${n}: ${d} (${w})`), '',
+      'If the moon moves Ramadan or Eid by a day, post 03 + 04 and 09 + 10 on the evening it is announced.',
+      'Grid colours: post first the image whose colour is different from your last post (01, 03, 05, 07, 09 are indigo; 02, 04, 06, 08, 10 are cream).', ''];
+    for (const file of fs.readdirSync(src).sort()) {
+      link(path.join(src, file), path.join(dir, file));
+      const sec = section(md, new RegExp('^## ' + file.replace('.png', '') + '$'));
+      const cap = (lang === 'bn' ? sec.split('**EN**')[0].replace('**BN**', '') : sec.split('**EN**')[1] ?? '').trim();
+      if (!cap) throw new Error('no caption for ' + file);
+      out.push(`=== ${file} ===`, cap, '');
+    }
+    fs.writeFileSync(path.join(dir, 'CAPTION.txt'), out.join('\n'));
+  }
   // app-only season episodes (website + app lesson player), never posted on social
   for (const d of DIALOGS.filter((x) => !PUBLIC_EPS.includes(x.id))) {
     const src = path.join(dlgDir(d.id), L[lang].toLowerCase());
@@ -256,6 +282,8 @@ const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm)
   '| Day | What it is | Folder | Video | Instagram | Bangla | English |', '|---|---|---|---|---|---|---|',
   '| 0 | Set up the profiles | `Day-00_Profile-Setup` | none | picture + 5 highlights | ☐ | ☐ |',
   ...summary.bn.map((r) => `| ${r.day} | ${r.label} | \`${r.name}\`${summary.en[r.day - 1].name !== r.name ? ` (English: \`${summary.en[r.day - 1].name}\`)` : ''} | ${r.video ? (r.yt ? 'yes, 16x9 too' : 'yes') : 'none'} | ${r.ig ? (r.ig > 1 ? r.ig + ' posts' : '1 post') : 'none'} | ☐ | ☐ |`),
+  '', '## Ramadan and Eid 2027 (fixed dates)', '', `Folder: \`${RAMADAN_DIR}\`. These dates count, whatever posting day you are on.`, '', '| Images | Date | Why | Bangla | English |', '|---|---|---|---|---|',
+  ...RAMADAN.map(([n, d, w]) => `| ${n} | ${d} | ${w} | ☐ | ☐ |`),
   '', '## Not tied to a day', '', '| Folder | When | Bangla | English |', '|---|---|---|---|',
   '| `Viral-Reels_post-any-day`: video 03 | any free day, best from day 23 | ☐ | ☐ |',
   '| `Viral-Reels_post-any-day`: video 01 | the next free day | ☐ | ☐ |',

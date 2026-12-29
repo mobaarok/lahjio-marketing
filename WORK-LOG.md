@@ -44,6 +44,7 @@ Posting captions and order: `UPLOAD-GUIDE.md` (the guide), `out/LAHJIO-UPLOAD/01
 | 6 – More posts (41-post series, 8 carousels of 5 slides) | 73 | Yes (carousel slides named `NN-slug_slide-N.png`) |
 | 7 – Milestones (100 / 500 / 1000 followers, green + light) | 6 | Yes |
 | 8 – Viral image posts (2026-12-29) | 16 | Not yet: `Viral-Images_post-any-day` in the upload folder |
+| 9 – Ramadan and Eid pack 2027 (2026-12-29) | 10 | Not yet: `Ramadan-Eid-2027_post-on-the-dates` in the upload folder |
 
 Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and `MORE-POSTS-PLAN.md`.
 
@@ -52,7 +53,7 @@ Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and
 - Survival Saudi Arabic seasons 4–7 (next: Bank & money transfer), funny skit #2+.
 - 4:5 versions of promo #1 and the global videos (offered, not made).
 - Video ideas list (not started): job-specific phrase packs, "don't say this" corrections, Bengali–Arabic shared words,
-  numbers and money, directions, Ramadan/Eid specials, weekly recap, long YouTube compilation, comment-reply videos.
+  numbers and money, directions, Ramadan/Eid videos (images are done), weekly recap, long YouTube compilation, comment-reply videos.
 
 ## Notes
 - Drive connector limit is ~7 MB per file; bigger videos get a smaller copy in a `drive/` subfolder (see CLAUDE.md).

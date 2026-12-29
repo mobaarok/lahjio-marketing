@@ -7,7 +7,7 @@ import {Person} from '../videos/avatars';
 import {Ar, Grad, Icon, Post, V, ink, sub, useNum, useT} from './kit';
 
 
-const Head: React.FC<{v: V; a: string; b: string; size?: number; note?: string}> = ({v, a, b, size = 76, note}) => (
+export const Head: React.FC<{v: V; a: string; b: string; size?: number; note?: string}> = ({v, a, b, size = 76, note}) => (
   <div style={{textAlign: 'center', fontSize: size, fontWeight: 700, lineHeight: 1.2, marginTop: 14}}>
     {a}
     <br />
@@ -16,7 +16,7 @@ const Head: React.FC<{v: V; a: string; b: string; size?: number; note?: string}>
   </div>
 );
 // call to action in a filled pill: the reason to comment / share
-const Cta: React.FC<{v: V; icon: string; t: string}> = ({v, icon, t}) => (
+export const Cta: React.FC<{v: V; icon: string; t: string}> = ({v, icon, t}) => (
   <div style={{display: 'flex', justifyContent: 'center', marginTop: 34}}>
     <div style={{display: 'flex', alignItems: 'center', gap: 16, fontSize: 38, fontWeight: 700, borderRadius: 999, padding: '16px 40px', background: v === 'green' ? C.mint : C.ink, color: v === 'green' ? C.ink : '#fff', whiteSpace: 'nowrap'}}>
       <Icon name={icon} size={44} color={v === 'green' ? C.ink : C.mint} stroke={2.4} />
@@ -24,7 +24,7 @@ const Cta: React.FC<{v: V; icon: string; t: string}> = ({v, icon, t}) => (
     </div>
   </div>
 );
-const Mid: React.FC<{children: React.ReactNode; gap?: number}> = ({children, gap = 18}) => (
+export const Mid: React.FC<{children: React.ReactNode; gap?: number}> = ({children, gap = 18}) => (
   <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap, marginTop: 24}}>{children}</div>
 );
 

@@ -240,7 +240,7 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   `Day-00_Profile-Setup`, `Milestones_…`, `App-Website-Only/Season-N_…/EpNN-…` (the 21 non-public season episodes),
   plus `00-START-HERE.md` (copy of `UPLOAD-GUIDE.md`, the platform guide) and `01-POSTING-ORDER.md` (day-by-day checklist).
 - Order: day 1 promo + launch grid, days 2–10 daily phrases + week posts, 11 coming soon, 12 skit, 13 global, 14–22 the 9 public
-  season episodes (`PUBLIC_EPS`), days 23–51 Instagram "more posts". When new videos are made, add them to `videoDays()` and re-run.
+  season episodes (`PUBLIC_EPS`), days 23–51 Instagram "more posts". When new videos are made, add them to `videoDays()` and re-run. Viral Reels go to `{Bangla,English}/Viral-Reels_post-any-day/` (built from `out/viral video/`).
 
 ## Realistic AI presenter video (made 2026-12-29)
 - User asked for "a real like human avatar marketing video". **Male presenter only (user: "i only need the male face")**, same man in Bangla and English (English added on request 2026-12-29). `out/ai-presenter/{bangla,english}/` (9:16 + 16:9, ~31 s, `POSTING.md`).

@@ -13,6 +13,7 @@ LAHJIO-UPLOAD/
     …
     Day-51_Instagram-…/     ← day 51
     Milestones_…/           ← post when you reach 100 / 1000 followers
+    Viral-Reels_post-any-day/ ← 3 short Reels + captions (Reels, TikTok, Shorts)
     App-Website-Only/       ← season episodes for the Lahjio app and website (don't post these on social)
   English/                  ← the same for the English accounts (@lahjioapp, …)
 ```

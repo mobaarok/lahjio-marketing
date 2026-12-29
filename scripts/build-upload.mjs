@@ -198,6 +198,22 @@ for (const lang of ['bn', 'en']) {
     const c = aiCap(lang);
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), ['=== VIDEO ===', `YouTube title: ${c.title}`, '', c.text, '', 'Note: Switch on the AI-generated content label on every platform.', ''].join('\n'));
   }
+  // Viral Reels (9:16 only): stand-alone folder with one caption file (user, 2026-12-29)
+  {
+    const src = path.join(OUT, 'viral video', L[lang]);
+    const dir = path.join(base, 'Viral-Reels_post-any-day');
+    const md = read(path.join(OUT, 'viral video/POSTING.md'));
+    const out = ['Post on Reels, TikTok and YouTube Shorts. Suggested order: 03, then 01, then 02, one per day in the evening.', ''];
+    for (const file of fs.readdirSync(src).filter((x) => x.endsWith('.mp4')).sort()) {
+      link(path.join(src, file), path.join(dir, file));
+      const after = md.split('\n').slice(md.split('\n').findIndex((l) => l.includes(`${L[lang]}/${file}`)) + 1);
+      const end = after.findIndex((l) => !l.startsWith('>'));
+      const cap = after.slice(0, end).map((l) => l.replace(/^> ?/, ''));
+      if (!cap.length) throw new Error('no caption for ' + file);
+      out.push(`=== ${file} ===`, ...cap, '');
+    }
+    fs.writeFileSync(path.join(dir, 'CAPTION.txt'), out.join('\n'));
+  }
   // app-only season episodes (website + app lesson player), never posted on social
   for (const d of DIALOGS.filter((x) => !PUBLIC_EPS.includes(x.id))) {
     const src = path.join(dlgDir(d.id), L[lang].toLowerCase());

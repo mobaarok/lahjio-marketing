@@ -242,6 +242,20 @@ for (const lang of ['bn', 'en']) {
     }
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), out.join('\n'));
   }
+  // Free PDF "50 Saudi phrases" + its announcement post (user, 2026-12-29)
+  {
+    const src = path.join(OUT, 'free-pdf', L[lang].toLowerCase());
+    const dir = path.join(base, 'Free-PDF_50-Saudi-Phrases');
+    for (const file of fs.readdirSync(src)) link(path.join(src, file), path.join(dir, file));
+    const md = read(path.join(OUT, 'free-pdf/messages.md'));
+    const part = (h) => {
+      const sec = section(md, new RegExp('^## ' + h + '$'));
+      const x = (lang === 'bn' ? sec.split('**EN**')[0].replace('**BN**', '') : sec.split('**EN**')[1] ?? '').trim();
+      if (!x) throw new Error('no PDF text for ' + h);
+      return x;
+    };
+    fs.writeFileSync(path.join(dir, 'CAPTION.txt'), ['=== INSTAGRAM + FACEBOOK POST (IG-Post_Free-PDF.png) ===', part('INSTAGRAM'), '', '=== REPLY to everyone who comments PDF (put your PDF link in first) ===', part('REPLY'), '', '=== WHATSAPP (send the PDF file with this text) ===', part('WHATSAPP'), ''].join('\n'));
+  }
   // WhatsApp cards: 12 square images to forward (user, 2026-12-29)
   {
     const src = path.join(ig, '09-whatsapp');
@@ -304,6 +318,7 @@ const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm)
   '| `Viral-Reels_post-any-day`: video 01 | the next free day | ☐ | ☐ |',
   '| `Viral-Reels_post-any-day`: video 02 | the next free day | ☐ | ☐ |',
   ...[25, 29, 31, 35, 37, 41, 43, 47].map((d, i) => [d, `${pad(i * 2 + 1)} + ${pad(i * 2 + 2)}`]).map(([d, n]) => `| \`Viral-Images_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
+  '| `Free-PDF_50-Saudi-Phrases` | any day, then pin the post | ☐ | ☐ |',
   '| `WhatsApp-Cards_send-2-or-3-a-week`: 01 to 12 | WhatsApp only, 2 or 3 a week, start any time | ☐ | ☐ |',
   '| `AI-Presenter-Video_post-any-day` | any free day (switch on the AI-generated label) | ☐ | ☐ |',
   '| `Launch-Day_Now-On-Google-Play_…` | the day the Android app is live (add the store link to the caption first) | ☐ | ☐ |',

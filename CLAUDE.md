@@ -188,6 +188,12 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - Upload folder `Ramadan-Eid-2027_post-on-the-dates`. Pairs work on any day: the image with the other colour than the last post goes first.
 - QA: `bash scripts/qa-viral-images.sh <id-regex> 08-ramadan-eid` (second argument = folder). Next year: change the dates and re-render.
 
+## Free PDF "50 Saudi phrases for your first week" (made 2026-12-29)
+- 10 pages (cover, how to use, 7 day pages, CTA), BN + EN. Phrases `src/pdf/phrases50.mjs` (must stay exactly 50, no repeats), layout + announcement image `scripts/build-pdf.mjs`
+  (HTML printed by Remotion's headless Chrome; no Python needed). Output `out/free-pdf/{bangla,english}/`, texts `out/free-pdf/messages.md`. PDFs are in git.
+- QA: `powershell -ExecutionPolicy Bypass -File scripts/pdf-to-png.ps1 <pdf> <out-dir>` renders the real PDF pages (Windows' own engine). Long phrases put the Arabic on the second line.
+- Upload folder `Free-PDF_50-Saudi-Phrases`. The numbers on the last page (2,600+, 13 job packs, free for now) must match lahjio.com.
+
 ## WhatsApp cards (made 2026-12-29)
 - 12 square cards per language (1080×1080), one phrase each, made to be forwarded: `src/insta/whatsapp.tsx` (data in `CARDS`), still ids `ig--<lang>--09-whatsapp--NN-slug`.
   Messages with a tappable link: `out/whatsapp/messages.md`. Upload folder `WhatsApp-Cards_send-2-or-3-a-week` (+ `MESSAGES.txt`).

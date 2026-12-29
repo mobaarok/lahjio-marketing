@@ -78,6 +78,16 @@ Folder: `Ramadan-Eid-2027_post-on-the-dates`. 10 images for Instagram and Facebo
 - **Grid colours:** post first the image whose colour is different from your last post (odd numbers are indigo, even are cream).
 - **If `Viral-Images` are planned for the same day,** post those the next day, with the same colour rule.
 
+## Free PDF: 50 Saudi phrases
+
+Folder: `Free-PDF_50-Saudi-Phrases`. A 10-page PDF for people in their first week in Saudi, one page a day.
+
+1. Upload the PDF to Google Drive, choose **Share → Anyone with the link → Viewer**, and copy the link.
+2. Open `CAPTION.txt` and put your link in place of `[PDF LINK]` in the reply text.
+3. Post `IG-Post_Free-PDF.png` on Instagram and Facebook with its caption, then **pin it** to the top of your profile.
+4. Send the reply text by direct message to everyone who comments "PDF". Try to do it the same day.
+5. On WhatsApp, send the PDF file itself with the WhatsApp text.
+
 ## WhatsApp cards
 
 Folder: `WhatsApp-Cards_send-2-or-3-a-week`. 12 square cards, one phrase each, made to be forwarded. Start any time.

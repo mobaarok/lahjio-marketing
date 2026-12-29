@@ -61,8 +61,8 @@ export const W1Cover: React.FC = () => {
     <Post v="light" tag={t('দিন ১ · সেভ করো', 'Day 1 · Save this')}>
       <div style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center'}}>
         <div style={{fontSize: 58, fontWeight: 600, color: C.body}}>{t('সৌদিতে প্রথম দিনেই লাগবে', 'You need these on day one in Saudi')}</div>
-        <div style={{fontSize: 200, fontWeight: 700, lineHeight: 1.3, marginTop: 4}}>
-          <Grad>{t('৫টি', '5')}</Grad>
+        <div style={{fontSize: 190, fontWeight: 700, lineHeight: 1, margin: '14px 0 20px', background: C.mint, color: C.ink, borderRadius: 40, padding: t('56px 40px 10px', '22px 50px 26px')}}>
+          {t('৫টি', '5')}
         </div>
         <div style={{fontSize: 104, fontWeight: 700, lineHeight: 1.1}}>{t('আরবি বাক্য', 'Arabic phrases')}</div>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, marginTop: 50}}>
@@ -426,7 +426,7 @@ export const W7Recap: React.FC = () => {
       <Card style={{flex: 1, marginTop: 30, padding: '10px 34px', display: 'flex', flexDirection: 'column'}}>
         {PHRASES.slice(0, 7).map((p, i) => (
           <div key={p.slug} style={{flex: 1, display: 'flex', alignItems: 'center', gap: 22, borderBottom: i < 6 ? `2px solid ${C.line}` : 'none'}}>
-            <div style={{width: 62, height: 62, borderRadius: 62, background: 'linear-gradient(135deg, #5145e5, #6a5ff0)', color: '#fff', fontSize: 32, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
+            <div style={{width: 62, height: 62, borderRadius: 62, background: '#5145e5', color: '#fff', fontSize: 32, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
               {n(p.day)}
             </div>
             <div style={{flex: 1}}>

@@ -10,13 +10,13 @@ import {WEEK2} from './week2';
 
 // Profile picture 1080 x 1080. Instagram crops it to a circle, so the mark sits well inside.
 export const Profile: React.FC = () => (
-  <AbsoluteFill style={{background: GREEN_BG, alignItems: 'center', justifyContent: 'center'}}>
-    <svg width={700} height={700} viewBox="0 0 200 200">
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round" transform="translate(4 -6)">
-        <path d="M96 40 V112 C96 138 81 150 63 150 C48 150 40 141 40 128" stroke="#fff" strokeWidth="22" />
-        <path d="M126 68 Q141 86 126 104" stroke={C.mint} strokeWidth="9" />
-        <path d="M144 52 Q170 86 144 120" stroke={C.mint} strokeWidth="9" />
-      </g>
+  <AbsoluteFill style={{background: C.mint, alignItems: 'center', justifyContent: 'center'}}>
+    {/* the logo's face, full-bleed lime (Instagram/Facebook crop to a circle) */}
+    <svg width={860} height={860} viewBox="0 0 200 200" style={{marginTop: -50}}>
+      <circle cx="74" cy="78" r="13" fill={C.ink} />
+      <circle cx="126" cy="78" r="13" fill={C.ink} />
+      <path d="M46 108 Q46 160 100 160 Q154 160 154 108" fill="none" stroke={C.ink} strokeWidth="16" strokeLinecap="round" />
+      <circle cx="100" cy="124" r="10" fill={C.green} />
     </svg>
   </AbsoluteFill>
 );

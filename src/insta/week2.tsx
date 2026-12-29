@@ -80,7 +80,7 @@ export const W9Name: React.FC = () => {
                 borderRadius: 40,
                 borderBottomLeftRadius: b.me ? 40 : 10,
                 borderBottomRightRadius: b.me ? 10 : 40,
-                background: b.me ? 'linear-gradient(135deg, #5145e5, #6a5ff0)' : '#fff',
+                background: b.me ? '#5145e5' : '#fff',
                 color: b.me ? '#fff' : C.ink,
                 border: b.me ? 'none' : `2px solid ${C.line}`,
                 boxShadow: '0 14px 30px rgba(19,16,43,0.10)',

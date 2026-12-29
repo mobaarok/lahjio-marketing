@@ -1,6 +1,6 @@
 # Facebook page + LinkedIn company page: profile picture and cover
 
-All images use the same Lahjio "J" mark as Instagram, so every account looks the same.
+All images use the same Lahjio smile logo as Instagram, so every account looks the same.
 Check `previews/` to see how each cover looks on a phone and on a computer.
 
 ## Facebook page
@@ -40,7 +40,7 @@ Millions of Bangladeshi and South Asian workers live in Saudi Arabia, but most A
 
 How it works:
 • Short audio lessons built around real situations: shopping, taxis, the workplace, the hospital, the bank
-• Flashcards and 3 quiz types to practise listening and speaking
+• Flashcards and quick quizzes to practise listening and speaking
 • Smart review (spaced repetition) so words stick
 • Daily goals, XP and streaks: 5 minutes a day is enough
 • Pronunciation written in your own letters, so you can speak before you can read Arabic script

@@ -447,7 +447,7 @@ const SayCard: React.FC<{label: Tx; p: Ph; accent?: boolean}> = ({label, p, acce
         borderRadius: 40,
         padding: '20px 40px 26px',
         textAlign: 'center',
-        background: accent ? 'linear-gradient(135deg, #5145e5, #6a5ff0)' : '#fff',
+        background: accent ? '#5145e5' : '#fff',
         color: accent ? '#fff' : C.ink,
         boxShadow: '0 16px 36px rgba(19,16,43,0.12)',
       }}
@@ -502,7 +502,7 @@ export const MythPost: React.FC<{v: V; tag: string; myth: Tx; fact: Tx; ex?: [st
       <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 26}}>
         <Card style={{padding: '34px 44px', borderRadius: 44, color: C.ink, border: 'none'}}>
           {head(false)}
-          <div style={{fontSize: 56, fontWeight: 700, lineHeight: 1.2, marginTop: 20, color: '#64748b'}}>“{x(myth)}”</div>
+          <div style={{fontSize: 56, fontWeight: 700, lineHeight: 1.2, marginTop: 20, color: C.muted}}>“{x(myth)}”</div>
         </Card>
         <Card style={{padding: '34px 44px', borderRadius: 44, color: C.ink, border: v === 'light' ? `4px solid ${C.mint}` : 'none'}}>
           {head(true)}
@@ -549,7 +549,7 @@ export const ChatSlide: React.FC<{i: number; of: number; icon: string; title: Tx
                 borderRadius: 40,
                 borderBottomLeftRadius: b.me ? 40 : 10,
                 borderBottomRightRadius: b.me ? 10 : 40,
-                background: b.me ? 'linear-gradient(135deg, #5145e5, #6a5ff0)' : '#fff',
+                background: b.me ? '#5145e5' : '#fff',
                 color: b.me ? '#fff' : C.ink,
                 border: b.me ? 'none' : `2px solid ${C.line}`,
                 boxShadow: '0 14px 30px rgba(19,16,43,0.10)',
@@ -653,7 +653,7 @@ export const MilestonePost: React.FC<{v: V; count: string}> = ({v, count}) => {
     <Post v={v} tag={t('ধন্যবাদ', 'Thank you')}>
       <div style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center'}}>
         <Icon name="heart" size={120} color={v === 'light' ? C.green : '#fff'} fill={v === 'light' ? C.mint : 'rgba(255,255,255,0.3)'} stroke={2} />
-        <div style={{fontSize: 250, fontWeight: 800, lineHeight: 1.05, marginTop: 20}}>
+        <div style={{fontSize: v === 'light' ? 220 : 250, fontWeight: 800, lineHeight: 1.1, marginTop: 30, marginBottom: v === 'light' ? 6 : 0}}>
           <Hi v={v}>{n(count)}</Hi>
         </div>
         <div style={{fontSize: 76, fontWeight: 700}}>{t('জন ফলোয়ার!', 'followers!')}</div>

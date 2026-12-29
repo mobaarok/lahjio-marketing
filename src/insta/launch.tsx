@@ -134,7 +134,7 @@ export const L4Features: React.FC = () => {
       <div style={{flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 46}}>
         {[
           {icon: 'headphones', t: t('অডিও লেসন', 'Audio lessons'), d: t('প্রতিটি শব্দ নেটিভ সৌদি উচ্চারণে', 'Native Saudi audio for every word')},
-          {icon: 'cards', t: t('ফ্ল্যাশকার্ড ও কুইজ', 'Flashcards & quizzes'), d: t('৩ ধরনের কুইজে প্র্যাকটিস', 'Practice with 3 quiz types')},
+          {icon: 'cards', t: t('ফ্ল্যাশকার্ড ও কুইজ', 'Flashcards & quizzes'), d: t('ছোট কুইজে প্র্যাকটিস', 'Practice with quick quizzes')},
           {icon: 'refresh', t: t('স্মার্ট রিভিউ', 'Smart review'), d: t('ভুলে যাওয়ার আগেই রিভিশন', 'Review just before you forget')},
           {icon: 'flame', t: t('গোল ও স্ট্রিক', 'Goals & streaks'), d: t('XP আর প্রতিদিনের লক্ষ্য', 'XP and a daily goal')},
         ].map((c) => (
@@ -163,7 +163,7 @@ export const L5Numbers: React.FC = () => {
         {[
           {n: t('২৬০০+', '2,600+'), l: t('শব্দ ও বাক্য', 'words & phrases')},
           {n: t('২৫৭', '257'), l: t('লেসন', 'lessons')},
-          {n: t('৩', '3'), l: t('ধরনের কুইজ', 'quiz types')},
+          {n: t('৪৫', '45'), l: t('কোর্স', 'courses')},
           {n: t('৫', '5'), l: t('মিনিট, প্রতিদিন', 'minutes a day')},
         ].map((s) => (
           <div
@@ -178,7 +178,7 @@ export const L5Numbers: React.FC = () => {
               justifyContent: 'center',
             }}
           >
-            <div style={{fontSize: 150, fontWeight: 700, lineHeight: 1}}>{s.n}</div>
+            <div style={{fontSize: s.n.length > 4 ? 124 : 150, fontWeight: 700, lineHeight: 1.2}}>{s.n}</div>
             <div style={{fontSize: 40, fontWeight: 600, marginTop: 14, color: 'rgba(255,255,255,0.92)'}}>{s.l}</div>
           </div>
         ))}
@@ -296,7 +296,7 @@ export const L8Habit: React.FC = () => {
         <Card style={{padding: '40px 44px'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 24}}>
             <div style={{width: 110, height: 110, borderRadius: 32, background: '#ffeee8', border: '2px solid #fed7aa', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-              <Icon name="flame" size={70} color={C.amber} fill="#ffc9b8" stroke={2} />
+              <Icon name="flame" size={70} color={C.amber} fill="#c8f26d" stroke={2} />
             </div>
             <div>
               <div style={{fontSize: 60, fontWeight: 700, lineHeight: 1.1}}>{t('৭ দিনের স্ট্রিক!', '7-day streak!')}</div>
@@ -306,7 +306,7 @@ export const L8Habit: React.FC = () => {
           <div style={{display: 'flex', justifyContent: 'space-between', marginTop: 34}}>
             {days.map((d, i) => (
               <div key={i} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
-                <div style={{width: 92, height: 92, borderRadius: 92, background: 'linear-gradient(135deg, #5145e5, #6a5ff0)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                <div style={{width: 92, height: 92, borderRadius: 92, background: '#5145e5', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                   <svg width={46} height={46} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                   </svg>
@@ -319,13 +319,13 @@ export const L8Habit: React.FC = () => {
         <Card style={{padding: '36px 44px'}}>
           <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
             <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
-              <Icon name="bolt" size={54} color={C.amber} fill="#ffc9b8" />
+              <Icon name="bolt" size={54} color={C.amber} fill="#c8f26d" />
               <span style={{fontSize: 44, fontWeight: 700}}>{t('আজকের লক্ষ্য', "Today's goal")}</span>
             </div>
             <span style={{fontSize: 42, fontWeight: 700, color: C.green}}>{t('৪০ / ৫০ XP', '40 / 50 XP')}</span>
           </div>
           <div style={{height: 34, borderRadius: 34, background: C.line, marginTop: 24, overflow: 'hidden'}}>
-            <div style={{width: '80%', height: '100%', borderRadius: 34, background: 'linear-gradient(90deg, #5145e5, #6a5ff0)'}} />
+            <div style={{width: '80%', height: '100%', borderRadius: 34, background: '#5145e5'}} />
           </div>
         </Card>
       </div>

@@ -10,8 +10,8 @@
 //    The company logo overlaps the cover's lower left, so the text sits from ~25% of the width to the right.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {C, FBN, GRAD} from '../theme';
-import {Logo} from '../parts';
+import {C, FBN} from '../theme';
+import {GradText, Logo, Word} from '../parts';
 import {Ar, Bg, GREEN_BG, Icon, useLang} from '../insta/kit';
 
 const T = {
@@ -45,7 +45,7 @@ const PHRASES = {
     {tr: 'আবগা মোয়া', ar: 'أبغى موية', mean: 'পানি চাই'},
   ],
   en: [
-    {tr: "kam is-si'r?", ar: 'كم السعر؟', mean: 'How much?'},
+    {tr: "kam as-si'r?", ar: 'كم السعر؟', mean: 'How much?'},
     {tr: 'wein?', ar: 'وين؟', mean: 'Where?'},
     {tr: 'abgha moya', ar: 'أبغى موية', mean: 'I want water'},
   ],
@@ -79,7 +79,7 @@ const Bubble: React.FC<{p: {tr: string; ar: string; mean: string}; k: number; ta
 const LogoRow: React.FC<{size: number; color?: string}> = ({size, color = C.ink}) => (
   <div style={{display: 'flex', alignItems: 'center', gap: size * 0.28}}>
     <Logo size={size} />
-    <span style={{fontSize: size * 0.72, fontWeight: 700, color, letterSpacing: -0.5}}>Lahjio</span>
+    <span style={{fontSize: size * 0.8, color, lineHeight: 1}}><Word /></span>
   </div>
 );
 
@@ -91,14 +91,14 @@ export const FbCover: React.FC = () => {
   return (
     <AbsoluteFill style={{fontFamily: FBN}}>
       <Bg v="light" />
-      {/* soft green wash behind the right side */}
+      {/* soft indigo wash behind the right side */}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 620px 520px at 88% 45%, rgba(106,95,240,0.16), transparent 70%)'}} />
       {/* main block: centred, inside the desktop band (y 150-774) */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 150, height: 624, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14}}>
         <LogoRow size={70} />
         <div style={{fontSize: 112, fontWeight: 700, color: C.ink, lineHeight: 1.08, textAlign: 'center', marginTop: 2, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
           <span>{t.head1}</span>
-          <span style={{backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{t.head2}</span>
+          <GradText>{t.head2}</GradText>
         </div>
         <div style={{display: 'flex', gap: 16, marginTop: 6}}>
           {t.places.map((p) => (
@@ -116,7 +116,7 @@ export const FbCover: React.FC = () => {
       {/* bubbles: top-left and right side only (bottom-left is under the page's profile picture) */}
       <Bubble p={ph[1]} k={0.9} tail="left" style={{left: 80, top: 185, transform: 'rotate(-4deg)'}} />
       <Bubble p={ph[0]} k={0.82} tail="right" style={{right: 50, top: 190, transform: 'rotate(3deg)'}} />
-      <Bubble p={ph[2]} k={0.82} tail="right" style={{right: 80, top: 500, transform: 'rotate(-3deg)'}} />
+      <Bubble p={ph[2]} k={lang === 'en' ? 0.74 : 0.82} tail="right" style={{right: lang === 'en' ? 36 : 80, top: lang === 'en' ? 440 : 500, transform: 'rotate(-3deg)'}} />
     </AbsoluteFill>
   );
 };
@@ -126,12 +126,13 @@ export const LiCover: React.FC = () => {
   const ph = PHRASES.en;
   return (
     <AbsoluteFill style={{fontFamily: FBN, background: GREEN_BG, overflow: 'hidden'}}>
-      <AbsoluteFill style={{background: 'radial-gradient(circle 700px at 85% 0%, rgba(255,255,255,0.16), transparent 70%)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(circle 700px at 85% 0%, rgba(255,255,255,0.08), transparent 70%)'}} />
       <svg width={760} height={760} viewBox="0 0 200 200" style={{position: 'absolute', left: -230, top: -190, opacity: 0.1}}>
-        <g fill="none" stroke="#fff" strokeLinecap="round" strokeWidth="9">
-          <path d="M60 68 Q75 100 60 132" />
-          <path d="M84 48 Q112 100 84 152" />
-          <path d="M108 28 Q150 100 108 172" />
+        <g fill="#fff">
+          <circle cx="74" cy="78" r="13" />
+          <circle cx="126" cy="78" r="13" />
+          <circle cx="100" cy="124" r="10" />
+          <path d="M46 108 Q46 160 100 160 Q154 160 154 108" fill="none" stroke="#fff" strokeWidth="16" strokeLinecap="round" />
         </g>
       </svg>
       {/* text from ~27% of the width: clear of the company logo */}

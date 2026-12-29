@@ -11,7 +11,7 @@ Feed posts are 1080 × 1350 (4:5). `03-grid-preview/` shows how the profile will
 - **Bio:**
   ```
   🇸🇦 Learn real spoken Saudi Arabic
-  🎧 773+ words with native audio · 5 min a day
+  🎧 2,600+ words with native audio · 5 min a day
   🆓 Start free 👇
   ```
 - **Link:** `https://lahjio.com`
@@ -30,8 +30,8 @@ Hashtags (end of every caption):
 | 1 | `01-welcome.png` | As-salamu alaykum! 👋 Welcome to Lahjio. Living in Saudi or moving soon? Learn the Arabic people actually speak there, a few minutes a day. Follow along! |
 | 2 | `02-what-is-lahjio.png` | What is Lahjio? 📱 Short audio lessons, flashcards, quizzes and smart review for real spoken Saudi Arabic. Start free 👉 lahjio.com |
 | 3 | `03-who-is-it-for.png` | Ask the price at the shop, give directions in a taxi, talk to your boss at work: say everyday things in Arabic 🛒🚕💼 |
-| 4 | `04-features.png` | What you get ✅ Native Saudi audio for every word, 3 quiz types, review just before you forget, and daily goals and streaks. |
-| 5 | `05-numbers.png` | Everyday Saudi Arabic in one app: 773+ words & phrases, 72 lessons, just 5 minutes a day ⏱️ |
+| 4 | `04-features.png` | What you get ✅ Native Saudi audio for every word, quick quizzes, review just before you forget, and daily goals and streaks. |
+| 5 | `05-numbers.png` | Everyday Saudi Arabic in one app: 2,600+ words & phrases, 257 lessons, just 5 minutes a day ⏱️ |
 | 6 | `06-sample-phrase.png` | This is how you learn 👇 كيف حالك؟ (kef halak?) = How are you? Reply: الحمد لله (alhamdulillah). Save it! |
 | 7 | `07-how-to-start.png` | Getting started is easy: 1) open lahjio.com 2) pick a lesson 3) practice 5 minutes a day. Completely free! |
 | 8 | `08-daily-habit.png` | A little every day, better every day 🔥 Keep your streak, earn XP, and speak Arabic with confidence. |

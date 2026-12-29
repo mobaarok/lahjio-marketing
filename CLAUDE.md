@@ -183,13 +183,14 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - Google Drive: "Lahjio Instagram – Bangla (@lahjiobn)" https://drive.google.com/drive/folders/1KNUTXeaUbqtd_rZjwRh7BtKKyjqTBj9w and
   "Lahjio Instagram – English (@lahjioapp)" https://drive.google.com/drive/folders/1Mj19smZYKyyysKea5Nu1r4ca9VhdMMOf. The Drive connector can't replace a file's content: re-upload and trash the old one.
 - Feed 1080×1350; the grid crops to 3:4, so keep content in the centre ~1000px. Posts alternate green/light so the grid is a checkerboard: keep alternating for new posts.
+- Since the Dec 2026 rebrand the "green" variant (`v="green"`, `GREEN_BG`, `followers-*-green`) is **indigo**; names kept. QA: `node scripts/render-insta.mjs <regex> 0.3` then `node scripts/qa-insta-sheets.mjs` → `out/qa/sheets/ig-*.png`.
 - Avoid emoji in images (use SVG icons). Watch Bengali double meanings (e.g. غالي "gali" reads as an insult).
 
 ## Facebook page + LinkedIn company page images (made 2026-11-29)
 - Code `src/social/social.tsx` (registered in `src/insta/root.tsx`, ids `social--<platform>--<lang>--<name>`). Render: `node scripts/render-social.mjs`
   → `out/social/` (+ `SETUP.md`, `previews/` with phone + computer views and the profile picture on top). Copied into the upload package as
   `Facebook-LinkedIn-Profile-Setup/`.
-- Profile picture = the Instagram "J" mark (`Profile`): Facebook 1080², LinkedIn logo 400² (downscaled with ffmpeg).
+- Profile picture = the smile logo's face on full-bleed lime (`Profile`): Facebook 1080², LinkedIn logo 400². No ffmpeg needed any more.
 - Facebook cover **1640 × 924**: phones show all of it (640×360), computers the middle 1640×624 band → text stays in y 150–774,
   lower-left kept empty for the profile picture. BN + EN versions. Phrase bubbles: transliteration big, Arabic small.
 - LinkedIn company cover **2256 × 382** (2× 1128×191), English only, text from x ≈ 600 (clear of the logo).

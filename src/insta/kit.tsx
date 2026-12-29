@@ -2,8 +2,8 @@
 // Keep key content inside the centre ~1000px: the profile grid shows posts cropped to 3:4.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {C, FAR, FBN, GRAD} from '../theme';
-import {Logo} from '../parts';
+import {C, FAR, FBN} from '../theme';
+import {GradText, Logo, Word} from '../parts';
 
 export type V = 'light' | 'green';
 
@@ -25,7 +25,7 @@ export const useNum = () => {
 };
 export const PAD = 76;
 
-export const GREEN_BG = 'linear-gradient(150deg, #3b30c4 0%, #5145e5 48%, #6a5ff0 100%)';
+export const GREEN_BG = '#5145e5'; // flat indigo (name kept from the old green look)
 
 export const Bg: React.FC<{v: V}> = ({v}) =>
   v === 'light' ? (
@@ -33,7 +33,7 @@ export const Bg: React.FC<{v: V}> = ({v}) =>
       <AbsoluteFill
         style={{
           background:
-            'radial-gradient(circle 720px at 8% 6%, rgba(81,69,229,0.15), transparent 70%), radial-gradient(circle 760px at 96% 96%, rgba(106,95,240,0.15), transparent 70%)',
+            'radial-gradient(circle 720px at 8% 6%, rgba(81,69,229,0.15), transparent 70%), radial-gradient(circle 760px at 96% 96%, rgba(200,242,109,0.3), transparent 70%)',
         }}
       />
       <AbsoluteFill
@@ -50,15 +50,16 @@ export const Bg: React.FC<{v: V}> = ({v}) =>
       <AbsoluteFill
         style={{
           background:
-            'radial-gradient(circle 560px at 92% 6%, rgba(255,255,255,0.17), transparent 70%), radial-gradient(circle 640px at 0% 100%, rgba(11,9,32,0.25), transparent 70%)',
+            'radial-gradient(circle 560px at 92% 6%, rgba(255,255,255,0.1), transparent 70%), radial-gradient(circle 640px at 0% 100%, rgba(11,9,32,0.25), transparent 70%)',
         }}
       />
-      {/* big faint sound waves, the logo's motif */}
+      {/* big faint smile, the logo's motif */}
       <svg width={900} height={900} viewBox="0 0 200 200" style={{position: 'absolute', right: -360, bottom: -250, opacity: 0.1}}>
-        <g fill="none" stroke="#fff" strokeLinecap="round" strokeWidth="9">
-          <path d="M60 68 Q75 100 60 132" />
-          <path d="M84 48 Q112 100 84 152" />
-          <path d="M108 28 Q150 100 108 172" />
+        <g fill="#fff">
+          <circle cx="74" cy="78" r="13" />
+          <circle cx="126" cy="78" r="13" />
+          <circle cx="100" cy="124" r="10" />
+          <path d="M46 108 Q46 160 100 160 Q154 160 154 108" fill="none" stroke="#fff" strokeWidth="16" strokeLinecap="round" />
         </g>
       </svg>
     </AbsoluteFill>
@@ -75,10 +76,10 @@ export const Post: React.FC<{v: V; tag?: string; children: React.ReactNode; foot
     <Bg v={v} />
     <div style={{position: 'absolute', top: 62, left: PAD, right: PAD, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
-        <div style={{borderRadius: 18, boxShadow: v === 'green' ? '0 0 0 3px rgba(255,255,255,0.55)' : 'none'}}>
+        <div style={{borderRadius: 18, boxShadow: 'none'}}>
           <Logo size={64} />
         </div>
-        <span style={{fontSize: 40, fontWeight: 700, letterSpacing: -0.5}}>Lahjio</span>
+        <span style={{fontSize: 44, lineHeight: 1}}><Word dot={v === 'green' ? C.mint : C.green} /></span>
       </div>
       {tag ? <Pill v={v}>{tag}</Pill> : null}
     </div>
@@ -114,7 +115,7 @@ export const Pill: React.FC<{v: V; children: React.ReactNode; size?: number}> = 
       borderRadius: 999,
       background: v === 'light' ? C.g50 : 'rgba(255,255,255,0.18)',
       color: v === 'light' ? C.green7 : '#fff',
-      border: v === 'light' ? `2px solid ${C.mint}` : '2px solid rgba(255,255,255,0.35)',
+      border: v === 'light' ? `2px solid #dcd8ff` : '2px solid rgba(255,255,255,0.35)',
       whiteSpace: 'nowrap',
     }}
   >
@@ -123,7 +124,7 @@ export const Pill: React.FC<{v: V; children: React.ReactNode; size?: number}> = 
 );
 
 export const Grad: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <span style={{backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{children}</span>
+  <GradText>{children}</GradText>
 );
 
 export const Ar: React.FC<{size: number; color?: string; weight?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({
@@ -163,13 +164,13 @@ export const Button: React.FC<{children: React.ReactNode; dark?: boolean; size?:
       fontWeight: 700,
       padding: `${size * 0.48}px ${size * 1.1}px`,
       borderRadius: 999,
-      background: dark ? '#fff' : C.green,
-      color: dark ? C.green7 : '#fff',
+      background: dark ? C.mint : C.green,
+      color: dark ? C.ink : '#fff',
       boxShadow: dark ? '0 16px 40px rgba(11,9,32,0.3)' : '0 16px 36px rgba(81,69,229,0.35)',
     }}
   >
     {children}
-    <Icon name="arrowR" size={size * 0.95} color={dark ? C.green7 : '#fff'} stroke={2.6} />
+    <Icon name="arrowR" size={size * 0.95} color={dark ? C.ink : '#fff'} stroke={2.6} />
   </div>
 );
 
@@ -381,8 +382,8 @@ export const IconBadge: React.FC<{name: string; size: number; v?: V; solid?: boo
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: solid ? 'linear-gradient(135deg, #5145e5, #6a5ff0)' : v === 'light' ? C.g50 : 'rgba(255,255,255,0.2)',
-      border: solid ? 'none' : v === 'light' ? `2px solid ${C.mint}` : '2px solid rgba(255,255,255,0.3)',
+      background: solid ? '#5145e5' : v === 'light' ? C.g50 : 'rgba(255,255,255,0.2)',
+      border: solid ? 'none' : v === 'light' ? `2px solid #dcd8ff` : '2px solid rgba(255,255,255,0.3)',
     }}
   >
     <Icon name={name} size={size * 0.56} color={solid || v === 'green' ? '#fff' : C.green} stroke={2.2} />

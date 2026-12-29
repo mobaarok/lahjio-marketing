@@ -43,7 +43,7 @@ Posting captions and order: `UPLOAD-GUIDE.md` (the guide), `out/LAHJIO-UPLOAD/01
 | 5 – Week 2 (days 8–9) | 2 | Yes |
 | 6 – More posts (41-post series, 8 carousels of 5 slides) | 73 | Yes (carousel slides named `NN-slug_slide-N.png`) |
 | 7 – Milestones (100 / 500 / 1000 followers, green + light) | 6 | Yes |
-| 8 – Viral image posts (2026-12-29) | 8 | Not yet: `Viral-Images_post-any-day` in the upload folder |
+| 8 – Viral image posts (2026-12-29) | 16 | Not yet: `Viral-Images_post-any-day` in the upload folder |
 
 Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and `MORE-POSTS-PLAN.md`.
 

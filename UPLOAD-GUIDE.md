@@ -66,7 +66,7 @@ Several `IG-carousel_slide-…` files = one carousel post. Select all the slides
 | Folder | When |
 |---|---|
 | `Viral-Reels_post-any-day` | 3 short Reels, 9x16 only. Post 03 first, then 01, then 02. Best from day 23, when there is no other video |
-| `Viral-Images_post-any-day` | 8 fun posts for Instagram and Facebook, made to be shared and commented on. Post them in pairs, **before** that day's normal evening post (one in the morning, one in the afternoon): **day 25 → 01, 02 · day 31 → 03, 04 · day 37 → 05, 06 · day 43 → 07, 08**. This keeps the indigo/cream pattern of your grid. Share each one to your story too |
+| `Viral-Images_post-any-day` | 16 fun posts for Instagram and Facebook, made to be shared and commented on. Post them in pairs, **before** that day's normal evening post (one in the morning, one in the afternoon): **day 25 → 01, 02 · day 29 → 03, 04 · day 31 → 05, 06 · day 35 → 07, 08 · day 37 → 09, 10 · day 41 → 11, 12 · day 43 → 13, 14 · day 47 → 15, 16**. This keeps the indigo/cream pattern of your grid. Share each one to your story too |
 | `AI-Presenter-Video_post-any-day` | Any free day. **Switch on the "AI-generated" label** on every platform |
 | `Launch-Day_Now-On-Google-Play_…` | Only on the day the Android app is live. First replace `[PLAY LINK]` in the caption. Pin it. If the app is live before day 11, post this instead of "coming soon" |
 | `Milestones_…` | When you reach 100, 500 and 1000 followers. Pick indigo (`green` in the file name) or light, so it alternates with your last post |

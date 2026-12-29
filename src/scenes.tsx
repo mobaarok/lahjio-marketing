@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {Copy, Lang} from './copy';
-import {ArText, Check, GradText, Logo, PhoneQuiz, Speaker, Wave, useLayout} from './parts';
+import {ArText, Check, GradText, Logo, Word, PhoneQuiz, Speaker, Wave, useLayout} from './parts';
 import {C, EASE_IO, FBN, GRAD, ease, exitOf, lin, mulberry32, num, pop} from './theme';
 
 type P = {t: Copy; lang: Lang; dur: number};
@@ -81,7 +81,7 @@ export const Hook: React.FC<P> = ({t, dur}) => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 14 * s,
-                boxShadow: '0 18px 40px rgba(15,23,42,0.12)',
+                boxShadow: '0 18px 40px rgba(19,16,43,0.12)',
                 border: `1px solid ${C.line}`,
                 whiteSpace: 'nowrap',
               }}
@@ -136,7 +136,7 @@ export const Brand: React.FC<P> = ({t, dur}) => {
   return (
     <AbsoluteFill style={{opacity: out}}>
       <div style={{...center, top: 0, bottom: 0, justifyContent: 'center', fontFamily: FBN, transform: `scale(${1 + 0.06 * (1 - out)})`}}>
-        <div style={{transform: `scale(${logoScale})`, opacity: stamp, filter: `drop-shadow(0 ${24 * s}px ${40 * s}px rgba(5,150,105,0.35))`}}>
+        <div style={{transform: `scale(${logoScale})`, opacity: stamp, filter: `drop-shadow(0 ${24 * s}px ${40 * s}px rgba(81,69,229,0.35))`}}>
           <Logo size={logo} wave={lin(f, 14, 34)} />
         </div>
         <div
@@ -150,7 +150,7 @@ export const Brand: React.FC<P> = ({t, dur}) => {
             lineHeight: 1,
           }}
         >
-          Lahjio
+          <Word />
         </div>
         <div
           style={{
@@ -256,7 +256,7 @@ export const Quiz: React.FC<P & {audioAt?: number; tapAt?: number}> = ({t, lang,
         }}
       >
         <div style={{position: 'absolute', left: '50%', top: '50%', width: 150 * s, height: 150 * s, marginLeft: -75 * s, marginTop: -75 * s, borderRadius: 999, border: `${4 * s}px solid ${C.green}`, opacity: (1 - ripple) * (ripple > 0 ? 1 : 0), transform: `scale(${0.3 + ripple})`}} />
-        <div style={{width: 70 * s, height: 70 * s, borderRadius: 999, background: 'rgba(15,23,42,0.28)', border: `${4 * s}px solid rgba(255,255,255,0.9)`, boxShadow: '0 8px 20px rgba(15,23,42,0.25)'}} />
+        <div style={{width: 70 * s, height: 70 * s, borderRadius: 999, background: 'rgba(19,16,43,0.28)', border: `${4 * s}px solid rgba(255,255,255,0.9)`, boxShadow: '0 8px 20px rgba(19,16,43,0.25)'}} />
       </div>
       {/* +10 XP */}
       <div
@@ -273,7 +273,7 @@ export const Quiz: React.FC<P & {audioAt?: number; tapAt?: number}> = ({t, lang,
           fontSize: 48 * s,
           padding: `${8 * s}px ${26 * s}px`,
           borderRadius: 999,
-          boxShadow: '0 14px 30px rgba(5,150,105,0.35)',
+          boxShadow: '0 14px 30px rgba(81,69,229,0.35)',
           whiteSpace: 'nowrap',
         }}
       >
@@ -335,8 +335,8 @@ export const Life: React.FC<P & {audioAt?: number}> = ({t, dur, audioAt: LA = LI
               transform: `rotate(${r0 * (1 - p)}deg) scale(${sc})`,
               background: '#fff',
               borderRadius: 36 * s,
-              border: `${3 * s}px solid ${isFocus && focus > 0 ? `rgba(5,150,105,${focus})` : C.line}`,
-              boxShadow: `0 ${20 * s}px ${50 * s}px rgba(15,23,42,${0.1 + 0.1 * (isFocus ? focus : 0)})`,
+              border: `${3 * s}px solid ${isFocus && focus > 0 ? `rgba(81,69,229,${focus})` : C.line}`,
+              boxShadow: `0 ${20 * s}px ${50 * s}px rgba(19,16,43,${0.1 + 0.1 * (isFocus ? focus : 0)})`,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -446,7 +446,7 @@ export const Habit: React.FC<P> = ({t, lang, dur}) => {
       <div style={{...center, top: V ? 470 * (H / 1920) : 110 * s, transform: `scale(${0.85 + 0.15 * title})`, opacity: Math.min(1, title * 1.5)}}>
         <div style={{fontSize: (V ? 116 : 100) * s, fontWeight: 700, color: C.ink, lineHeight: 1.2, padding: `0 ${50 * s}px`}}>
           {t.habitA}
-          <GradText>{t.habitB}</GradText>
+          <span style={{display: 'inline-block', whiteSpace: 'nowrap'}}><GradText>{t.habitB}</GradText></span>
         </div>
       </div>
       {widgets.map((w, i) => {
@@ -464,7 +464,7 @@ export const Habit: React.FC<P> = ({t, lang, dur}) => {
               background: '#fff',
               borderRadius: 36 * s,
               border: `1px solid ${C.line}`,
-              boxShadow: `0 ${20 * s}px ${50 * s}px rgba(15,23,42,0.1)`,
+              boxShadow: `0 ${20 * s}px ${50 * s}px rgba(19,16,43,0.1)`,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -501,7 +501,7 @@ export const Habit: React.FC<P> = ({t, lang, dur}) => {
                 transform: `scale(${Math.max(0, q)})`,
                 background: C.g50,
                 color: C.green7,
-                border: `${2 * s}px solid rgba(5,150,105,0.25)`,
+                border: `${2 * s}px solid rgba(81,69,229,0.25)`,
                 borderRadius: 999,
                 padding: `${12 * s}px ${36 * s}px`,
                 fontSize: (V ? 50 : 42) * s,
@@ -559,7 +559,7 @@ export const Outro: React.FC<P> = ({t, lang}) => {
               background: bg,
               borderRadius: 30 * s,
               padding: `${14 * s}px ${30 * s}px`,
-              boxShadow: '0 18px 40px rgba(15,23,42,0.14)',
+              boxShadow: '0 18px 40px rgba(19,16,43,0.14)',
               border: chipBg[i] === 'white' ? `1px solid ${C.line}` : 'none',
               whiteSpace: 'nowrap',
               opacity: Math.min(1, p * 3),
@@ -588,10 +588,10 @@ export const Outro: React.FC<P> = ({t, lang}) => {
             يلا نبدأ
           </ArText>
         </div>
-        <div style={{transform: `scale(${logoSc})`, opacity: slam, filter: `drop-shadow(0 ${20 * s}px ${36 * s}px rgba(5,150,105,0.35))`}}>
+        <div style={{transform: `scale(${logoSc})`, opacity: slam, filter: `drop-shadow(0 ${20 * s}px ${36 * s}px rgba(81,69,229,0.35))`}}>
           <Logo size={(V ? 220 : 180) * s} wave={lin(f, OUTRO_SLAM_AT, OUTRO_SLAM_AT + 18)} />
         </div>
-        <div style={{fontSize: (V ? 110 : 96) * s, fontWeight: 700, color: C.ink, marginTop: 18 * s, opacity: slam, lineHeight: 1}}>Lahjio</div>
+        <div style={{fontSize: (V ? 110 : 96) * s, fontWeight: 700, color: C.ink, marginTop: 18 * s, opacity: slam, lineHeight: 1}}><Word /></div>
         <div
           style={{
             fontSize: (V ? 70 : 62) * s,
@@ -616,7 +616,7 @@ export const Outro: React.FC<P> = ({t, lang}) => {
             fontWeight: 700,
             borderRadius: 26 * s,
             padding: `${18 * s}px ${64 * s}px`,
-            boxShadow: `0 ${10 * s}px 0 ${C.green7}, 0 ${24 * s}px ${50 * s}px rgba(5,150,105,0.35)`,
+            boxShadow: `0 ${10 * s}px 0 ${C.green7}, 0 ${24 * s}px ${50 * s}px rgba(81,69,229,0.35)`,
           }}
         >
           {t.cta} →

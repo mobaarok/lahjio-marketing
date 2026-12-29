@@ -14,7 +14,7 @@ export const L1Welcome: React.FC = () => {
   return (
     <Post v="green" tag={t('স্বাগতম', 'Welcome')}>
       <div style={center}>
-        <div style={{borderRadius: 70, boxShadow: '0 30px 70px rgba(4,47,46,0.35), 0 0 0 10px rgba(255,255,255,0.18)'}}>
+        <div style={{borderRadius: 70, boxShadow: '0 30px 70px rgba(11,9,32,0.35), 0 0 0 10px rgba(255,255,255,0.18)'}}>
           <Logo size={270} />
         </div>
         <Ar size={104} color="#fff" style={{marginTop: 54}}>
@@ -72,7 +72,7 @@ export const L2What: React.FC = () => {
               alignItems: 'center',
               gap: 16,
               borderRadius: 28,
-              boxShadow: '0 20px 40px rgba(15,23,42,0.14)',
+              boxShadow: '0 20px 40px rgba(19,16,43,0.14)',
             }}
           >
             <IconBadge name={c.icon} size={62} solid />
@@ -103,7 +103,7 @@ export const L3Who: React.FC = () => {
           {icon: 'car', bn: t('ট্যাক্সিতে', 'In a taxi'), sub: t('রাস্তা বলে দাও', 'Give directions'), ar: 'لِفّ يمين'},
           {icon: 'briefcase', bn: t('কাজে', 'At work'), sub: t('বসের সাথে কথা বলো', 'Talk to your boss'), ar: 'ما فهمت'},
         ].map((r) => (
-          <Card key={r.icon} style={{display: 'flex', alignItems: 'center', gap: 28, padding: '26px 36px', border: 'none', boxShadow: '0 20px 44px rgba(4,47,46,0.25)'}}>
+          <Card key={r.icon} style={{display: 'flex', alignItems: 'center', gap: 28, padding: '26px 36px', border: 'none', boxShadow: '0 20px 44px rgba(11,9,32,0.25)'}}>
             <IconBadge name={r.icon} size={104} solid />
             <div style={{flex: 1, color: C.ink}}>
               <div style={{fontSize: 48, fontWeight: 700, lineHeight: 1.1}}>{r.bn}</div>
@@ -161,8 +161,8 @@ export const L5Numbers: React.FC = () => {
       </div>
       <div style={{flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26, marginTop: 50}}>
         {[
-          {n: t('৭৭৩+', '773+'), l: t('শব্দ ও বাক্য', 'words & phrases')},
-          {n: t('৭২', '72'), l: t('লেসন', 'lessons')},
+          {n: t('২৬০০+', '2,600+'), l: t('শব্দ ও বাক্য', 'words & phrases')},
+          {n: t('২৫৭', '257'), l: t('লেসন', 'lessons')},
           {n: t('৩', '3'), l: t('ধরনের কুইজ', 'quiz types')},
           {n: t('৫', '5'), l: t('মিনিট, প্রতিদিন', 'minutes a day')},
         ].map((s) => (
@@ -263,7 +263,7 @@ export const L7How: React.FC = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
-                boxShadow: '0 16px 36px rgba(4,47,46,0.28)',
+                boxShadow: '0 16px 36px rgba(11,9,32,0.28)',
               }}
             >
               {s.n}
@@ -295,8 +295,8 @@ export const L8Habit: React.FC = () => {
       <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 28}}>
         <Card style={{padding: '40px 44px'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 24}}>
-            <div style={{width: 110, height: 110, borderRadius: 32, background: '#fff7ed', border: '2px solid #fed7aa', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-              <Icon name="flame" size={70} color={C.amber} fill="#fde68a" stroke={2} />
+            <div style={{width: 110, height: 110, borderRadius: 32, background: '#ffeee8', border: '2px solid #fed7aa', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+              <Icon name="flame" size={70} color={C.amber} fill="#ffc9b8" stroke={2} />
             </div>
             <div>
               <div style={{fontSize: 60, fontWeight: 700, lineHeight: 1.1}}>{t('৭ দিনের স্ট্রিক!', '7-day streak!')}</div>
@@ -306,7 +306,7 @@ export const L8Habit: React.FC = () => {
           <div style={{display: 'flex', justifyContent: 'space-between', marginTop: 34}}>
             {days.map((d, i) => (
               <div key={i} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
-                <div style={{width: 92, height: 92, borderRadius: 92, background: 'linear-gradient(135deg, #059669, #14b8a6)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                <div style={{width: 92, height: 92, borderRadius: 92, background: 'linear-gradient(135deg, #5145e5, #6a5ff0)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                   <svg width={46} height={46} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                   </svg>
@@ -319,13 +319,13 @@ export const L8Habit: React.FC = () => {
         <Card style={{padding: '36px 44px'}}>
           <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
             <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
-              <Icon name="bolt" size={54} color={C.amber} fill="#fde68a" />
+              <Icon name="bolt" size={54} color={C.amber} fill="#ffc9b8" />
               <span style={{fontSize: 44, fontWeight: 700}}>{t('আজকের লক্ষ্য', "Today's goal")}</span>
             </div>
             <span style={{fontSize: 42, fontWeight: 700, color: C.green}}>{t('৪০ / ৫০ XP', '40 / 50 XP')}</span>
           </div>
           <div style={{height: 34, borderRadius: 34, background: C.line, marginTop: 24, overflow: 'hidden'}}>
-            <div style={{width: '80%', height: '100%', borderRadius: 34, background: 'linear-gradient(90deg, #059669, #14b8a6)'}} />
+            <div style={{width: '80%', height: '100%', borderRadius: 34, background: 'linear-gradient(90deg, #5145e5, #6a5ff0)'}} />
           </div>
         </Card>
       </div>

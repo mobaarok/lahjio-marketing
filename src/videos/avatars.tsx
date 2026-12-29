@@ -19,7 +19,7 @@ export const Person: React.FC<{kind: Kind; size: number; talk: number; f: number
         </clipPath>
       </defs>
       <g clipPath={`url(#${cid})`}>
-        <circle cx="100" cy="100" r="100" fill={kind === 'saudi' ? '#fef3c7' : kind === 'worker' ? '#dbeafe' : kind === 'driver' ? '#fef9c3' : kind === 'builder' ? '#ffedd5' : '#d1fae5'} />
+        <circle cx="100" cy="100" r="100" fill={kind === 'saudi' ? '#ffeee8' : kind === 'worker' ? '#dbeafe' : kind === 'driver' ? '#fef9c3' : kind === 'builder' ? '#ffedd5' : '#eeecff'} />
         {kind === 'builder' ? (
           <>
             {/* the viewer as a site worker: blue shirt, hi-vis vest, orange hard hat, light beard */}
@@ -92,12 +92,13 @@ export const Person: React.FC<{kind: Kind; size: number; talk: number; f: number
             <path d="M82 154 L100 176 L118 154 Z" fill="#fff" />
             <ellipse cx="100" cy="104" rx="36" ry="42" fill="#a86b3c" />
             <path d="M64 92 Q62 66 100 64 Q138 66 136 92 Q120 80 100 80 Q80 80 64 92Z" fill="#111827" />
-            <path d="M60 82 Q62 44 100 42 Q138 44 140 82Z" fill="#0f766e" />
-            <path d="M56 84 Q100 74 156 84 Q158 94 144 92 Q100 84 60 92Z" fill="#115e59" />
-            <circle cx="100" cy="62" r="9" fill="#fff" />
-            <text x="100" y="67" fontSize="13" fontWeight="800" textAnchor="middle" fill="#0f766e" fontFamily="Arial">
-              J
-            </text>
+            <path d="M60 82 Q62 44 100 42 Q138 44 140 82Z" fill="#3b30c4" />
+            <path d="M56 84 Q100 74 156 84 Q158 94 144 92 Q100 84 60 92Z" fill="#13102b" />
+            {/* mini smile logo on the cap */}
+            <rect x="90" y="52" width="20" height="20" rx="5" fill={C.mint} />
+            <circle cx="97" cy="60" r="1.6" fill={C.ink} />
+            <circle cx="103" cy="60" r="1.6" fill={C.ink} />
+            <path d="M94.5 63 Q94.5 68 100 68 Q105.5 68 105.5 63" fill="none" stroke={C.ink} strokeWidth="1.8" strokeLinecap="round" />
             <path d="M80 94 h12 M108 94 h12" stroke="#111827" strokeWidth="4" strokeLinecap="round" />
             <circle cx="86" cy="104" r="4.5" fill="#1f2937" />
             <circle cx="114" cy="104" r="4.5" fill="#1f2937" />

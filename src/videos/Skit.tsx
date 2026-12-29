@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Lang} from '../copy';
 import {Outro, useL} from '../daily/Daily';
-import {ArText, Background, Check, Logo} from '../parts';
+import {ArText, Background, Check, Logo, Word} from '../parts';
 import {C, EASE_IO, FBN, GRAD, GRAD_CARD, ease, lin, num, pop} from '../theme';
 import {Mic, Person} from './Dialogue';
 import {SKITS, SLine, SUI, Skit as SkitT} from './skits';
@@ -143,7 +143,7 @@ const Stage: React.FC<{k: SkitT; lang: Lang; T: TL}> = ({k, lang, T}) => {
       <div style={{...abs, top: L.wmY * H, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: wm}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14 * s, background: 'rgba(255,255,255,0.85)', border: `1px solid ${C.line}`, borderRadius: 40 * s, padding: `${8 * s}px ${22 * s}px ${8 * s}px ${10 * s}px`}}>
           <Logo size={52 * s} />
-          <span style={{fontSize: 36 * s, fontWeight: 700, color: C.ink}}>Lahjio</span>
+          <span style={{fontSize: 36 * s, fontWeight: 700, color: C.ink}}><Word /></span>
           <span style={{fontSize: 30 * s, fontWeight: 600, color: C.muted}}>· {u.series}</span>
         </div>
       </div>
@@ -152,7 +152,7 @@ const Stage: React.FC<{k: SkitT; lang: Lang; T: TL}> = ({k, lang, T}) => {
       {f < hookEnd + 2 ? (
         <AbsoluteFill style={{opacity: hookOut, transform: `scale(${0.95 + 0.05 * hookOut})`}}>
           <div style={{...abs, top: L.badgeY * H, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-            <div style={{transform: `translateY(-50%) scale(${pop(f, 2, 18)}) rotate(-3deg)`, background: '#fef3c7', color: '#92400e', border: `${3 * s}px solid #fcd34d`, borderRadius: 40 * s, padding: `${10 * s}px ${34 * s}px`, fontSize: 48 * s, fontWeight: 700}}>
+            <div style={{transform: `translateY(-50%) scale(${pop(f, 2, 18)}) rotate(-3deg)`, background: '#ffeee8', color: '#9a3a1f', border: `${3 * s}px solid #ffb49e`, borderRadius: 40 * s, padding: `${10 * s}px ${34 * s}px`, fontSize: 48 * s, fontWeight: 700}}>
               {u.badge(num(k.id, lang))}
             </div>
           </div>
@@ -247,7 +247,7 @@ const Scene: React.FC<{k: SkitT; lang: Lang; lines: SLine[]; times: {at: number;
         const bob = 1 + 0.035 * p.talk * Math.sin(lf * 0.5);
         return (
           <div key={i} style={{...abs, left: p.x + look * 14 * s, top: L.avY * H, transform: `translate(-50%,-50%) scale(${Math.max(0, q) * bob})`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-            <div style={{position: 'relative', transform: `scaleX(${flip}) rotate(${look * 6}deg)`, borderRadius: '50%', boxShadow: `0 ${16 * s}px ${34 * s}px rgba(15,23,42,0.15), 0 0 0 ${(5 + 10 * p.talk) * s}px ${i === 0 ? 'rgba(5,150,105,0.35)' : 'rgba(245,158,11,0.4)'}`}}>
+            <div style={{position: 'relative', transform: `scaleX(${flip}) rotate(${look * 6}deg)`, borderRadius: '50%', boxShadow: `0 ${16 * s}px ${34 * s}px rgba(19,16,43,0.15), 0 0 0 ${(5 + 10 * p.talk) * s}px ${i === 0 ? 'rgba(81,69,229,0.35)' : 'rgba(255,138,107,0.4)'}`}}>
               <Person kind={p.kind} size={av} talk={p.talk} f={lf} uid={`${mode}${i}`} />
             </div>
             {/* reactions */}
@@ -270,7 +270,7 @@ const Scene: React.FC<{k: SkitT; lang: Lang; lines: SLine[]; times: {at: number;
                 <Check size={av * 0.3} />
               </div>
             ) : null}
-            <div style={{marginTop: 14 * s, fontSize: 34 * s, fontWeight: 700, color: i === 0 ? C.green7 : '#92400e', background: i === 0 ? C.g50 : '#fef3c7', borderRadius: 24 * s, padding: `${2 * s}px ${18 * s}px`, whiteSpace: 'nowrap'}}>{p.name}</div>
+            <div style={{marginTop: 14 * s, fontSize: 34 * s, fontWeight: 700, color: i === 0 ? C.green7 : '#9a3a1f', background: i === 0 ? C.g50 : '#ffeee8', borderRadius: 24 * s, padding: `${2 * s}px ${18 * s}px`, whiteSpace: 'nowrap'}}>{p.name}</div>
           </div>
         );
       })}
@@ -295,10 +295,10 @@ const Scene: React.FC<{k: SkitT; lang: Lang; lines: SLine[]; times: {at: number;
                 transformOrigin: me ? '15% 100%' : '85% 100%',
                 background: me ? (bad ? '#fff' : GRAD_CARD) : '#fff',
                 color: me && !bad ? '#fff' : C.ink,
-                border: bad ? `${4 * bz}px solid ${RED}` : me ? 'none' : `${3 * bz}px solid #fde68a`,
+                border: bad ? `${4 * bz}px solid ${RED}` : me ? 'none' : `${3 * bz}px solid #ffc9b8`,
                 borderRadius: 40 * bz,
                 padding: `${14 * bz}px ${36 * bz}px ${18 * bz}px`,
-                boxShadow: me && !bad ? `0 ${14 * bz}px ${30 * bz}px rgba(5,150,105,0.28)` : `0 ${12 * bz}px ${28 * bz}px rgba(15,23,42,0.1)`,
+                boxShadow: me && !bad ? `0 ${14 * bz}px ${30 * bz}px rgba(81,69,229,0.28)` : `0 ${12 * bz}px ${28 * bz}px rgba(19,16,43,0.1)`,
                 textAlign: me ? 'left' : 'right',
               }}
             >
@@ -310,7 +310,7 @@ const Scene: React.FC<{k: SkitT; lang: Lang; lines: SLine[]; times: {at: number;
               <div style={{fontSize: 40 * bz, fontWeight: 600, color: me && !bad ? 'rgba(255,255,255,0.88)' : C.muted, lineHeight: 1.2, marginTop: -4 * bz}}>{l.tr[lang]}</div>
               {l.mean ? <div style={{fontSize: 48 * bz, fontWeight: 700, lineHeight: 1.25, marginTop: 6 * bz}}>{l.mean[lang]}</div> : null}
               {/* tail */}
-              <div style={{...abs, bottom: -18 * bz, [me ? 'left' : 'right']: 70 * bz, width: 36 * bz, height: 36 * bz, background: me ? (bad ? '#fff' : C.teal) : '#fff', transform: 'rotate(45deg)', borderRight: bad ? `${4 * bz}px solid ${RED}` : me ? 'none' : `${3 * bz}px solid #fde68a`, borderBottom: bad ? `${4 * bz}px solid ${RED}` : me ? 'none' : `${3 * bz}px solid #fde68a`}} />
+              <div style={{...abs, bottom: -18 * bz, [me ? 'left' : 'right']: 70 * bz, width: 36 * bz, height: 36 * bz, background: me ? (bad ? '#fff' : C.green) : '#fff', transform: 'rotate(45deg)', borderRight: bad ? `${4 * bz}px solid ${RED}` : me ? 'none' : `${3 * bz}px solid #ffc9b8`, borderBottom: bad ? `${4 * bz}px solid ${RED}` : me ? 'none' : `${3 * bz}px solid #ffc9b8`}} />
             </div>
           </div>
         );
@@ -333,7 +333,7 @@ const Explain: React.FC<{k: SkitT; lang: Lang; lf: number; dur: number; row2: nu
     const w = good ? k.good : k.bad;
     const col = good ? C.green : RED;
     return (
-      <div style={{transform: `scale(${Math.max(0, q)})`, opacity: Math.min(1, q * 2), display: 'flex', alignItems: 'center', gap: 26 * z, background: good ? C.g50 : '#fef2f2', border: `${3 * z}px solid ${good ? '#a7f3d0' : '#fecaca'}`, borderRadius: 34 * z, padding: `${14 * z}px ${30 * z}px`, width: '100%'}}>
+      <div style={{transform: `scale(${Math.max(0, q)})`, opacity: Math.min(1, q * 2), display: 'flex', alignItems: 'center', gap: 26 * z, background: good ? C.g50 : '#fef2f2', border: `${3 * z}px solid ${good ? '#c8f26d' : '#fecaca'}`, borderRadius: 34 * z, padding: `${14 * z}px ${30 * z}px`, width: '100%'}}>
         <div style={{width: 76 * z, height: 76 * z, borderRadius: '50%', background: col, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
           <svg width={40 * z} height={40 * z} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round">
             {good ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M6 6l12 12M18 6L6 18" />}
@@ -369,7 +369,7 @@ const Explain: React.FC<{k: SkitT; lang: Lang; lf: number; dur: number; row2: nu
             {row(pop(lf, row2, 18), true)}
             <div style={{display: 'flex', gap: 22 * z, marginTop: 8 * z, opacity: lin(lf, row2 + 14, row2 + 26)}}>
               {k.tips.map((t, i) => (
-                <div key={i} style={{display: 'flex', alignItems: 'center', gap: 14 * z, background: '#fff', border: `1px solid ${C.line}`, borderRadius: 30 * z, padding: `${4 * z}px ${26 * z}px`, boxShadow: '0 8px 20px rgba(15,23,42,0.06)'}}>
+                <div key={i} style={{display: 'flex', alignItems: 'center', gap: 14 * z, background: '#fff', border: `1px solid ${C.line}`, borderRadius: 30 * z, padding: `${4 * z}px ${26 * z}px`, boxShadow: '0 8px 20px rgba(19,16,43,0.06)'}}>
                   <ArText size={60 * z} color={i === 0 ? RED : C.green}>
                     {t.ar}
                   </ArText>
@@ -396,7 +396,7 @@ const Turn: React.FC<{k: SkitT; lang: Lang; lf: number; dur: number; ar: number}
   return (
     <AbsoluteFill style={{opacity: inn, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center'}}>
       <div style={{fontSize: (wide ? 84 : 96) * s, fontWeight: 700, color: C.ink, transform: `scale(${0.9 + 0.1 * inn})`}}>{u.yourTurn}</div>
-      <div style={{marginTop: 34 * s, borderRadius: 52 * s, background: GRAD_CARD, padding: `${18 * s}px ${70 * s}px ${26 * s}px`, boxShadow: `0 ${30 * s}px ${60 * s}px rgba(5,150,105,0.32)`, transform: `scale(${pop(lf, 6, 20) * (1 + 0.04 * playing * Math.sin(lf * 0.6))})`}}>
+      <div style={{marginTop: 34 * s, borderRadius: 52 * s, background: GRAD_CARD, padding: `${18 * s}px ${70 * s}px ${26 * s}px`, boxShadow: `0 ${30 * s}px ${60 * s}px rgba(81,69,229,0.32)`, transform: `scale(${pop(lf, 6, 20) * (1 + 0.04 * playing * Math.sin(lf * 0.6))})`}}>
         <ArText size={(wide ? 130 : 140) * s} color="#fff">
           {p.ar}
         </ArText>
@@ -408,7 +408,7 @@ const Turn: React.FC<{k: SkitT; lang: Lang; lf: number; dur: number; ar: number}
           const ph = ((lf + j * 20) % 40) / 40;
           return <div key={j} style={{...abs, inset: 0, borderRadius: '50%', border: `${4 * s}px solid ${C.teal}`, transform: `scale(${0.7 + 0.6 * ph})`, opacity: (1 - ph) * 0.6}} />;
         })}
-        <div style={{width: 150 * s, height: 150 * s, borderRadius: '50%', background: GRAD, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 16px 36px rgba(5,150,105,0.35)'}}>
+        <div style={{width: 150 * s, height: 150 * s, borderRadius: '50%', background: GRAD, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 16px 36px rgba(81,69,229,0.35)'}}>
           <Mic size={80 * s} color="#fff" />
         </div>
       </div>

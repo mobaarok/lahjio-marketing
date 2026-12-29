@@ -2,7 +2,7 @@
 // Data and text in ./virals.ts. Timing is computed from clip lengths (vTimeline).
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {ArText, Background, Check, GradText, Logo, Speaker, Wave} from '../parts';
+import {ArText, Background, Check, GradText, Logo, Word, Speaker, Wave} from '../parts';
 import {C, EASE_IO, FBN, GRAD_CARD, ease, lin, num, pop} from '../theme';
 import {MeansItem, QuizItem, VIRALS, VItem, VLang, VUI, Viral as ViralT, VsItem} from './virals';
 
@@ -135,7 +135,7 @@ const Card: React.FC<{children: React.ReactNode; style?: React.CSSProperties; gr
       background: green ? GRAD_CARD : '#fff',
       border: green ? 'none' : `2px solid ${C.line}`,
       borderRadius: 48,
-      boxShadow: green ? '0 24px 60px rgba(5,150,105,0.35)' : '0 20px 50px rgba(15,23,42,0.10)',
+      boxShadow: green ? '0 24px 60px rgba(81,69,229,0.35)' : '0 20px 50px rgba(19,16,43,0.10)',
       padding: '34px 40px',
       display: 'flex',
       flexDirection: 'column',
@@ -182,7 +182,7 @@ const Stage: React.FC<{v: ViralT; lang: VLang; T: TL}> = ({v, lang, T}) => {
       <div style={{...abs, top: 180, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: wm}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(255,255,255,0.88)', border: `1px solid ${C.line}`, borderRadius: 40, padding: '8px 24px 8px 10px'}}>
           <Logo size={54} />
-          <span style={{fontSize: 38, fontWeight: 700, color: C.ink}}>Lahjio</span>
+          <span style={{fontSize: 38, fontWeight: 700, color: C.ink}}><Word /></span>
           <span style={{fontSize: 32, fontWeight: 600, color: C.muted}}>· {v.badge[lang]}</span>
         </div>
       </div>
@@ -216,7 +216,7 @@ const Hook: React.FC<{v: ViralT; lang: VLang; f: number; dur: number}> = ({v, la
   return (
     <AbsoluteFill style={{opacity: out, transform: `scale(${0.96 + 0.04 * out})`}}>
       <div style={{...abs, top: 400, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-        <div style={{transform: 'rotate(-3deg)', background: '#fef3c7', color: '#92400e', border: '4px solid #fcd34d', borderRadius: 44, padding: '12px 40px', fontSize: 54, fontWeight: 700}}>
+        <div style={{transform: 'rotate(-3deg)', background: '#ffeee8', color: '#9a3a1f', border: '4px solid #ffb49e', borderRadius: 44, padding: '12px 40px', fontSize: 54, fontWeight: 700}}>
           {v.badge[lang]}
         </div>
       </div>
@@ -249,7 +249,7 @@ const Teaser: React.FC<{v: ViralT; lang: VLang; f: number}> = ({v, lang, f}) => 
           <div style={{fontSize: 40, fontWeight: 600, color: C.mint}}>{v.labels.b[lang]}</div>
           <div style={{fontSize: 96, fontWeight: 700, color: '#fff'}}>{it.saudi.tr[lang]}</div>
           <div style={{...abs, top: -30, right: -24}}>
-            <Check size={84} bg={C.amber} />
+            <Check size={84} bg={C.mint} color={C.ink} />
           </div>
         </Card>
       </div>
@@ -323,7 +323,7 @@ const VsScene: React.FC<{it: VsItem; lf: number; t: IT; v: ViralT; lang: VLang}>
   return (
     <>
       <Center top={250}>
-        <Label color={C.muted} bg="#f1f5f9">{v.labels.a[lang]}</Label>
+        <Label color={C.muted} bg="#efece5">{v.labels.a[lang]}</Label>
       </Center>
       <Center top={350}>
         <Card style={{width: 860, opacity: dim, transform: `translateX(${shake}px)`, position: 'relative'}}>
@@ -354,7 +354,7 @@ const VsScene: React.FC<{it: VsItem; lf: number; t: IT; v: ViralT; lang: VLang}>
             <Wave active={pl} color="#fff" h={46} />
           </div>
           <div style={{...abs, top: -34, right: -20, transform: `scale(${pop(lf, 26, 14)})`}}>
-            <Check size={96} bg={C.amber} />
+            <Check size={96} bg={C.mint} color={C.ink} />
           </div>
         </Card>
       </Center>
@@ -395,7 +395,7 @@ const MeansScene: React.FC<{it: MeansItem; lf: number; t: IT; v: ViralT; lang: V
         <div style={{fontSize: 52, fontWeight: 600, color: C.muted, textAlign: 'center', padding: '0 60px'}}>{it.lit[lang]}</div>
       </Center>
       <Center top={960} style={{opacity: Math.min(1, m * 1.5)}}>
-        <Label color="#92400e" bg="#fef3c7">{v.labels.b[lang]}</Label>
+        <Label color="#9a3a1f" bg="#ffeee8">{v.labels.b[lang]}</Label>
       </Center>
       <Center top={1070}>
         <Card green style={{width: 900, minHeight: 300, justifyContent: 'center', transform: `scale(${Math.max(0, m)}) rotate(${-1.5 * Math.max(0, m)}deg)`}}>
@@ -422,7 +422,7 @@ const QuizScene: React.FC<{it: QuizItem; lf: number; t: IT; v: ViralT; lang: VLa
   return (
     <>
       <Center top={250}>
-        <Label color="#92400e" bg="#fef3c7">{VUI[lang].q(num(i + 1, lang), num(v.items.length, lang))}</Label>
+        <Label color="#9a3a1f" bg="#ffeee8">{VUI[lang].q(num(i + 1, lang), num(v.items.length, lang))}</Label>
       </Center>
       <Center top={380}>
         <div style={{fontSize: 60, fontWeight: 700, color: C.ink, marginBottom: 24}}>{v.labels.a[lang]}</div>
@@ -436,7 +436,7 @@ const QuizScene: React.FC<{it: QuizItem; lf: number; t: IT; v: ViralT; lang: VLa
             alignItems: 'center',
             justifyContent: 'center',
             transform: `scale(${pop(lf, 2, 16) * pulse})`,
-            boxShadow: `0 0 0 ${24 * pl}px rgba(5,150,105,0.15), 0 24px 50px rgba(5,150,105,0.35)`,
+            boxShadow: `0 0 0 ${24 * pl}px rgba(81,69,229,0.15), 0 24px 50px rgba(81,69,229,0.35)`,
           }}
         >
           <Speaker size={130} color="#fff" />
@@ -484,13 +484,13 @@ const End: React.FC<{v: ViralT; lang: VLang; lf: number}> = ({v, lang, lf}) => {
   const breathe = lf > 46 ? 1 + 0.03 * Math.sin((lf - 46) / 7) : 1;
   return (
     <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center'}}>
-      <div style={{transform: `scale(${Math.max(0, ask)}) rotate(-2deg)`, background: '#fef3c7', border: '4px solid #fcd34d', borderRadius: 48, padding: '28px 50px', marginBottom: 90, maxWidth: 940}}>
-        <div style={{fontSize: 78, fontWeight: 700, color: '#92400e', lineHeight: 1.25, whiteSpace: 'pre-line'}}>{v.ask[lang]}</div>
+      <div style={{transform: `scale(${Math.max(0, ask)}) rotate(-2deg)`, background: '#ffeee8', border: '4px solid #ffb49e', borderRadius: 48, padding: '28px 50px', marginBottom: 90, maxWidth: 940}}>
+        <div style={{fontSize: 78, fontWeight: 700, color: '#9a3a1f', lineHeight: 1.25, whiteSpace: 'pre-line'}}>{v.ask[lang]}</div>
       </div>
-      <div style={{transform: `scale(${Math.max(0, lg)})`, filter: 'drop-shadow(0 20px 36px rgba(5,150,105,0.35))'}}>
+      <div style={{transform: `scale(${Math.max(0, lg)})`, filter: 'drop-shadow(0 20px 36px rgba(81,69,229,0.35))'}}>
         <Logo size={190} wave={lin(lf, 14, 30)} />
       </div>
-      <div style={{fontSize: 100, fontWeight: 700, color: C.ink, marginTop: 12, opacity: Math.min(1, lg * 2), lineHeight: 1}}>Lahjio</div>
+      <div style={{fontSize: 100, fontWeight: 700, color: C.ink, marginTop: 12, opacity: Math.min(1, lg * 2), lineHeight: 1}}><Word /></div>
       <div style={{marginTop: 26, opacity: t1, transform: `translateY(${(1 - t1) * 24}px)`, fontSize: 56, fontWeight: 700, color: C.body, padding: '0 60px'}}>{u.follow}</div>
       <div
         style={{
@@ -502,7 +502,7 @@ const End: React.FC<{v: ViralT; lang: VLang; lf: number}> = ({v, lang, lf}) => {
           padding: '18px 48px',
           fontSize: 52,
           fontWeight: 700,
-          boxShadow: `0 8px 0 ${C.green7}, 0 20px 40px rgba(5,150,105,0.3)`,
+          boxShadow: `0 8px 0 ${C.green7}, 0 20px 40px rgba(81,69,229,0.3)`,
         }}
       >
         {u.cta} · lahjio.com

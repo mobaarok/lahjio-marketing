@@ -78,7 +78,7 @@ const GridPreview: React.FC<{posts: React.FC[]}> = ({posts}) => {
         <div style={{fontSize: 32, lineHeight: 1.4, marginTop: 24}}>
           <b>{t('Lahjio · সৌদি আরবি শেখো', 'Lahjio · Learn Saudi Arabic')}</b>
           <br />
-          {t('বাংলায় সৌদি আরবি · দিনে ৫ মিনিট · অডিওসহ ৭৭৩+ শব্দ', 'Real spoken Saudi · 5 min a day · 773+ words with audio')}
+          {t('বাংলায় সৌদি আরবি · দিনে ৫ মিনিট · অডিওসহ ২৬০০+ শব্দ', 'Real spoken Saudi · 5 min a day · 2,600+ words with audio')}
           <br />
           {t('ফ্রি শুরু করো ↓', 'Start free ↓')}
           <br />

@@ -5,8 +5,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 const OUTPUTS = [
   {fmt: '9x16', bgm: true, name: 'TikTok-Reels-Shorts_9x16'},
-  {fmt: '9x16', bgm: false, name: 'TikTok_9x16_noMusic'},
-  {fmt: '4x5', bgm: true, name: 'Instagram-Facebook-Feed_4x5'},
   {fmt: '16x9', bgm: true, name: 'YouTube-Facebook_16x9'},
 ];
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});

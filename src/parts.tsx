@@ -24,15 +24,15 @@ export const Background: React.FC = () => {
         style={{
           position: 'absolute',
           inset: 0,
-          background: `radial-gradient(circle ${R}px at ${b1x}px ${b1y}px, rgba(5,150,105,0.13), transparent 70%),
-             radial-gradient(circle ${R}px at ${b2x}px ${b2y}px, rgba(20,184,166,0.12), transparent 70%)`,
+          background: `radial-gradient(circle ${R}px at ${b1x}px ${b1y}px, rgba(81,69,229,0.13), transparent 70%),
+             radial-gradient(circle ${R}px at ${b2x}px ${b2y}px, rgba(200,242,109,0.28), transparent 70%)`,
         }}
       />
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'radial-gradient(rgba(15,23,42,0.07) 1.5px, transparent 1.5px)',
+          backgroundImage: 'radial-gradient(rgba(19,16,43,0.07) 1.5px, transparent 1.5px)',
           backgroundSize: '36px 36px',
           maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 80%)',
           WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 80%)',
@@ -42,31 +42,31 @@ export const Background: React.FC = () => {
   );
 };
 
+// Key words: lime marker box with midnight text, like the lahjio.com headline (name kept from the old gradient text)
 export const GradText: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <span style={{backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>
+  <span style={{background: C.mint, color: C.ink, borderRadius: '0.2em', padding: '0 0.16em', WebkitBoxDecorationBreak: 'clone', boxDecorationBreak: 'clone'}}>
     {children}
   </span>
 );
 
-// Logo with sound waves that "draw" (wave = 0..1)
+// Wordmark "lahjio." (size + colour come from the parent). dot = indigo on light, lime on dark/indigo.
+export const Word: React.FC<{dot?: string}> = ({dot = C.green}) => (
+  <span style={{fontFamily: FBN, fontWeight: 800, letterSpacing: '-0.04em', whiteSpace: 'nowrap'}}>
+    lahjio<span style={{color: dot}}>.</span>
+  </span>
+);
+
+// Logo "Arabic that smiles" (lahjio.com/icon.svg). wave 0..1 draws the smile, then pops the nose.
 export const Logo: React.FC<{size: number; wave?: number}> = ({size, wave = 1}) => {
-  const w1 = Math.min(1, wave * 1.6);
-  const w2 = Math.max(0, Math.min(1, wave * 1.6 - 0.6));
+  const smile = Math.min(1, wave * 1.4);
+  const nose = Math.max(0, Math.min(1, wave * 3 - 2));
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" style={{display: 'block'}}>
-      <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#009A44" />
-          <stop offset="1" stopColor="#006C35" />
-        </linearGradient>
-      </defs>
-      <rect width="200" height="200" rx="46" fill="url(#lg)" />
-      <rect x="9" y="9" width="182" height="182" rx="38" fill="none" stroke="#fff" strokeOpacity="0.3" strokeWidth="2" />
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M96 40 V112 C96 138 81 150 63 150 C48 150 40 141 40 128" stroke="#fff" strokeWidth="22" />
-        <path d="M126 68 Q141 86 126 104" stroke={C.mint} strokeWidth="9" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - w1} opacity={w1 > 0 ? 1 : 0} />
-        <path d="M144 52 Q170 86 144 120" stroke={C.mint} strokeWidth="9" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - w2} opacity={w2 > 0 ? 1 : 0} />
-      </g>
+      <rect width="200" height="200" rx="44" fill={C.mint} />
+      <circle cx="74" cy="78" r="13" fill={C.ink} />
+      <circle cx="126" cy="78" r="13" fill={C.ink} />
+      <path d="M46 108 Q46 160 100 160 Q154 160 154 108" fill="none" stroke={C.ink} strokeWidth="16" strokeLinecap="round" pathLength={1} strokeDasharray="1 1.2" strokeDashoffset={1 - smile} opacity={smile > 0 ? 1 : 0} />
+      <circle cx="100" cy="124" r={10 * nose} fill={C.green} />
     </svg>
   );
 };
@@ -126,13 +126,13 @@ export const PhoneQuiz: React.FC<{
         width: 420,
         height: 860,
         borderRadius: 60,
-        background: '#0f172a',
+        background: '#13102b',
         padding: 12,
         boxSizing: 'border-box',
-        boxShadow: '0 40px 80px rgba(15,23,42,0.25), 0 12px 24px rgba(15,23,42,0.15)',
+        boxShadow: '0 40px 80px rgba(19,16,43,0.25), 0 12px 24px rgba(19,16,43,0.15)',
       }}
     >
-      <div style={{width: '100%', height: '100%', borderRadius: 48, background: '#fff', overflow: 'hidden', position: 'relative', fontFamily: FBN}}>
+      <div style={{width: '100%', height: '100%', borderRadius: 48, background: C.bg, overflow: 'hidden', position: 'relative', fontFamily: FBN}}>
         {/* status bar */}
         <div style={{display: 'flex', justifyContent: 'space-between', padding: '18px 30px 0', fontSize: 17, fontWeight: 600, color: C.ink}}>
           <span>9:41</span>
@@ -141,7 +141,7 @@ export const PhoneQuiz: React.FC<{
             <span style={{width: 24, height: 12, borderRadius: 4, border: `2px solid ${C.ink}`}} />
           </span>
         </div>
-        <div style={{position: 'absolute', top: 10, left: '50%', marginLeft: -60, width: 120, height: 32, borderRadius: 20, background: '#0f172a'}} />
+        <div style={{position: 'absolute', top: 10, left: '50%', marginLeft: -60, width: 120, height: 32, borderRadius: 20, background: '#13102b'}} />
         {/* progress row */}
         <div style={{display: 'flex', alignItems: 'center', gap: 14, padding: '30px 26px 0'}}>
           <span style={{fontSize: 26, color: C.muted, lineHeight: 1}}>×</span>
@@ -155,8 +155,8 @@ export const PhoneQuiz: React.FC<{
               gap: 4,
               padding: '4px 10px',
               borderRadius: 12,
-              background: '#fff7ed',
-              color: '#c2410c',
+              background: '#ffeee8',
+              color: '#c2452a',
               fontWeight: 700,
               fontSize: 18,
               transform: `scale(${streakBump})`,
@@ -173,17 +173,17 @@ export const PhoneQuiz: React.FC<{
             margin: '14px 24px 0',
             height: 210,
             borderRadius: 26,
-            background: GRAD_CARD,
+            background: C.ink,
             position: 'relative',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 12px 24px rgba(5,150,105,0.3)',
+            boxShadow: '0 12px 24px rgba(19,16,43,0.25)',
           }}
         >
-          <div style={{fontFamily: FAR, fontWeight: 700, fontSize: 64, color: '#fff', direction: 'rtl', lineHeight: 1.3}}>كم السعر</div>
-          <div style={{fontSize: 21, color: 'rgba(255,255,255,0.85)', marginTop: 2, fontWeight: 500}}>{translit}</div>
+          <div style={{fontWeight: 700, fontSize: 48, color: '#fff', lineHeight: 1.2, marginTop: 14}}>{translit}</div>
+          <div style={{fontFamily: FAR, fontSize: 30, color: '#dcd8ff', marginTop: 8, direction: 'rtl', lineHeight: 1.3}}>كم السعر؟</div>
           <div
             style={{
               position: 'absolute',
@@ -217,23 +217,23 @@ export const PhoneQuiz: React.FC<{
                 style={{
                   height: 66,
                   borderRadius: 18,
-                  border: `2.5px solid ${correct ? C.green : C.line}`,
-                  background: correct ? C.g50 : '#fff',
+                  border: `2.5px solid ${correct ? C.ink : C.line}`,
+                  background: correct ? C.mint : '#fff',
                   display: 'flex',
                   alignItems: 'center',
                   padding: '0 20px',
                   gap: 12,
                   fontSize: 23,
                   fontWeight: 600,
-                  color: correct ? C.green7 : C.body,
+                  color: correct ? C.ink : C.body,
                   opacity: dim,
                   transform: correct ? `scale(${1 + 0.04 * Math.sin(Math.PI * okPop)})` : undefined,
-                  boxShadow: correct ? '0 6px 16px rgba(5,150,105,0.18)' : '0 2px 0 rgba(15,23,42,0.04)',
+                  boxShadow: correct ? '0 6px 16px rgba(81,69,229,0.18)' : '0 2px 0 rgba(19,16,43,0.04)',
                 }}
               >
                 {correct ? (
                   <div style={{transform: `scale(${okPop})`}}>
-                    <Check size={30} />
+                    <Check size={30} bg={C.ink} color={C.mint} />
                   </div>
                 ) : null}
                 {o}
@@ -257,7 +257,7 @@ export const PhoneQuiz: React.FC<{
             justifyContent: 'center',
             fontSize: 22,
             fontWeight: 700,
-            boxShadow: answered ? '0 6px 0 #047857' : 'none',
+            boxShadow: answered ? '0 6px 0 #3b30c4' : 'none',
           }}
         >
           {next}

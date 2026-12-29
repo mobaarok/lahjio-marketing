@@ -8,16 +8,19 @@ This folder is a **Remotion** project for promo and feature videos posted on Ins
 The user will keep asking for new videos (e.g. one per feature). Reuse this project; don't start from scratch.
 
 ## Facts from the site (keep accurate)
-- 773+ words and phrases · 72 lessons · 3 quiz types · "5 minutes a day" · every word has audio
-- Hero tagline: "আত্মবিশ্বাসের সাথে বলো সৌদি আরবি" · CTA: "ফ্রি শুরু করো" · closing line: "يلا نبدأ / আজই আরবি বলা শুরু করো"
+- (checked 2026-12-29) 2,616 words and phrases ("2,600+") · 257 lessons · 45 courses · 13 job packs · "5 minutes a day" · every word has audio · all courses free for now, no card needed
+- Hero: "এমনভাবে বলো, যেন বহু বছর ধরে এখানেই আছো।" / "Talk like you've lived here for years." · CTA: "ফ্রি শুরু করো" / "Start for free" · closing line: "يلا نبدأ"
 - Example phrases on the site: كم السعر (দাম কত?), وين (কোথায়?), أبغى (আমি চাই), كيف حالك (কেমন আছেন?), شكراً (ধন্যবাদ)
 - Re-check lahjio.com before quoting new numbers; they change.
 
-## Brand tokens (from lahjio.com computed styles, in `src/theme.ts`)
-- Background: slate-50 `#f8fafc` · text: `#0f172a` / body `#334155` / muted `#64748b` · lines `#e2e8f0`
-- Primary green `#059669` (dark `#047857`) → teal `#14b8a6` gradient (used on key words and cards)
-- Logo: green rounded square with a white "J" and mint `#bbf7d0` sound waves (`public/logo.svg`, animated `<Logo>` in `src/parts.tsx`)
-- Fonts: **Hind Siliguri** (Bengali + Latin), **Noto Naskh Arabic** (Arabic), loaded through `@remotion/google-fonts`
+## Brand tokens (REBRAND Dec 2026, from lahjio.com; in `src/theme.ts`)
+- The old green look (green "J" logo, gradients) is retired. Never use it in new work.
+- Cream background `#f6f4ef` · midnight `#13102b` (headings, dark cards, covers) · body `#4a4660` · muted `#6e6a80` · lines `#e9e5dd`
+- Primary indigo `#5145e5` (dark `#3b30c4`, tint `#eeecff`) · accent lime `#c8f26d` (highlights, correct answer, logo) · coral `#ff8a6b` / tint `#ffeee8`. Flat colours, no gradients.
+- **Key names in `C` are historic:** `C.green` = indigo, `C.green7` = dark indigo, `C.teal` = light indigo, `C.mint` = lime, `C.amber` = coral, `C.g50` = indigo tint.
+- Key words: `<GradText>` is now a lime marker box with midnight text (name kept from the gradient days).
+- Logo: lime square with a smiling face made of Arabic letter dots (`public/logo.svg` = lahjio.com/icon.svg, animated `<Logo>`). Wordmark: `<Word />` = "lahjio" + coloured dot (`dot={C.mint}` on dark).
+- Fonts: **Bricolage Grotesque** (Latin + digits), **Hind Siliguri** (Bengali), **Noto Naskh Arabic**, all local in `public/fonts` via `src/fonts.ts` (retries, then stops the render, so a video can't ship with a fallback font).
 - Motion style: friendly and playful. Pop easing `bezier(0.34,1.56,0.64,1)`, ease-out `bezier(0.16,1,0.3,1)`. Clean, light, Duolingo-like, no dark or techy look.
 
 ## User preferences (decided 2026-11-26)
@@ -137,6 +140,8 @@ For a **new feature video**, add a new `Main` (e.g. `src/videos/<Feature>.tsx`) 
 composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens so the series looks consistent.
 
 ## Commands
+- Re-render every published video in place: `node scripts/render-all.mjs [id-regex] [--workers=2] [--backup=dir]` (resumable via `done.txt` in the backup folder; use a NEW --backup folder for a new round). ~35 s per video. Old green versions are in `out/_old-green-design/` (local only).
+- Contact sheets for QA: `node scripts/qa-sheet.mjs <id-regex> [cols] [fractions]` → `out/qa/sheets/<id>.png`. For parallel runs bundle once and pass `BUNDLE=<dir>`; keep to ~3 runs at a time.
 - Preview: `npm run dev` (Remotion Studio)
 - QA stills (bundles once): `node scripts/stills.mjs Lahjio-BN-9x16 90,354,746 0.4` → `out/qa/`
 - Render: `npx remotion render src/index.ts <id> out/final/<id>.mp4 --codec=h264 --crf=18`
@@ -144,7 +149,7 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - **Fonts are local** (`src/fonts.ts` loads `public/fonts/*.woff2`, copies of the Google Fonts files): no font download at render time.
 - **Cloud sessions:** use the personal environment "lahjio-marketing" (allows `elevenlabsusercontent.com` for clip downloads). Run `npm ci` first. Remotion can't download its Chrome there, so set
   `REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell` (read by `qa-daily.mjs` / `render-daily.mjs`).
-- ffmpeg/ffprobe: system FFmpeg 9.1 full build installed 2026-11-28 (`winget install Gyan.FFmpeg`, has the `tile` filter; open a new terminal for PATH). `npx remotion ffmpeg` / `npx remotion ffprobe` still work (that build has no `tile`). There is also no Python on this machine.
+- ffmpeg/ffprobe: the system FFmpeg was no longer installed on 2026-12-29; `render-all.mjs` falls back to the copy in `node_modules/@remotion/compositor-win32-x64-msvc/` (fine for `-c copy`). The older render-dialog / viral / now-on-play / social scripts need `ffmpeg` on PATH. `npx remotion ffmpeg` / `npx remotion ffprobe` still work (that build has no `tile`). There is also no Python on this machine.
 
 ## Lessons from video #1
 - Check stills of both layouts (vertical BN and horizontal EN) before the final render. Long Bengali text overflows narrow vertical cards.

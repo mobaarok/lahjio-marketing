@@ -45,7 +45,7 @@ How it works:
 • Daily goals, XP and streaks: 5 minutes a day is enough
 • Pronunciation written in your own letters, so you can speak before you can read Arabic script
 
-Today Lahjio has 773+ words and phrases across 72 lessons, and it is free to start at lahjio.com. Our Android app is coming soon on Google Play.
+Today Lahjio has 2,600+ words and phrases across 257 lessons, and it is free to start at lahjio.com. Our Android app is coming soon on Google Play.
 
 Our mission: help every worker in Saudi Arabia speak with confidence, get better jobs, avoid misunderstandings and feel at home.
 

@@ -75,7 +75,7 @@ export const W1Cover: React.FC = () => {
                 textAlign: 'center',
                 borderRadius: 30,
                 transform: `translateX(${(i - 1) * -50}px) rotate(${(i - 1) * -2.5}deg)`,
-                boxShadow: '0 18px 36px rgba(15,23,42,0.11)',
+                boxShadow: '0 18px 36px rgba(19,16,43,0.11)',
               }}
             >
               <Ar size={60} color={i === 1 ? C.green7 : C.ink}>
@@ -147,7 +147,7 @@ export const W1End: React.FC = () => {
           {t('কাজে লাগবে!', "you'll need it!")}
         </div>
         <div style={{fontSize: 44, fontWeight: 500, marginTop: 36, color: 'rgba(255,255,255,0.9)', lineHeight: 1.4}}>
-          {t('আরও ৭৭৩+ শব্দ ও বাক্য,', '773+ more words & phrases,')}
+          {t('আরও ২৬০০+ শব্দ ও বাক্য,', '2,600+ more words & phrases,')}
           <br />
           {t('প্রতিটির নেটিভ অডিওসহ', 'each with native audio')}
         </div>
@@ -187,7 +187,7 @@ export const W2Numbers: React.FC = () => {
       </div>
       <div style={{flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gridAutoRows: '1fr', gap: 16, marginTop: 32}}>
         {NUMS.map(([d, ar, tr], i) => (
-          <div key={d} style={{background: '#fff', borderRadius: 26, display: 'flex', alignItems: 'center', padding: '0 24px', gap: 18, color: C.ink, boxShadow: '0 12px 26px rgba(4,47,46,0.2)'}}>
+          <div key={d} style={{background: '#fff', borderRadius: 26, display: 'flex', alignItems: 'center', padding: '0 24px', gap: 18, color: C.ink, boxShadow: '0 12px 26px rgba(11,9,32,0.2)'}}>
             <div style={{width: 92, height: 92, borderRadius: 24, background: C.g50, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
               <Ar size={58} color={C.green7} style={{lineHeight: 1}}>
                 {d}
@@ -291,7 +291,7 @@ export const W4Versus: React.FC = () => {
           >
             <span style={{fontSize: 42, fontWeight: 700}}>{x(r.m)}</span>
             <div style={{textAlign: 'center', position: 'relative'}}>
-              <Ar size={50} color="#94a3b8" weight={600} style={{textDecoration: 'line-through', textDecorationColor: '#ef4444', textDecorationThickness: 4}}>
+              <Ar size={50} color="#a8a3b3" weight={600} style={{textDecoration: 'line-through', textDecorationColor: '#ef4444', textDecorationThickness: 4}}>
                 {r.f}
               </Ar>
             </div>
@@ -390,7 +390,7 @@ export const W6Replies: React.FC = () => {
             <div style={{display: 'flex', alignItems: 'center'}}>
               <Icon name="arrowR" size={46} color="#fff" stroke={2.8} />
             </div>
-            <div style={{flex: 1.15, borderRadius: 30, background: '#fff', padding: '26px 22px', textAlign: 'center', boxShadow: '0 14px 30px rgba(4,47,46,0.25)'}}>
+            <div style={{flex: 1.15, borderRadius: 30, background: '#fff', padding: '26px 22px', textAlign: 'center', boxShadow: '0 14px 30px rgba(11,9,32,0.25)'}}>
               <Ar size={54} color={C.green7} style={{lineHeight: 1.45}}>
                 {p.a}
               </Ar>
@@ -426,7 +426,7 @@ export const W7Recap: React.FC = () => {
       <Card style={{flex: 1, marginTop: 30, padding: '10px 34px', display: 'flex', flexDirection: 'column'}}>
         {PHRASES.slice(0, 7).map((p, i) => (
           <div key={p.slug} style={{flex: 1, display: 'flex', alignItems: 'center', gap: 22, borderBottom: i < 6 ? `2px solid ${C.line}` : 'none'}}>
-            <div style={{width: 62, height: 62, borderRadius: 62, background: 'linear-gradient(135deg, #059669, #14b8a6)', color: '#fff', fontSize: 32, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
+            <div style={{width: 62, height: 62, borderRadius: 62, background: 'linear-gradient(135deg, #5145e5, #6a5ff0)', color: '#fff', fontSize: 32, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
               {n(p.day)}
             </div>
             <div style={{flex: 1}}>

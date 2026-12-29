@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Lang} from '../copy';
-import {ArText, Background, Logo, Speaker, Wave} from '../parts';
+import {ArText, Background, Logo, Word, Speaker, Wave} from '../parts';
 import {C, EASE_IO, FBN, GRAD, GRAD_CARD, ease, lin, num, pop} from '../theme';
 import {PHRASES, Phrase, UI, narration} from './phrases';
 
@@ -152,7 +152,7 @@ const Stage: React.FC<{p: Phrase; lang: Lang; T: TL}> = ({p, lang, T}) => {
       <div style={{...abs, top: (tall ? 0.085 : 0.045) * H, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: wm}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14 * s, background: 'rgba(255,255,255,0.8)', border: `1px solid ${C.line}`, borderRadius: 40 * s, padding: `${8 * s}px ${22 * s}px ${8 * s}px ${10 * s}px`}}>
           <Logo size={52 * s} />
-          <span style={{fontSize: 36 * s, fontWeight: 700, color: C.ink}}>Lahjio</span>
+          <span style={{fontSize: 36 * s, fontWeight: 700, color: C.ink}}><Word /></span>
           <span style={{fontSize: 30 * s, fontWeight: 600, color: C.muted}}>· {u.series}</span>
         </div>
       </div>
@@ -170,7 +170,7 @@ const Stage: React.FC<{p: Phrase; lang: Lang; T: TL}> = ({p, lang, T}) => {
                 padding: `${10 * s}px ${34 * s}px`,
                 fontSize: 46 * s,
                 fontWeight: 700,
-                boxShadow: '0 12px 28px rgba(5,150,105,0.3)',
+                boxShadow: '0 12px 28px rgba(81,69,229,0.3)',
               }}
             >
               {u.day(num(p.day, lang))}
@@ -184,7 +184,7 @@ const Stage: React.FC<{p: Phrase; lang: Lang; T: TL}> = ({p, lang, T}) => {
                 height: 240 * s,
                 borderRadius: 240 * s,
                 background: '#fff',
-                boxShadow: '0 24px 50px rgba(15,23,42,0.12)',
+                boxShadow: '0 24px 50px rgba(19,16,43,0.12)',
                 border: `1px solid ${C.line}`,
                 display: 'flex',
                 alignItems: 'center',
@@ -254,7 +254,7 @@ const Stage: React.FC<{p: Phrase; lang: Lang; T: TL}> = ({p, lang, T}) => {
             opacity: Math.min(1, cardIn * 2) * cardOut,
             borderRadius: 52 * s,
             background: GRAD_CARD,
-            boxShadow: `0 ${30 * s}px ${60 * s}px rgba(5,150,105,0.32)`,
+            boxShadow: `0 ${30 * s}px ${60 * s}px rgba(81,69,229,0.32)`,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -321,7 +321,7 @@ const Stage: React.FC<{p: Phrase; lang: Lang; T: TL}> = ({p, lang, T}) => {
                     border: `1px solid ${C.line}`,
                     borderRadius: 30 * s,
                     padding: `${6 * s}px ${36 * s}px`,
-                    boxShadow: '0 10px 24px rgba(15,23,42,0.07)',
+                    boxShadow: '0 10px 24px rgba(19,16,43,0.07)',
                     transform: `scale(${Math.max(0, q)})`,
                   }}
                 >
@@ -363,7 +363,7 @@ const Stage: React.FC<{p: Phrase; lang: Lang; T: TL}> = ({p, lang, T}) => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontSize: 90 * s,
-                boxShadow: '0 16px 36px rgba(5,150,105,0.35)',
+                boxShadow: '0 16px 36px rgba(81,69,229,0.35)',
               }}
             >
               🎙️
@@ -389,10 +389,10 @@ export const Outro: React.FC<{lang: Lang; local: number}> = ({lang, local: f}) =
   const wide = mode === 'wide';
   return (
     <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center'}}>
-      <div style={{transform: `scale(${Math.max(0, lg)})`, filter: `drop-shadow(0 ${20 * s}px ${36 * s}px rgba(5,150,105,0.35))`}}>
+      <div style={{transform: `scale(${Math.max(0, lg)})`, filter: `drop-shadow(0 ${20 * s}px ${36 * s}px rgba(81,69,229,0.35))`}}>
         <Logo size={(wide ? 170 : 200) * s} wave={lin(f, 10, 28)} />
       </div>
-      <div style={{fontSize: (wide ? 90 : 104) * s, fontWeight: 700, color: C.ink, marginTop: 14 * s, opacity: Math.min(1, lg * 2), lineHeight: 1}}>Lahjio</div>
+      <div style={{fontSize: (wide ? 90 : 104) * s, fontWeight: 700, color: C.ink, marginTop: 14 * s, opacity: Math.min(1, lg * 2), lineHeight: 1}}><Word /></div>
       <div style={{marginTop: 28 * s, opacity: t1, transform: `translateY(${(1 - t1) * 24 * s}px)`, padding: `0 ${60 * s}px`}}>
         <div style={{fontSize: (wide ? 60 : 66) * s, fontWeight: 700, color: C.body, lineHeight: 1.3}}>{u.follow}</div>
         <div style={{fontSize: (wide ? 54 : 60) * s, fontWeight: 700, color: C.green7, marginTop: 6 * s}}>{u.followB}</div>
@@ -407,7 +407,7 @@ export const Outro: React.FC<{lang: Lang; local: number}> = ({lang, local: f}) =
           padding: `${18 * s}px ${48 * s}px`,
           fontSize: 50 * s,
           fontWeight: 700,
-          boxShadow: `0 ${8 * s}px 0 ${C.green7}, 0 ${20 * s}px ${40 * s}px rgba(5,150,105,0.3)`,
+          boxShadow: `0 ${8 * s}px 0 ${C.green7}, 0 ${20 * s}px ${40 * s}px rgba(81,69,229,0.3)`,
         }}
       >
         {u.cta} · lahjio.com

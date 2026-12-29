@@ -7,9 +7,7 @@ const dirs = {EN: 'out/global-english', BN: 'out/global-bangla'};
 for (const L of langs) {
   const jobs = [
     [`Global-${L}-9x16`, 'TikTok-Reels-Shorts_9x16', ''],
-    [`Global-${L}-9x16`, 'TikTok_9x16_noMusic', '--props=props-nobgm.json'],
     [`Global-${L}-16x9`, 'YouTube-Facebook_16x9', ''],
-    [`Global-${L}-16x9`, 'YouTube_16x9_noMusic', '--props=props-nobgm.json'],
   ];
   for (const [id, name, extra] of jobs) {
     execSync(`npx remotion render src/index.ts ${id} ${dirs[L]}/${name}.mp4 --codec=h264 --crf=18 ${extra}`, {stdio: 'inherit'});

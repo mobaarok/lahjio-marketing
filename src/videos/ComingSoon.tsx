@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Lang} from '../copy';
-import {ArText, Background, Logo, Speaker} from '../parts';
+import {ArText, Background, Logo, GradText, Word, Speaker} from '../parts';
 import {C, EASE_IO, FBN, GRAD, GRAD_CARD, ease, lin, num, pop} from '../theme';
 
 const F = (sec: number) => Math.ceil(sec * 30);
@@ -144,7 +144,7 @@ const PlayBadge: React.FC<{s: number; top: string}> = ({s, top}) => (
       border: `${3 * s}px solid #a6a6a6`,
       borderRadius: 30 * s,
       padding: `${20 * s}px ${48 * s}px ${20 * s}px ${36 * s}px`,
-      boxShadow: `0 ${24 * s}px ${50 * s}px rgba(15,23,42,0.3)`,
+      boxShadow: `0 ${24 * s}px ${50 * s}px rgba(19,16,43,0.3)`,
     }}
   >
     <PlayIcon size={92 * s} />
@@ -159,22 +159,22 @@ const PlayBadge: React.FC<{s: number; top: string}> = ({s, top}) => (
 const PhoneHome: React.FC<{t: TT; lang: Lang; f: number}> = ({t, lang, f}) => {
   const goal = ease(f, 30, 80);
   return (
-    <div style={{width: 420, height: 860, borderRadius: 60, background: '#0f172a', padding: 12, boxSizing: 'border-box', boxShadow: '0 40px 80px rgba(15,23,42,0.25), 0 12px 24px rgba(15,23,42,0.15)'}}>
+    <div style={{width: 420, height: 860, borderRadius: 60, background: '#13102b', padding: 12, boxSizing: 'border-box', boxShadow: '0 40px 80px rgba(19,16,43,0.25), 0 12px 24px rgba(19,16,43,0.15)'}}>
       <div style={{width: '100%', height: '100%', borderRadius: 48, background: C.bg, overflow: 'hidden', position: 'relative', fontFamily: FBN}}>
         <div style={{display: 'flex', justifyContent: 'space-between', padding: '18px 30px 0', fontSize: 17, fontWeight: 600, color: C.ink}}>
           <span>9:41</span>
           <span style={{width: 24, height: 12, borderRadius: 4, border: `2px solid ${C.ink}`}} />
         </div>
-        <div style={{position: 'absolute', top: 14, left: '50%', marginLeft: -10, width: 20, height: 20, borderRadius: 20, background: '#0f172a'}} />
+        <div style={{position: 'absolute', top: 14, left: '50%', marginLeft: -10, width: 20, height: 20, borderRadius: 20, background: '#13102b'}} />
         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '26px 24px 0'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
             <Logo size={44} />
-            <span style={{fontSize: 26, fontWeight: 700, color: C.ink}}>Lahjio</span>
+            <span style={{fontSize: 26, fontWeight: 700, color: C.ink}}><Word /></span>
           </div>
-          <div style={{padding: '4px 12px', borderRadius: 12, background: '#fff7ed', color: '#c2410c', fontWeight: 700, fontSize: 20}}>🔥 {num(7, lang)}</div>
+          <div style={{padding: '4px 12px', borderRadius: 12, background: '#ffeee8', color: '#c2452a', fontWeight: 700, fontSize: 20}}>🔥 {num(7, lang)}</div>
         </div>
         <div style={{padding: '18px 26px 0', fontSize: 22, fontWeight: 600, color: C.body}}>{t.hello}</div>
-        <div style={{margin: '14px 22px 0', borderRadius: 24, background: GRAD_CARD, padding: '20px 22px', color: '#fff', boxShadow: '0 12px 24px rgba(5,150,105,0.3)'}}>
+        <div style={{margin: '14px 22px 0', borderRadius: 24, background: GRAD_CARD, padding: '20px 22px', color: '#fff', boxShadow: '0 12px 24px rgba(81,69,229,0.3)'}}>
           <div style={{display: 'flex', justifyContent: 'space-between', fontSize: 20, fontWeight: 600}}>
             <span>{t.goal}</span>
             <span>{t.goalVal}</span>
@@ -242,7 +242,7 @@ const Cover: React.FC<{lang: Lang}> = ({lang}) => {
         <span style={{fontSize: (wide ? 64 : 70) * s, fontWeight: 700, color: C.ink}}>{c.top}</span>
       </div>
       <div style={{fontSize: (wide ? 180 : 190) * s, fontWeight: 800, lineHeight: 1.15, whiteSpace: 'nowrap'}}>
-        <span style={{backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{c.big}</span>
+        <GradText>{c.big}</GradText>
       </div>
       <div style={{fontSize: (wide ? 70 : 76) * s, fontWeight: 700, color: C.body}}>{c.sub}</div>
       <div style={{marginTop: 16 * s}}>
@@ -281,7 +281,7 @@ const Hook: React.FC<{t: TT; dur: number; live?: boolean}> = ({t, dur, live}) =>
       <div style={fill}>
         <div style={{fontSize: 170 * s, transform: `scale(${a}) rotate(${-12 + shake}deg)`, lineHeight: 1}}>{live ? '🎉' : '📢'}</div>
         <div style={{fontSize: big * s, fontWeight: 700, lineHeight: 1.15, marginTop: 20 * s, transform: `scale(${b})`}}>
-          <span style={{backgroundImage: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{t.hook}</span>
+          <GradText>{t.hook}</GradText>
         </div>
         <div style={{fontSize: 66 * s, fontWeight: 700, color: C.ink, marginTop: 18 * s, opacity: c, transform: `translateY(${(1 - c) * 30 * s}px)`, textAlign: 'center', padding: `0 ${60 * s}px`, lineHeight: 1.3}}>
           {t.hookSub}
@@ -308,7 +308,7 @@ const Phone: React.FC<{t: TT; lang: Lang; dur: number; stampAt: number; live?: b
     </div>
   );
   const chipEl = (
-    <div style={{display: 'flex', alignItems: 'center', gap: 16 * s, background: '#fff', border: `${2 * s}px solid ${C.line}`, borderRadius: 60 * s, padding: `${14 * s}px ${34 * s}px`, boxShadow: '0 14px 32px rgba(15,23,42,0.12)', transform: `scale(${chip})`, whiteSpace: 'nowrap'}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 16 * s, background: '#fff', border: `${2 * s}px solid ${C.line}`, borderRadius: 60 * s, padding: `${14 * s}px ${34 * s}px`, boxShadow: '0 14px 32px rgba(19,16,43,0.12)', transform: `scale(${chip})`, whiteSpace: 'nowrap'}}>
       <span style={{fontSize: 52 * s}}>📱</span>
       <span style={{fontSize: 54 * s, fontWeight: 700, color: C.green7}}>{t.chip}</span>
     </div>
@@ -318,14 +318,14 @@ const Phone: React.FC<{t: TT; lang: Lang; dur: number; stampAt: number; live?: b
       style={{
         opacity: st,
         transform: `rotate(-8deg) scale(${stSc})`,
-        background: live ? C.green : C.amber,
-        color: '#fff',
+        background: live ? C.green : C.mint,
+        color: live ? '#fff' : C.ink,
         fontWeight: 700,
         fontSize: (wide ? 104 : 110) * s,
         borderRadius: 30 * s,
         padding: `${10 * s}px ${48 * s}px`,
         border: `${6 * s}px solid #fff`,
-        boxShadow: `0 ${20 * s}px ${44 * s}px ${live ? 'rgba(5,150,105,0.45)' : 'rgba(245,158,11,0.45)'}`,
+        boxShadow: `0 ${20 * s}px ${44 * s}px ${live ? 'rgba(81,69,229,0.45)' : 'rgba(19,16,43,0.3)'}`,
         whiteSpace: 'nowrap',
         lineHeight: 1.3,
       }}
@@ -402,7 +402,7 @@ const Play: React.FC<{t: TT; dur: number; live?: boolean}> = ({t, dur, live}) =>
           {live ? (
             <>
               <span>{t.search}</span>
-              <span style={{display: 'flex', alignItems: 'center', gap: 14 * s, background: '#fff', color: C.ink, border: `${3 * s}px solid ${C.line}`, borderRadius: 60 * s, padding: `${6 * s}px ${34 * s}px ${6 * s}px ${24 * s}px`, boxShadow: '0 10px 24px rgba(15,23,42,0.12)'}}>
+              <span style={{display: 'flex', alignItems: 'center', gap: 14 * s, background: '#fff', color: C.ink, border: `${3 * s}px solid ${C.line}`, borderRadius: 60 * s, padding: `${6 * s}px ${34 * s}px ${6 * s}px ${24 * s}px`, boxShadow: '0 10px 24px rgba(19,16,43,0.12)'}}>
                 <SearchIcon size={44 * s} />
                 {t.searchTerm}
               </span>
@@ -430,16 +430,16 @@ const Outro: React.FC<{t: TT; slam: number; yallaAt: number}> = ({t, slam: slamA
   return (
     <AbsoluteFill style={{fontFamily: FBN}}>
       <div style={fill}>
-        <div style={{transform: `scale(${sc})`, opacity: slam, filter: `drop-shadow(0 ${20 * s}px ${36 * s}px rgba(5,150,105,0.35))`}}>
+        <div style={{transform: `scale(${sc})`, opacity: slam, filter: `drop-shadow(0 ${20 * s}px ${36 * s}px rgba(81,69,229,0.35))`}}>
           <Logo size={(mode === 'wide' ? 190 : 230) * s} wave={lin(f, slamAt, slamAt + 18)} />
         </div>
-        <div style={{fontSize: 112 * s, fontWeight: 700, color: C.ink, marginTop: 14 * s, opacity: slam, lineHeight: 1.1}}>Lahjio</div>
+        <div style={{fontSize: 112 * s, fontWeight: 700, color: C.ink, marginTop: 14 * s, opacity: slam, lineHeight: 1.1}}><Word /></div>
         <div style={{fontSize: 60 * s, fontWeight: 700, color: C.body, marginTop: 16 * s, opacity: txt, transform: `translateY(${(1 - txt) * 24 * s}px)`, textAlign: 'center', padding: `0 ${50 * s}px`}}>
           {t.outroLine}
         </div>
         <div style={{display: 'flex', alignItems: 'center', gap: 30 * s, marginTop: 44 * s, transform: `scale(${cta})`, flexWrap: 'wrap', justifyContent: 'center'}}>
           <PlayBadge s={s * 0.8} top={t.badgeTop} />
-          <div style={{background: GRAD, color: '#fff', fontSize: 56 * s, fontWeight: 700, borderRadius: 30 * s, padding: `${16 * s}px ${40 * s}px`, boxShadow: `0 ${14 * s}px ${30 * s}px rgba(5,150,105,0.35)`}}>lahjio.com</div>
+          <div style={{background: GRAD, color: '#fff', fontSize: 56 * s, fontWeight: 700, borderRadius: 30 * s, padding: `${16 * s}px ${40 * s}px`, boxShadow: `0 ${14 * s}px ${30 * s}px rgba(81,69,229,0.35)`}}>lahjio.com</div>
         </div>
         <div style={{marginTop: 40 * s, transform: `scale(${yalla})`, opacity: Math.min(1, yalla * 2), background: C.ink, borderRadius: 28 * s, padding: `${4 * s}px ${30 * s}px`, display: 'flex', alignItems: 'center', gap: 14 * s}}>
           <Speaker size={34 * s} color={C.mint} />

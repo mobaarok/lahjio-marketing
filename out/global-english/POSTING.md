@@ -31,5 +31,5 @@ Real Saudi audio for every word, explained in simple English. Just 5 minutes a d
 ## YouTube title + description
 **Learn Saudi Arabic in English: Real Arabic for Life in Saudi Arabia | Lahjio**
 Moving to Saudi Arabia or already living there? Lahjio teaches the Saudi Arabic you hear every day, explained
-in simple English. 773+ words and phrases, 72 lessons, real Saudi audio, quizzes and smart review.
+in simple English. 2,600+ words and phrases, 257 lessons, real Saudi audio, quizzes and smart review.
 Free to start on the web or on your phone: https://lahjio.com

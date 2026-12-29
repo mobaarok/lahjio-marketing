@@ -25,7 +25,7 @@ export const useNum = () => {
 };
 export const PAD = 76;
 
-export const GREEN_BG = 'linear-gradient(150deg, #047857 0%, #059669 48%, #14b8a6 100%)';
+export const GREEN_BG = 'linear-gradient(150deg, #3b30c4 0%, #5145e5 48%, #6a5ff0 100%)';
 
 export const Bg: React.FC<{v: V}> = ({v}) =>
   v === 'light' ? (
@@ -33,12 +33,12 @@ export const Bg: React.FC<{v: V}> = ({v}) =>
       <AbsoluteFill
         style={{
           background:
-            'radial-gradient(circle 720px at 8% 6%, rgba(5,150,105,0.15), transparent 70%), radial-gradient(circle 760px at 96% 96%, rgba(20,184,166,0.15), transparent 70%)',
+            'radial-gradient(circle 720px at 8% 6%, rgba(81,69,229,0.15), transparent 70%), radial-gradient(circle 760px at 96% 96%, rgba(106,95,240,0.15), transparent 70%)',
         }}
       />
       <AbsoluteFill
         style={{
-          backgroundImage: 'radial-gradient(rgba(15,23,42,0.075) 2px, transparent 2px)',
+          backgroundImage: 'radial-gradient(rgba(19,16,43,0.075) 2px, transparent 2px)',
           backgroundSize: '40px 40px',
           maskImage: 'radial-gradient(ellipse at center, black 20%, transparent 75%)',
           WebkitMaskImage: 'radial-gradient(ellipse at center, black 20%, transparent 75%)',
@@ -50,7 +50,7 @@ export const Bg: React.FC<{v: V}> = ({v}) =>
       <AbsoluteFill
         style={{
           background:
-            'radial-gradient(circle 560px at 92% 6%, rgba(255,255,255,0.17), transparent 70%), radial-gradient(circle 640px at 0% 100%, rgba(4,47,46,0.25), transparent 70%)',
+            'radial-gradient(circle 560px at 92% 6%, rgba(255,255,255,0.17), transparent 70%), radial-gradient(circle 640px at 0% 100%, rgba(11,9,32,0.25), transparent 70%)',
         }}
       />
       {/* big faint sound waves, the logo's motif */}
@@ -145,7 +145,7 @@ export const Card: React.FC<{children: React.ReactNode; style?: React.CSSPropert
       background: '#fff',
       borderRadius: 36,
       border: `2px solid ${C.line}`,
-      boxShadow: '0 18px 40px rgba(15,23,42,0.08)',
+      boxShadow: '0 18px 40px rgba(19,16,43,0.08)',
       ...style,
     }}
   >
@@ -165,7 +165,7 @@ export const Button: React.FC<{children: React.ReactNode; dark?: boolean; size?:
       borderRadius: 999,
       background: dark ? '#fff' : C.green,
       color: dark ? C.green7 : '#fff',
-      boxShadow: dark ? '0 16px 40px rgba(4,47,46,0.3)' : '0 16px 36px rgba(5,150,105,0.35)',
+      boxShadow: dark ? '0 16px 40px rgba(11,9,32,0.3)' : '0 16px 36px rgba(81,69,229,0.35)',
     }}
   >
     {children}
@@ -381,7 +381,7 @@ export const IconBadge: React.FC<{name: string; size: number; v?: V; solid?: boo
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: solid ? 'linear-gradient(135deg, #059669, #14b8a6)' : v === 'light' ? C.g50 : 'rgba(255,255,255,0.2)',
+      background: solid ? 'linear-gradient(135deg, #5145e5, #6a5ff0)' : v === 'light' ? C.g50 : 'rgba(255,255,255,0.2)',
       border: solid ? 'none' : v === 'light' ? `2px solid ${C.mint}` : '2px solid rgba(255,255,255,0.3)',
     }}
   >

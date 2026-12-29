@@ -59,7 +59,7 @@ const Bubble: React.FC<{p: {tr: string; ar: string; mean: string}; k: number; ta
         border: `${3 * k}px solid ${C.line}`,
         borderRadius: 34 * k,
         [tail === 'left' ? 'borderBottomLeftRadius' : 'borderBottomRightRadius']: 8 * k,
-        boxShadow: `0 ${18 * k}px ${40 * k}px rgba(15,23,42,0.10)`,
+        boxShadow: `0 ${18 * k}px ${40 * k}px rgba(19,16,43,0.10)`,
         padding: `${16 * k}px ${30 * k}px ${18 * k}px`,
         display: 'flex',
         flexDirection: 'column',
@@ -92,7 +92,7 @@ export const FbCover: React.FC = () => {
     <AbsoluteFill style={{fontFamily: FBN}}>
       <Bg v="light" />
       {/* soft green wash behind the right side */}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse 620px 520px at 88% 45%, rgba(20,184,166,0.16), transparent 70%)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 620px 520px at 88% 45%, rgba(106,95,240,0.16), transparent 70%)'}} />
       {/* main block: centred, inside the desktop band (y 150-774) */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 150, height: 624, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14}}>
         <LogoRow size={70} />
@@ -102,7 +102,7 @@ export const FbCover: React.FC = () => {
         </div>
         <div style={{display: 'flex', gap: 16, marginTop: 6}}>
           {t.places.map((p) => (
-            <div key={p.t} style={{display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `3px solid ${C.line}`, borderRadius: 999, padding: '8px 26px 8px 20px', boxShadow: '0 10px 24px rgba(15,23,42,0.06)'}}>
+            <div key={p.t} style={{display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `3px solid ${C.line}`, borderRadius: 999, padding: '8px 26px 8px 20px', boxShadow: '0 10px 24px rgba(19,16,43,0.06)'}}>
               <Icon name={p.icon} size={38} color={C.green} stroke={2.2} />
               <span style={{fontSize: 38, fontWeight: 700, color: C.body}}>{p.t}</span>
             </div>

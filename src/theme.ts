@@ -3,21 +3,21 @@ import {FBN, FAR} from './fonts';
 
 // Design tokens pulled from lahjio.com computed styles
 export const C = {
-  bg: '#f8fafc', // slate-50 page bg
-  ink: '#0f172a', // h1 colour
-  body: '#334155',
-  muted: '#64748b',
-  line: '#e2e8f0',
-  green: '#059669', // primary button
-  green7: '#047857',
-  teal: '#14b8a6', // gradient end
-  mint: '#bbf7d0', // logo sound waves
-  g50: '#ecfdf5',
-  amber: '#f59e0b',
+  bg: '#f6f4ef', // cream page bg
+  ink: '#13102b', // midnight: headings, dark sections
+  body: '#4a4660',
+  muted: '#6e6a80',
+  line: '#e9e5dd',
+  green: '#5145e5', // PRIMARY = indigo since the Dec 2026 rebrand (old key name kept)
+  green7: '#3b30c4', // dark indigo
+  teal: '#6a5ff0', // light indigo
+  mint: '#c8f26d', // LIME accent: highlights, correct answer, logo
+  g50: '#eeecff',
+  amber: '#ff8a6b', // coral,
   white: '#ffffff',
 };
-export const GRAD = `linear-gradient(90deg, ${C.green} 0%, ${C.teal} 100%)`;
-export const GRAD_CARD = `linear-gradient(135deg, ${C.green} 0%, ${C.teal} 100%)`;
+export const GRAD = `linear-gradient(90deg, ${C.green} 0%, ${C.green} 100%)`;
+export const GRAD_CARD = `linear-gradient(135deg, ${C.green} 0%, ${C.green} 100%)`;
 
 export {FBN, FAR};
 

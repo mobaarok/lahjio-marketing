@@ -4,7 +4,7 @@ import {SeasonReel, SeasonYT} from '../thumbs/season';
 import {Lang} from '../copy';
 import {Outro, useL} from '../daily/Daily';
 import {BN_OUTRO, BN_YOUR_TURN} from '../daily/phrases';
-import {ArText, Background, Logo} from '../parts';
+import {ArText, Background, Logo, Word} from '../parts';
 import {C, EASE_IO, FBN, GRAD, GRAD_CARD, ease, lin, num, pop} from '../theme';
 import {DIALOGS, DUI, Dialog, Kind} from './dialogs';
 export {Person} from './avatars';
@@ -221,7 +221,7 @@ const Stage: React.FC<{d: Dialog; lang: Lang; T: TL}> = ({d, lang, T}) => {
       <div style={{...abs, top: L.wmY * H, left: L.wmX * W, transform: 'translateX(-50%)', opacity: wm}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14 * s, background: 'rgba(255,255,255,0.85)', border: `1px solid ${C.line}`, borderRadius: 40 * s, padding: `${8 * s}px ${22 * s}px ${8 * s}px ${10 * s}px`, whiteSpace: 'nowrap'}}>
           <Logo size={52 * s} />
-          <span style={{fontSize: 36 * s, fontWeight: 700, color: C.ink}}>Lahjio</span>
+          <span style={{fontSize: 36 * s, fontWeight: 700, color: C.ink}}><Word /></span>
           <span style={{fontSize: 30 * s, fontWeight: 600, color: C.muted}}>· {u.series(d)}</span>
         </div>
       </div>
@@ -230,7 +230,7 @@ const Stage: React.FC<{d: Dialog; lang: Lang; T: TL}> = ({d, lang, T}) => {
       {f < hookEnd + 2 ? (
         <AbsoluteFill style={{opacity: hookOut}}>
           <div style={{...abs, top: L.badgeY * H, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-            <div style={{transform: `translateY(-50%) scale(${pop(f, 2, 18)})`, background: GRAD, color: '#fff', borderRadius: 40 * s, padding: `${10 * s}px ${34 * s}px`, fontSize: 46 * s, fontWeight: 700, boxShadow: '0 12px 28px rgba(5,150,105,0.3)'}}>
+            <div style={{transform: `translateY(-50%) scale(${pop(f, 2, 18)})`, background: GRAD, color: '#fff', borderRadius: 40 * s, padding: `${10 * s}px ${34 * s}px`, fontSize: 46 * s, fontWeight: 700, boxShadow: '0 12px 28px rgba(81,69,229,0.3)'}}>
               {u.badge(num(d.ep, lang))}
             </div>
           </div>
@@ -256,15 +256,15 @@ const Stage: React.FC<{d: Dialog; lang: Lang; T: TL}> = ({d, lang, T}) => {
         const ring = Math.max(p.talk, p.turn);
         return (
           <div key={i} style={{...abs, left: p.x, top: avY, transform: `translate(-50%,-50%) scale(${Math.max(0, q) * bob})`, opacity: endOut, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-            <div style={{position: 'relative', borderRadius: '50%', boxShadow: `0 ${14 * s}px ${30 * s}px rgba(15,23,42,0.14), 0 0 0 ${(4 + 10 * ring) * s}px ${p.turn > 0.05 ? 'rgba(20,184,166,0.45)' : i === 0 ? 'rgba(245,158,11,0.35)' : 'rgba(5,150,105,0.35)'}`}}>
+            <div style={{position: 'relative', borderRadius: '50%', boxShadow: `0 ${14 * s}px ${30 * s}px rgba(19,16,43,0.14), 0 0 0 ${(4 + 10 * ring) * s}px ${p.turn > 0.05 ? 'rgba(106,95,240,0.45)' : i === 0 ? 'rgba(255,138,107,0.35)' : 'rgba(81,69,229,0.35)'}`}}>
               <Person kind={p.kind} size={av} talk={p.talk} f={f} uid={`p${i}`} />
               {p.turn > 0.01 ? (
-                <div style={{...abs, right: -av * 0.06, bottom: -av * 0.02, width: av * 0.36, height: av * 0.36, borderRadius: '50%', background: GRAD, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${p.turn * (1 + 0.08 * Math.sin(f * 0.4))})`, boxShadow: '0 8px 18px rgba(5,150,105,0.4)'}}>
+                <div style={{...abs, right: -av * 0.06, bottom: -av * 0.02, width: av * 0.36, height: av * 0.36, borderRadius: '50%', background: GRAD, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${p.turn * (1 + 0.08 * Math.sin(f * 0.4))})`, boxShadow: '0 8px 18px rgba(81,69,229,0.4)'}}>
                   <Mic size={av * 0.2} color="#fff" />
                 </div>
               ) : null}
             </div>
-            <div style={{marginTop: 12 * s, opacity: toHeader, fontSize: (wide ? 34 : 32) * s * (tall ? 1 : 0.95), fontWeight: 700, color: i === 0 ? '#92400e' : C.green7, background: i === 0 ? '#fef3c7' : C.g50, borderRadius: 24 * s, padding: `${2 * s}px ${18 * s}px`, whiteSpace: 'nowrap'}}>
+            <div style={{marginTop: 12 * s, opacity: toHeader, fontSize: (wide ? 34 : 32) * s * (tall ? 1 : 0.95), fontWeight: 700, color: i === 0 ? '#9a3a1f' : C.green7, background: i === 0 ? '#ffeee8' : C.g50, borderRadius: 24 * s, padding: `${2 * s}px ${18 * s}px`, whiteSpace: 'nowrap'}}>
               {p.name}
             </div>
           </div>
@@ -292,7 +292,7 @@ const RoundPill: React.FC<{idx: number; lf: number; dur: number; lang: Lang; x: 
       <div style={{background: C.ink, color: '#fff', borderRadius: 30 * s, padding: `${6 * s}px ${20 * s}px`, fontSize: 34 * s, fontWeight: 700}}>
         {u.round} {num(idx + 1, lang)}/{num(3, lang)}
       </div>
-      <div style={{background: idx === 2 ? GRAD : '#fff', color: idx === 2 ? '#fff' : C.ink, border: idx === 2 ? 'none' : `1px solid ${C.line}`, borderRadius: 30 * s, padding: `${6 * s}px ${24 * s}px`, fontSize: 38 * s, fontWeight: 700, boxShadow: '0 8px 20px rgba(15,23,42,0.08)'}}>
+      <div style={{background: idx === 2 ? GRAD : '#fff', color: idx === 2 ? '#fff' : C.ink, border: idx === 2 ? 'none' : `1px solid ${C.line}`, borderRadius: 30 * s, padding: `${6 * s}px ${24 * s}px`, fontSize: 38 * s, fontWeight: 700, boxShadow: '0 8px 20px rgba(19,16,43,0.08)'}}>
         {u.rounds[idx]}
       </div>
     </div>
@@ -327,12 +327,12 @@ const Chat: React.FC<{d: Dialog; lang: Lang; r: number; evs: Ev[]; lf: number; d
               position: 'relative',
               background: bg,
               color: fg,
-              border: silent ? `${4 * z}px dashed ${C.teal}` : me ? 'none' : `${2 * z}px solid #fde68a`,
+              border: silent ? `${4 * z}px dashed ${C.teal}` : me ? 'none' : `${2 * z}px solid #ffc9b8`,
               borderRadius: 38 * z,
               borderBottomRightRadius: me ? 10 * z : 38 * z,
               borderBottomLeftRadius: me ? 38 * z : 10 * z,
               padding: `${14 * z}px ${34 * z}px ${(sub ? 18 : 14) * z}px`,
-              boxShadow: me && !silent ? `0 ${14 * z}px ${30 * z}px rgba(5,150,105,0.28)` : `0 ${10 * z}px ${24 * z}px rgba(15,23,42,0.08)`,
+              boxShadow: me && !silent ? `0 ${14 * z}px ${30 * z}px rgba(81,69,229,0.28)` : `0 ${10 * z}px ${24 * z}px rgba(19,16,43,0.08)`,
               transform: `scale(${Math.max(0, q)}) scale(${1 + 0.02 * playing})`,
               transformOrigin: me ? '100% 100%' : '0% 100%',
               textAlign: me ? 'right' : 'left',

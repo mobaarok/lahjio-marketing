@@ -141,7 +141,7 @@ const COLOURS = sheet(T('আরবিতে', 'Colours'), T('রঙের না
   sw(P('أصفر', 'আসফার', 'asfar', 'হলুদ', 'Yellow'), '#facc15'),
   sw(P('أبيض', 'আবইয়াদ', 'abyad', 'সাদা', 'White'), '#ffffff'),
   sw(P('أسود', 'আসওয়াদ', 'aswad', 'কালো', 'Black'), '#111827'),
-  sw(P('بني', 'বুন্নি', 'bunni', 'বাদামি', 'Brown'), '#92400e'),
+  sw(P('بني', 'বুন্নি', 'bunni', 'বাদামি', 'Brown'), '#9a3a1f'),
   sw(P('رمادي', 'রামাদি', 'ramadi', 'ধূসর', 'Grey'), '#9ca3af'),
 ]);
 const FAMILY = sheet(T('পরিবারের', 'Family'), T('সবাই', 'words'), T('বাড়ির খবর বলতে কাজে লাগবে', 'Talk about the people back home'), [
@@ -417,7 +417,7 @@ const feature =
 const F_AUDIO = feature('headphones', T('প্রতিটি শব্দ', 'Every word in a'), T('সৌদি কণ্ঠে', 'native Saudi voice'), [
   T('আসল উচ্চারণ শুনে শেখো', 'Hear the real pronunciation'),
   T('যতবার খুশি আবার শোনো', 'Replay as often as you like'),
-  T('৭৭৩+ শব্দ ও বাক্য', '773+ words and phrases'),
+  T('২৬০০+ শব্দ ও বাক্য', '2,600+ words and phrases'),
 ]);
 const F_REVIEW = feature('refresh', T('ভুলে যাওয়ার আগেই', 'Review just'), T('রিভিউ', 'before you forget'), [
   T('কঠিন শব্দগুলো অ্যাপ মনে রাখে', 'The app tracks your hard words'),

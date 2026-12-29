@@ -184,7 +184,7 @@ const Row: React.FC<{v: V; p: Ph; big?: boolean}> = ({v, p, big}) => {
         padding: big ? '18px 40px' : '10px 32px',
         background: light ? '#fff' : 'rgba(255,255,255,0.16)',
         border: light ? `2px solid ${C.line}` : '2px solid rgba(255,255,255,0.3)',
-        boxShadow: light ? '0 12px 28px rgba(15,23,42,0.06)' : 'none',
+        boxShadow: light ? '0 12px 28px rgba(19,16,43,0.06)' : 'none',
         color: light ? C.ink : '#fff',
       }}
     >
@@ -248,7 +248,7 @@ export const GridPost: React.FC<{v: V; tag: string; a: Tx; b: Tx; note?: Tx; ite
               padding: '0 22px',
               color: C.ink,
               border: v === 'light' ? `2px solid ${C.line}` : 'none',
-              boxShadow: v === 'light' ? '0 10px 24px rgba(15,23,42,0.06)' : '0 12px 26px rgba(4,47,46,0.2)',
+              boxShadow: v === 'light' ? '0 10px 24px rgba(19,16,43,0.06)' : '0 12px 26px rgba(11,9,32,0.2)',
             }}
           >
             {it.sw ? <div style={{width: 54, height: 54, borderRadius: 54, background: it.sw, border: '3px solid #e5e7eb', flexShrink: 0}} /> : null}
@@ -447,9 +447,9 @@ const SayCard: React.FC<{label: Tx; p: Ph; accent?: boolean}> = ({label, p, acce
         borderRadius: 40,
         padding: '20px 40px 26px',
         textAlign: 'center',
-        background: accent ? 'linear-gradient(135deg, #059669, #14b8a6)' : '#fff',
+        background: accent ? 'linear-gradient(135deg, #5145e5, #6a5ff0)' : '#fff',
         color: accent ? '#fff' : C.ink,
-        boxShadow: '0 16px 36px rgba(15,23,42,0.12)',
+        boxShadow: '0 16px 36px rgba(19,16,43,0.12)',
       }}
     >
       <div style={{fontSize: 28, fontWeight: 700, color: accent ? 'rgba(255,255,255,0.85)' : C.muted}}>{x(label)}</div>
@@ -509,7 +509,7 @@ export const MythPost: React.FC<{v: V; tag: string; myth: Tx; fact: Tx; ex?: [st
           <div style={{fontSize: 50, fontWeight: 700, lineHeight: 1.25, marginTop: 20}}>{x(fact)}</div>
           {ex ? (
             <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30, marginTop: 22, background: C.g50, borderRadius: 26, padding: '6px 0'}}>
-              <Ar size={64} color="#94a3b8" weight={600} style={{textDecoration: 'line-through', textDecorationColor: '#ef4444', textDecorationThickness: 4}}>
+              <Ar size={64} color="#a8a3b3" weight={600} style={{textDecoration: 'line-through', textDecorationColor: '#ef4444', textDecorationThickness: 4}}>
                 {ex[0]}
               </Ar>
               <Icon name="arrowR" size={52} color={C.green} stroke={2.8} />
@@ -549,10 +549,10 @@ export const ChatSlide: React.FC<{i: number; of: number; icon: string; title: Tx
                 borderRadius: 40,
                 borderBottomLeftRadius: b.me ? 40 : 10,
                 borderBottomRightRadius: b.me ? 10 : 40,
-                background: b.me ? 'linear-gradient(135deg, #059669, #14b8a6)' : '#fff',
+                background: b.me ? 'linear-gradient(135deg, #5145e5, #6a5ff0)' : '#fff',
                 color: b.me ? '#fff' : C.ink,
                 border: b.me ? 'none' : `2px solid ${C.line}`,
-                boxShadow: '0 14px 30px rgba(15,23,42,0.10)',
+                boxShadow: '0 14px 30px rgba(19,16,43,0.10)',
                 textAlign: b.me ? 'right' : 'left',
               }}
             >

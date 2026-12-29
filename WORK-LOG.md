@@ -5,7 +5,7 @@ Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Vid
 
 ## Rebrand (2026-12-29)
 - lahjio.com was redesigned (indigo + lime + midnight, smile logo, "lahjio." wordmark, 2,600+ words, 257 lessons). All 182 published videos
-  (9:16 + 16:9, BN + EN) and the 8 promo/global thumbnails are being re-rendered in the new look with the same audio (batch running 2026-12-29: 116 of 182 done at this commit; `out/render-rebrand.log`; `scripts/render-all.mjs` resumes it). Old files: `out/_old-green-design/`.
+  (9:16 + 16:9, BN + EN) and the 8 promo/global thumbnails were re-rendered in the new look with the same audio (all checked: same length, size and audio track as the originals; upload folder rebuilt). Old files: `out/_old-green-design/`.
 - **Google Drive still holds the old green videos** (manual upload by the user from `out/LAHJIO-UPLOAD/`).
 - Instagram images (224: 112 per language), Facebook covers, LinkedIn cover and all profile pictures were redone the same day, with matching captions.
   Everything on Drive / already on the pages is still the old look until the user uploads the new files.

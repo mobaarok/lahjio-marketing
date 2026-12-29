@@ -88,6 +88,15 @@ Folder: `Free-PDF_50-Saudi-Phrases`. A 10-page PDF for people in their first wee
 4. Send the reply text by direct message to everyone who comments "PDF". Try to do it the same day.
 5. On WhatsApp, send the PDF file itself with the WhatsApp text.
 
+## Google Play store page
+
+Folder: `Google-Play-Store_launch-day` (next to `Bangla/` and `English/`). Do this in Play Console **before** launch day, because Google reviews the app first.
+
+1. Open `LISTING.md`. Copy the app name, short description and full description for English, then add the Bangla translation.
+2. Upload `app-icon-512.png`, then the banner and the 8 screenshots for each language, in number order.
+3. **Compare the screenshots with the Android app.** They were taken from the Lahjio website app. If the Android app looks different, replace them: Google wants pictures of the real app.
+4. On the day the app is live, post `Launch-Day_Now-On-Google-Play_…`.
+
 ## "Before you fly" pack
 
 Folder: `Before-You-Fly-Pack`. For people who are about to leave for Saudi, and for the agencies that send them.

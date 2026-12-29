@@ -201,6 +201,15 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - QA: `powershell -ExecutionPolicy Bypass -File scripts/pdf-to-png.ps1 <pdf> <out-dir>` renders the real PDF pages (Windows' own engine). Long phrases put the Arabic on the second line.
 - Upload folder `Free-PDF_50-Saudi-Phrases`. The numbers on the last page (2,600+, 13 job packs, free for now) must match lahjio.com.
 
+## Google Play store listing (made 2026-12-29)
+- Icon, banner (1024×500), 8 screenshots (1080×1920) per language and texts. `node scripts/build-play-store.mjs [bn|en|check]` builds them and checks Google's size and character limits.
+  App screens `src/play/screens/{bn,en}/N-name.png` → `out/play-store/`; texts `out/play-store/LISTING.md`. Upload folder `Google-Play-Store_launch-day`.
+- **The screens come from the website app, not the Android app** (its project isn't on this computer; it has its own design in `../lahjio-web/project-files/docs/android-app-design`).
+  When Android screenshots exist, replace the files in `src/play/screens` and re-run. Google requires real screens of the app itself.
+- How they were made: a temporary copy of the web app outside the project, with a made-up learner ("Rahim") and a mock API, driven by headless Chrome. Never use the user's own account.
+- Google's rules: no "free / new / best / #1 / download now" in the images, name or short description; caption max 20% of a screenshot; no phone picture or store badge in the banner.
+- 217 of the 2,616 words had no recorded audio on 2026-12-29, so don't write "every word has audio" in new texts until that is fixed.
+
 ## "Before you fly" pack (made 2026-12-29)
 - 10-page PDF (checklist, 36 phrases, emergency numbers), one-page A4 sheet with an agency stamp box, announcement post ("comment FLY"), agency text. BN is for Bangladeshis (BMET card); EN is for any country.
   Data `src/pdf/fly.mjs`, layout `scripts/build-fly-pack.mjs` → `out/fly-pack/` (+ `messages.md`). Upload folder `Before-You-Fly-Pack`. Links and QR go to `/{bn,en}/blog/50-phrases-before-flying/`.
@@ -210,9 +219,9 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 ## Driver phrase PDF + A4 QR poster (made 2026-12-29)
 - Data `src/pdf/driver.mjs` (36 phrases in 6 pages, marked say/hear, fare numbers, 8 poster phrases), layout `scripts/build-driver-poster.mjs`, shared print bits + `qr()` in `src/pdf/kit.mjs`.
   Output `out/driver-pdf/` and `out/poster/` (`{bangla,english}/` + `messages.md`), PDFs in git. For another job: add a data file and reuse the `guide` layout.
-- **`lahjio.com/en` and `/bn` show a 404 page** (the server still answers 200, so curl doesn't notice). The home page opens in Bangla for new visitors and has no language link, so the EN poster QR goes to
-  `/en/learn/` and the driver PDFs go to `/{bn,en}/blog/arabic-for-drivers/`. Printed QR codes can't be changed: those addresses must keep working.
-- After any change, decode the QR from the rendered page (jsqr + pngjs, install them outside the project). Run `pdf-to-png.ps1` with the PowerShell tool: started from Git Bash it renders the pages but often never returns.
+- **`lahjio.com/en` and `/bn` show a 404 page** (the server still answers 200, so curl doesn't notice). The home page has one default language (Bangla until Dec 2026, then English) and no language link, so the poster QR codes go to
+  `/{bn,en}/learn/` and the driver PDFs go to `/{bn,en}/blog/arabic-for-drivers/`. Printed QR codes can't be changed: those addresses must keep working.
+- After any change, decode the QR from the rendered page (jsqr + pngjs, install them outside the project). `pdf-to-png.ps1` renders the pages but sometimes never exits: use a short timeout and look at the PNGs, they are there.
 - Upload folders `Free-PDF_Driver-Phrases` and `Poster-A4_print-and-hang`.
 
 ## WhatsApp cards (made 2026-12-29)

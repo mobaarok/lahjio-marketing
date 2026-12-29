@@ -353,6 +353,14 @@ for (const lang of ['bn', 'en']) {
   const walk = (d) => fs.readdirSync(d, {withFileTypes: true}).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   for (const f of walk(S)) link(f, path.join(dst, path.relative(S, f)));
 }
+// Google Play listing: icon, banners, screenshots, texts (scripts/build-play-store.mjs)
+{
+  const S = path.join(OUT, 'play-store');
+  const dst = path.join(PKG, 'Google-Play-Store_launch-day');
+  link(path.join(S, 'app-icon-512.png'), path.join(dst, 'app-icon-512.png'));
+  link(path.join(S, 'LISTING.md'), path.join(dst, 'LISTING.md'));
+  for (const l of Object.values(L)) for (const f of fs.readdirSync(path.join(S, l.toLowerCase()))) link(path.join(S, l.toLowerCase(), f), path.join(dst, l, f));
+}
 // the guide + a full day-by-day checklist (same folder names in Bangla/ and English/)
 fs.copyFileSync('UPLOAD-GUIDE.md', path.join(PKG, '00-START-HERE.md'));
 const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm) and `English/` (10 pm, Saudi time). Tick a box when that day is posted everywhere.', 'How to post, and which cover to choose: `00-START-HERE.md`.', '',
@@ -374,6 +382,7 @@ const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm)
   '| `Poster-A4_print-and-hang` | print it, any time | ☐ | ☐ |',
   '| `WhatsApp-Cards_send-2-or-3-a-week`: 01 to 12 | WhatsApp only, 2 or 3 a week, start any time | ☐ | ☐ |',
   '| `AI-Presenter-Video_post-any-day` | any free day (switch on the AI-generated label) | ☐ | ☐ |',
+  '| `Google-Play-Store_launch-day` (next to `Bangla/` and `English/`) | in Play Console, before launch day | ☐ | ☐ |',
   '| `Launch-Day_Now-On-Google-Play_…` | the day the Android app is live (add the store link to the caption first) | ☐ | ☐ |',
   '| `Milestones_…` | at 100, 500 and 1000 followers | ☐ | ☐ |', '', 'Never post `App-Website-Only/`: it is for the app and website.'];
 fs.writeFileSync(path.join(PKG, '01-POSTING-ORDER.md'), order.join('\n') + '\n');

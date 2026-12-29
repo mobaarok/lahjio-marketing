@@ -4,10 +4,10 @@
 import {PAGES, NUMBERS, POSTER} from '../src/pdf/driver.mjs';
 import {baseCss, logo, bnNum, qr, printPdf, icon, CHECK, guideCss, phrasePages, guideFoot} from '../src/pdf/kit.mjs';
 
-// QR and link targets. lahjio.com/en and /bn are NOT pages (they show 404): only use addresses checked in a browser.
+// QR and link targets. lahjio.com/en and /bn are NOT pages (404), and the home page's default language changes (English from Dec 2026), so print only /bn/... and /en/... pages checked in a browser.
 // utm_* = how scans show up in Google Analytics.
 const DRIVER_URL = (l) => `https://lahjio.com/${l}/blog/arabic-for-drivers/?utm_source=driver-pdf`;
-const POSTER_URL = {bn: 'https://lahjio.com/?utm_source=poster', en: 'https://lahjio.com/en/learn/?utm_source=poster'};
+const POSTER_URL = {bn: 'https://lahjio.com/bn/learn/?utm_source=poster', en: 'https://lahjio.com/en/learn/?utm_source=poster'};
 
 const car = `<svg width="624" height="250" viewBox="0 0 624 250" style="display:block">
   <rect x="0" y="222" width="624" height="8" rx="4" fill="#3b30c4"/>

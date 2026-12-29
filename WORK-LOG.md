@@ -51,6 +51,7 @@ Posting captions and order: `UPLOAD-GUIDE.md` (the guide), `out/LAHJIO-UPLOAD/01
 | 13 – Driver phrase PDF, 36 phrases, 9 pages (2026-12-29) | 1 PDF | Not yet: `Free-PDF_Driver-Phrases` in the upload folder |
 | 14 – A4 poster with QR code (2026-12-29) | 1 PDF | Not yet: `Poster-A4_print-and-hang` in the upload folder (print it) |
 | 15 – "Before you fly" pack (2026-12-29) | 2 PDFs + 1 image | Not yet: `Before-You-Fly-Pack` in the upload folder |
+| 16 – Google Play listing: icon, banner, 8 screenshots, texts (2026-12-29) | 9 + icon | Not yet: `Google-Play-Store_launch-day` in the upload folder. Screens are from the website app |
 
 Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and `MORE-POSTS-PLAN.md`.
 

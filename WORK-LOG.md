@@ -47,6 +47,7 @@ Posting captions and order: `UPLOAD-GUIDE.md` (the guide), `out/LAHJIO-UPLOAD/01
 | 9 – Ramadan and Eid pack 2027 (2026-12-29) | 10 | Not yet: `Ramadan-Eid-2027_post-on-the-dates` in the upload folder |
 | 10 – WhatsApp cards, square (2026-12-29) | 12 | Not yet: `WhatsApp-Cards_send-2-or-3-a-week` in the upload folder |
 | 11 – Free PDF "50 Saudi phrases" + announcement post (2026-12-29) | 1 PDF + 1 image | Not yet: `Free-PDF_50-Saudi-Phrases` in the upload folder |
+| 12 – Job phrase sheets (2026-12-29) | 12 | Not yet: `Job-Phrase-Sheets_post-any-day` in the upload folder |
 
 Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and `MORE-POSTS-PLAN.md`.
 

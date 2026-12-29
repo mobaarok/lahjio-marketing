@@ -105,6 +105,9 @@ const dlgDir = (id) => {
   const sdir = fs.readdirSync(path.join(OUT, 'dialogs')).find((f) => f.startsWith(`season-${d.season.n}-`));
   return path.join(OUT, 'dialogs', sdir, `dialog-${pad(id)}-${d.slug}`);
 };
+// Job sheets: pairs on the odd days that have no viral images (keeps the grid a checkerboard)
+const JOB_DAYS = [27, 33, 39, 45, 49, 51];
+const JOB_PAIRS = JOB_DAYS.map((d, i) => [d, `${pad(i * 2 + 1)} + ${pad(i * 2 + 2)}`]);
 // Ramadan + Eid pack 2027: 2 images per date (user, 2026-12-29). Dates follow the Umm al-Qura calendar.
 const RAMADAN_DIR = 'Ramadan-Eid-2027_post-on-the-dates';
 const RAMADAN = [
@@ -256,6 +259,21 @@ for (const lang of ['bn', 'en']) {
     };
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), ['=== INSTAGRAM + FACEBOOK POST (IG-Post_Free-PDF.png) ===', part('INSTAGRAM'), '', '=== REPLY to everyone who comments PDF (put your PDF link in first) ===', part('REPLY'), '', '=== WHATSAPP (send the PDF file with this text) ===', part('WHATSAPP'), ''].join('\n'));
   }
+  // Job phrase sheets: one per trade pack (user, 2026-12-29)
+  {
+    const src = path.join(ig, '10-jobs');
+    const dir = path.join(base, 'Job-Phrase-Sheets_post-any-day');
+    const md = read(path.join(OUT, 'instagram/job-captions.md'));
+    const out = [`Instagram and Facebook: post in pairs before the normal evening post: ${JOB_PAIRS.map(([d, n]) => `day ${d} = ${n}`).join(', ')}.`, 'Facebook groups and WhatsApp: send each sheet to people who do that job, any day.', ''];
+    for (const file of fs.readdirSync(src).sort()) {
+      link(path.join(src, file), path.join(dir, file));
+      const sec = section(md, new RegExp('^## ' + file.replace('.png', '') + '$'));
+      const cap = (lang === 'bn' ? sec.split('**EN**')[0].replace('**BN**', '') : sec.split('**EN**')[1] ?? '').trim();
+      if (!cap) throw new Error('no caption for ' + file);
+      out.push(`=== ${file} ===`, cap, '');
+    }
+    fs.writeFileSync(path.join(dir, 'CAPTION.txt'), out.join('\n'));
+  }
   // WhatsApp cards: 12 square images to forward (user, 2026-12-29)
   {
     const src = path.join(ig, '09-whatsapp');
@@ -318,6 +336,7 @@ const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm)
   '| `Viral-Reels_post-any-day`: video 01 | the next free day | ☐ | ☐ |',
   '| `Viral-Reels_post-any-day`: video 02 | the next free day | ☐ | ☐ |',
   ...[25, 29, 31, 35, 37, 41, 43, 47].map((d, i) => [d, `${pad(i * 2 + 1)} + ${pad(i * 2 + 2)}`]).map(([d, n]) => `| \`Viral-Images_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
+  ...JOB_PAIRS.map(([d, n]) => `| \`Job-Phrase-Sheets_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
   '| `Free-PDF_50-Saudi-Phrases` | any day, then pin the post | ☐ | ☐ |',
   '| `WhatsApp-Cards_send-2-or-3-a-week`: 01 to 12 | WhatsApp only, 2 or 3 a week, start any time | ☐ | ☐ |',
   '| `AI-Presenter-Video_post-any-day` | any free day (switch on the AI-generated label) | ☐ | ☐ |',

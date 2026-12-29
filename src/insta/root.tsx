@@ -11,6 +11,7 @@ import {GridDay9, GridLaunch, GridWeek, HL, Profile} from './extras';
 import {VIRAL_POSTS} from './viral';
 import {RAMADAN_POSTS} from './ramadan';
 import {WHATSAPP} from './whatsapp';
+import {JOB_SHEETS} from './jobs';
 import {Lang, LangProvider} from './kit';
 import {SOCIAL} from '../social/social';
 
@@ -33,6 +34,7 @@ const stillsFor = (lang: Lang): S[] => {
     ...VIRAL_POSTS.map((p) => ({id: id('07-viral/' + p.file), C: p.C, w: 1080, h: 1350})),
     ...RAMADAN_POSTS.map((p) => ({id: id('08-ramadan-eid/' + p.file), C: p.C, w: 1080, h: 1350})),
     ...WHATSAPP.map((p) => ({id: id('09-whatsapp/' + p.file), C: p.C, w: 1080, h: 1080})),
+    ...JOB_SHEETS.map((p) => ({id: id('10-jobs/' + p.file), C: p.C, w: 1080, h: 1350})),
   ];
   return list.map((s) => {
     const Inner = s.C;

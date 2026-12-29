@@ -188,6 +188,13 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - Upload folder `Ramadan-Eid-2027_post-on-the-dates`. Pairs work on any day: the image with the other colour than the last post goes first.
 - QA: `bash scripts/qa-viral-images.sh <id-regex> 08-ramadan-eid` (second argument = folder). Next year: change the dates and re-render.
 
+## Job phrase sheets (made 2026-12-29)
+- 12 images per language, one per trade pack live on lahjio.com (8 phrases: "you'll hear" + "you say"). Code `src/insta/jobs.tsx`, still ids `ig--<lang>--10-jobs--NN-slug`, captions `out/instagram/job-captions.md`.
+- **Phrases come from the app's content packs** (`../lahjio-web/project-files/content-packs/job-*.json`, read only, never edit that project from here):
+  `node scripts/import-job-phrases.mjs` writes `src/insta/jobsData.json` (choose phrases by id in `PICK`; it converts ā/ī/ū to aa/ee/oo). Good source for any new content.
+- lahjio.com counts **13** job packs on the landing page because it includes the "Finding or changing a job" course; the course page shows **12** trades. Local packs that aren't live: ac, carpenter, hotel, maintenance, painter, petrol, supermarket.
+- Upload folder `Job-Phrase-Sheets_post-any-day`; pairs on days 27, 33, 39, 45, 49, 51 (`JOB_DAYS` in `build-upload.mjs`, also in `UPLOAD-GUIDE.md`).
+
 ## Free PDF "50 Saudi phrases for your first week" (made 2026-12-29)
 - 10 pages (cover, how to use, 7 day pages, CTA), BN + EN. Phrases `src/pdf/phrases50.mjs` (must stay exactly 50, no repeats), layout + announcement image `scripts/build-pdf.mjs`
   (HTML printed by Remotion's headless Chrome; no Python needed). Output `out/free-pdf/{bangla,english}/`, texts `out/free-pdf/messages.md`. PDFs are in git.

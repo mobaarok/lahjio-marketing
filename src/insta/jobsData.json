@@ -1,0 +1,170 @@
+{
+ "driver": {
+  "h": [
+   ["انتظرني هنا", "ইনতাযিরনি হিনা", "intadhirni hina", "এখানে আমার জন্য অপেক্ষা করো", "Wait for me here"],
+   ["وصل العيال", "ওয়াসসিল আল-ইয়াল", "wassil al-'iyaal", "বাচ্চাদের পৌঁছে দাও", "Take the kids"],
+   ["شيل الأغراض", "শীল আল-আগরাদ", "sheel al-aghraad", "জিনিসপত্র তোলো", "Carry the shopping"],
+   ["وقف على جنب", "ওয়াগগিফ আলা জাম্ব", "waggif 'ala janb", "পাশে থামাও", "Pull over"]
+  ],
+  "s": [
+   ["وين نروح؟", "ওয়েন নিরূহ?", "wein nrooh?", "কোথায় যাব?", "Where are we going?"],
+   ["عبها فل", "আব্বিহা ফুল", "'abbha full", "ট্যাংক ফুল করো", "Fill it up"],
+   ["الزحمة شديدة", "আয-যাহমা শাদীদা", "az-zahma shadeeda", "খুব জ্যাম", "The traffic is terrible"],
+   ["مو غلطي", "মু গালাতি", "mu ghalati", "আমার দোষ না", "It's not my fault"]
+  ]
+ },
+ "delivery": {
+  "h": [
+   ["الطلب مو جاهز", "আত-তালাব মু জাহিয", "at-talab mu jaahiz", "অর্ডার এখনো রেডি না", "The order isn't ready"],
+   ["ألغي الطلب", "আলগি আত-তালাব", "alghi at-talab", "অর্ডার বাতিল করো", "Cancel the order"],
+   ["الأكل برد", "আল-আকিল বিরিদ", "al-akil birid", "খাবার ঠান্ডা হয়ে গেছে", "The food got cold"]
+  ],
+  "s": [
+   ["الطلب جاهز؟", "আত-তালাব জাহিয?", "at-talab jaahiz?", "অর্ডার রেডি?", "Is the order ready?"],
+   ["أنا قريب", "আনা গারীব", "ana gareeb", "আমি কাছে আছি", "I'm close"],
+   ["ما لقيت البيت", "মা লাগেইত আল-বেইত", "ma lgait al-bait", "বাসা খুঁজে পাচ্ছি না", "I can't find the house"],
+   ["تفضل طلبك", "তাফাদ্দাল তালাবাক", "tafaddal talabak", "আপনার অর্ডার, নিন", "Here's your order"],
+   ["أتركه عند الباب؟", "আতরুকাহ ইনদ আল-বাব?", "atrukah 'ind al-baab?", "দরজার সামনে রেখে যাব?", "Shall I leave it at the door?"]
+  ]
+ },
+ "construction": {
+  "h": [
+   ["اخلط الإسمنت", "ইখলিত আল-ইসমানত", "ikhlit al-ismant", "সিমেন্ট মেশাও", "Mix the cement"],
+   ["شيل البلك", "শীল আল-বিলক", "sheel al-blok", "ব্লক তোলো", "Carry the blocks"],
+   ["البس الخوذة", "ইলবাস আল-খূযা", "ilbas al-khoodha", "হেলমেট পরো", "Wear your helmet"],
+   ["انتبه تطيح", "ইনতাবিহ তিতীহ", "intabih tteeh", "সাবধান, পড়ে যাবে", "Careful, you'll fall"],
+   ["سو كذا", "সাওয়ি কিদা", "sawwi kidha", "এভাবে করো", "Do it like this"]
+  ],
+  "s": [
+   ["وين أحط هذا؟", "ওয়েন আহুত্ত হাযা?", "wein ahutt hadha?", "এটা কোথায় রাখব?", "Where do I put this?"],
+   ["الحر شديد", "আল-হার্র শাদীদ", "al-harr shadeed", "খুব গরম", "It's very hot"],
+   ["خلصت الشغل", "খাল্লাসত আশ-শুগল", "khallast ash-shughl", "কাজ শেষ করেছি", "I've finished the work"]
+  ]
+ },
+ "restaurant": {
+  "h": [
+   ["قطع البصل", "গাত্তি আল-বাসাল", "gatti' al-basal", "পেঁয়াজ কাটো", "Chop the onions"],
+   ["اغسل الصحون", "ইগসিল আস-সুহূন", "ighsil as-suhoon", "প্লেট ধোও", "Wash the dishes"],
+   ["نظف الطاولة", "নাদ্দিফ আত-তাওলা", "naddhif at-taawla", "টেবিল পরিষ্কার করো", "Clean the table"]
+  ],
+  "s": [
+   ["كم شخص؟", "কাম শাখস?", "kam shakhs?", "কয়জন?", "How many people?"],
+   ["وش تطلب؟", "ওয়েশ তাতলুব?", "wesh tatlub?", "কী অর্ডার করবেন?", "What would you like to order?"],
+   ["كبير ولا صغير؟", "কাবীর ওয়াল্লা সাগীর?", "kabeer walla sagheer?", "বড় নাকি ছোট?", "Large or small?"],
+   ["تبي شي ثاني؟", "তিবি শাই সানি?", "tibi shay thaani?", "আর কিছু লাগবে?", "Anything else?"],
+   ["دقايق ويجهز", "দাগায়িগ ওয়া ইজহায", "dagaayig w-yijhaz", "কয়েক মিনিটে রেডি হবে", "Ready in a few minutes"]
+  ]
+ },
+ "cleaning": {
+  "h": [
+   ["امسح الأرض", "ইমসাহ আল-আরদ", "imsah al-ard", "মেঝে মোছো", "Mop the floor"],
+   ["نظف الحمام", "নাদ্দিফ আল-হাম্মাম", "naddhif al-hammam", "বাথরুম পরিষ্কার করো", "Clean the bathroom"],
+   ["شيل الزبالة", "শীল আয-যিবালা", "sheel az-zbaala", "ময়লা ফেলো", "Take out the rubbish"],
+   ["رتب الغرفة", "রাত্তিব আল-গুরফা", "rattib al-ghurfa", "রুম গোছাও", "Tidy the room"]
+  ],
+  "s": [
+   ["خلصت التنظيف", "খাল্লাসত আত-তানদীফ", "khallast at-tandheef", "পরিষ্কার শেষ করেছি", "I've finished cleaning"],
+   ["وش أنظف بعد؟", "ওয়েশ আনাদ্দিফ বাআদ?", "wesh anaddhif ba'ad?", "এরপর কী পরিষ্কার করব?", "What should I clean next?"],
+   ["انكسر الكاس", "ইনকাসার আল-কাস", "inkasar al-kaas", "গ্লাস ভেঙে গেছে", "The glass broke"],
+   ["ما قصدت", "মা গাসাদত", "ma gasadt", "ইচ্ছা করে করিনি", "I didn't mean to"]
+  ]
+ },
+ "security": {
+  "h": [
+   ["سلم المناوبة", "সাল্লিম আল-মুনাওয়াবা", "sallim al-munaawaba", "শিফট বুঝিয়ে দাও", "Hand over the shift"],
+   ["صار شي؟", "সার শাই?", "saar shay?", "কিছু হয়েছে?", "Did anything happen?"],
+   ["أحد دخل؟", "আহাদ দাখাল?", "ahad dakhal?", "কেউ ঢুকেছে?", "Did anyone come in?"]
+  ],
+  "s": [
+   ["هويتك لو سمحت", "হুউইয়্যাতাক লাও সামাহত", "huwiyyatak law samaht", "আপনার আইডি, প্লিজ", "Your ID, please"],
+   ["مين تبي؟", "মীন তিবি?", "meen tibi?", "কার কাছে এসেছেন?", "Who are you here to see?"],
+   ["عندك موعد؟", "ইনদাক মাওইদ?", "'indak maw'id?", "অ্যাপয়েন্টমেন্ট আছে?", "Do you have an appointment?"],
+   ["انتظر هنا", "ইনতাযির হিনা", "intadhir hina", "এখানে অপেক্ষা করুন", "Wait here"],
+   ["وقف هناك", "ওয়াগগিফ হিনাক", "waggif hnaak", "ওখানে পার্ক করুন", "Park over there"]
+  ]
+ },
+ "sales": {
+  "h": [
+   ["العرض لين متى؟", "আল-আরদ লেইন মাতা?", "al-'ard lain mata?", "অফার কতদিন?", "Until when is the offer?"],
+   ["فيه خصم؟", "ফীহ খাসিম?", "feeh khasim?", "ডিসকাউন্ট আছে?", "Is there a discount?"],
+   ["رتب الرفوف", "রাত্তিব আর-রুফূফ", "rattib ar-rufoof", "তাক গোছাও", "Tidy the shelves"]
+  ],
+  "s": [
+   ["أساعدك؟", "আসাইদাক?", "asaa'dak?", "আপনাকে সাহায্য করতে পারি?", "Can I help you?"],
+   ["وش مقاسك؟", "ওয়েশ মাগাসাক?", "wesh magaasak?", "আপনার সাইজ কত?", "What's your size?"],
+   ["تبي تجرب؟", "তিবি তিজাররিব?", "tibi tjarrib?", "ট্রাই করে দেখবেন?", "Would you like to try it?"],
+   ["عندنا ألوان ثانية", "ইনদানা আলওয়ান সানিয়া", "'indana alwaan thaanya", "অন্য রংও আছে", "We have other colours"],
+   ["سعره حلو", "সিরাহ হিলু", "si'rah hilw", "দাম ভালো", "It's a good price"]
+  ]
+ },
+ "optical": {
+  "k": [
+   ["فحص النظر", "ফাহস আন-নাদার", "fahs an-nadhar", "চোখ পরীক্ষা", "Eye test"],
+   ["نظارة شمسية", "নাদ্দারা শামসিইয়া", "naddhaara shamsiyya", "সানগ্লাস", "Sunglasses"],
+   ["عدسات لاصقة", "আদাসাত লাসিগা", "'adasaat laasiga", "কন্টাক্ট লেন্স", "Contact lenses"]
+  ],
+  "s": [
+   ["عندك وصفة؟", "ইনদাক ওয়াসফা?", "'indak wasfa?", "প্রেসক্রিপশন আছে?", "Do you have a prescription?"],
+   ["اقرأ هذا السطر", "ইগরা হাযা আস-সাতর", "igra' haadha s-satr", "এই লাইনটা পড়ুন", "Read this line"],
+   ["تشوف زين؟", "তিশূফ যেইন?", "tishoof zain?", "ভালো দেখছেন?", "Can you see clearly?"],
+   ["جرب هذي", "জাররিব হাযি", "jarrib haadhi", "এটা পরে দেখুন", "Try these on"],
+   ["تجهز بعد يومين", "তিজহায বা'দ ইয়োমেইন", "tijhaz ba'd yomain", "দুই দিনে রেডি হবে", "Ready in two days"]
+  ]
+ },
+ "office": {
+  "h": [
+   ["الضيوف وصلوا", "আদ-দুয়ূফ ওয়াসালু", "ad-duyoof wasalu", "মেহমান এসেছে", "The guests have arrived"],
+   ["صب القهوة", "সুব্ব আল-গাহওয়া", "subb al-gahwa", "কফি ঢালো", "Pour the coffee"],
+   ["جيب تمر", "জীব তামর", "jeeb tamr", "খেজুর আনো", "Bring dates"],
+   ["شيل الفناجيل", "শীল আল-ফানাজীল", "sheel al-fanaajeel", "কাপগুলো সরাও", "Clear the cups"],
+   ["صور لي هذي", "সাউয়ির লি হাযি", "sawwir li haadhi", "এগুলো ফটোকপি করে দাও", "Copy these for me"]
+  ],
+  "s": [
+   ["القهوة جاهزة", "আল-গাহওয়া জাহযা", "al-gahwa jaahza", "কফি রেডি", "The coffee is ready"],
+   ["كم نسخة؟", "কাম নুসখা?", "kam nuskha?", "কয় কপি?", "How many copies?"],
+   ["أي خدمة؟", "আই খিদমা?", "ay khidma?", "আর কিছু লাগবে?", "Anything else I can do?"]
+  ]
+ },
+ "warehouse": {
+  "h": [
+   ["نزل البضاعة", "নাযযিল আল-বিদাআ", "nazzil al-bidaa'a", "মাল নামাও", "Unload the goods"],
+   ["حمل الشاحنة", "হাম্মিল আশ-শাহিনা", "hammil ash-shaahina", "ট্রাকে মাল তোলো", "Load the truck"],
+   ["عد الكراتين", "ইদ্দ আল-কারাতীন", "'idd al-karaateen", "কার্টনগুলো গোনো", "Count the cartons"],
+   ["سجل في الدفتر", "সাজ্জিল ফিদ-দাফতার", "sajjil fid-daftar", "খাতায় লেখো", "Write it in the book"],
+   ["القديم أول", "আল-গাদীম আওয়াল", "al-gadeem awwal", "পুরনোটা আগে", "Old stock first"]
+  ],
+  "s": [
+   ["الشحنة وصلت", "আশ-শাহনা ওয়াসালাত", "ash-shahna wasalat", "চালান এসে গেছে", "The shipment has arrived"],
+   ["العدد ناقص", "আল-আদাদ নাগিস", "al-'adad naagis", "সংখ্যা কম", "The count is short"],
+   ["فيه كرتون مكسور", "ফি কারতূন মাকসূর", "feeh kartoon maksoor", "একটা কার্টন ভাঙা", "There's a broken carton"]
+  ]
+ },
+ "mechanic": {
+  "h": [
+   ["السيارة ما تشتغل", "আস-সাইয়ারা মা তিশতাগিল", "as-sayyaara ma tishtaghil", "গাড়ি স্টার্ট নিচ্ছে না", "The car won't start"],
+   ["فيه صوت", "ফি সোত", "feeh sot", "একটা আওয়াজ হচ্ছে", "There's a noise"],
+   ["كم التكلفة؟", "কাম আত-তাকলিফা?", "kam at-taklifa?", "খরচ কত পড়বে?", "How much will it cost?"]
+  ],
+  "s": [
+   ["من متى المشكلة؟", "মিন মাতা আল-মুশকিলা?", "min mata l-mushkila?", "সমস্যাটা কবে থেকে?", "Since when has it had the problem?"],
+   ["أفحصها لك", "আফহাসহা লাক", "afhasha lak", "আমি চেক করে দেখছি", "I'll check it for you"],
+   ["تجهز العصر", "তিজহায আল-আসর", "tijhaz al-'asr", "আসরের সময় রেডি হবে", "It'll be ready in the afternoon"],
+   ["خلصت السيارة", "খিলসাত আস-সাইয়ারা", "khilsat as-sayyaara", "গাড়ি রেডি", "The car is done"],
+   ["جربها", "জাররিবহা", "jarribha", "চালিয়ে দেখুন", "Try it out"]
+  ]
+ },
+ "farm": {
+  "h": [
+   ["أكل الغنم", "আক্কিল আল-গানাম", "akkil al-ghanam", "ভেড়াগুলোকে খাওয়াও", "Feed the sheep"],
+   ["اسق الإبل", "ইসগি আল-ইবিল", "isgi l-ibil", "উটগুলোকে পানি খাওয়াও", "Water the camels"],
+   ["اسق النخل", "ইসগি আন-নাখল", "isgi n-nakhl", "খেজুর গাছে পানি দাও", "Water the palms"],
+   ["رجعها قبل المغرب", "রাজ্জিআহা গাবল আল-মাগরিব", "rajji'ha gabl al-maghrib", "মাগরিবের আগে ফিরিয়ে আনো", "Bring them back before sunset"],
+   ["عدها", "ইদ্দাহা", "'iddha", "গুনে দেখো", "Count them"]
+  ],
+  "s": [
+   ["الحوض فاضي", "আল-হোদ ফাদি", "al-hod faadi", "পানির হাউজ খালি", "The trough is empty"],
+   ["واحد ناقص", "ওয়াহিদ নাগিস", "waahid naagis", "একটা কম", "One is missing"],
+   ["فيه وحدة مريضة", "ফি ওয়াহদা মারীদা", "feeh wahda mareeda", "একটা অসুস্থ", "One of them is sick"]
+  ]
+ }
+}

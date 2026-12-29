@@ -1,16 +1,17 @@
 // Data for the realistic AI presenter video (Presenter.tsx). Word timings come from ElevenLabs (seconds inside each line).
-// Only BN is made. The EN text is a draft: an English version needs a male voice, new P_LEN / P_WORDS timings and a new HeyGen render.
+// Same male presenter in both languages. Voices: BN Shadhin, EN Mason Reed.
 export type PLang = 'bn' | 'en';
 export type W = [text: string, start: number, end: number];
 
 // One voice track per language: line 1 | 2.2 s pause (Saudi clip plays) | line 2 | 0.25 s | line 3 | 0.6 s
-export const P_LEN: Record<PLang, [number, number, number]> = {bn: [5.486, 11.546, 8.046], en: [5.407, 11.233, 8.438]};
+export const P_LEN: Record<PLang, [number, number, number]> = {bn: [5.486, 11.546, 8.046], en: [5.251, 10.841, 8.281]};
 export const P_GAP = 2.2;
 export const lineAt = (l: PLang) => {
   const [a, b] = P_LEN[l];
   return [0, a + P_GAP, a + P_GAP + b + 0.25];
 };
-export const P_TALK = 28; // presenter clip length (HeyGen render, first 28.00 s)
+// presenter clip length = whole 25 fps frames of the HeyGen render
+export const P_TALK: Record<PLang, number> = {bn: 28, en: 27.24};
 
 // captions: one array per caption chunk
 export const P_WORDS: Record<PLang, W[][][]> = {
@@ -40,26 +41,26 @@ export const P_WORDS: Record<PLang, W[][][]> = {
   ],
   en: [
     [
-      [['You', 0.16, 0.24], ['live', 0.32, 0.4], ['in', 0.48, 0.56], ['Saudi', 0.64, 0.88], ['Arabia,', 0.96, 1.64]],
-      [['but', 1.76, 1.92], ['you', 2, 2.16], ['still', 2.24, 2.48], ["can't", 2.56, 2.72], ['ask', 2.8, 2.96]],
-      [['the', 3.04, 3.12], ['price', 3.24, 3.36], ['at', 3.44, 3.52], ['the', 3.56, 3.6], ['shop?', 3.68, 4.24]],
-      [['Just', 4.4, 4.56], ['say', 4.64, 4.8], ['this', 4.88, 5.4]],
+      [["You", 0.16, 0.24], ["live", 0.32, 0.48], ["in", 0.52, 0.56], ["Saudi", 0.64, 0.88], ["Arabia,", 0.96, 1.64]],
+      [["but", 1.76, 1.92], ["you", 2, 2.16], ["still", 2.24, 2.48], ["can't", 2.56, 2.72], ["ask", 2.8, 2.96]],
+      [["the", 3.04, 3.12], ["price", 3.24, 3.36], ["at", 3.4, 3.44], ["the", 3.52, 3.6], ["shop?", 3.76, 4.12]],
+      [["Just", 4.32, 4.48], ["say", 4.56, 4.64], ["this", 4.72, 5.2]],
     ],
     [
-      [['It', 0.12, 0.16], ['means,', 0.24, 0.76], ["what's", 0.88, 1.08], ['the', 1.12, 1.16], ['price?', 1.2, 1.96]],
-      [['See', 2.24, 2.4], ['how', 2.52, 2.64], ['easy', 2.72, 2.96], ['that', 3.04, 3.12], ['was?', 3.32, 3.76]],
-      [['Lahjio', 4, 4.48], ['teaches', 4.56, 4.88], ['you', 4.92, 4.96]],
-      [['the', 5.04, 5.12], ['Arabic', 5.2, 5.6], ['that', 5.68, 5.76], ['Saudis', 5.84, 6.32], ['really', 6.4, 6.72], ['speak', 6.76, 7.5]],
-      [['You', 7.6, 7.68], ["don't", 7.72, 7.84], ['need', 7.92, 8], ['to', 8.04, 8.08], ['read', 8.16, 8.32], ['Arabic', 8.36, 8.64], ['letters,', 8.72, 9.28]],
-      [['and', 9.4, 9.52], ['every', 9.6, 9.92], ['word', 10, 10.24], ['has', 10.36, 10.48], ['audio', 10.56, 11.2]],
+      [["It", 0.08, 0.24], ["means,", 0.32, 0.76], ["what's", 0.88, 1.12], ["the", 1.16, 1.2], ["price?", 1.28, 1.92]],
+      [["See", 2.16, 2.24], ["how", 2.32, 2.48], ["easy", 2.56, 2.8], ["that", 2.88, 2.96], ["was?", 3.04, 3.48]],
+      [["Lahjio", 3.68, 4.16], ["teaches", 4.2, 4.48], ["you", 4.56, 4.64]],
+      [["the", 4.72, 4.8], ["Arabic", 4.88, 5.28], ["that", 5.36, 5.44], ["Saudis", 5.52, 6.08], ["really", 6.16, 6.4], ["speak", 6.48, 7.15]],
+      [["You", 7.24, 7.28], ["don't", 7.36, 7.44], ["need", 7.52, 7.6], ["to", 7.64, 7.68], ["read", 7.76, 7.92], ["Arabic", 8, 8.32], ["letters,", 8.4, 8.88]],
+      [["and", 8.96, 9.04], ["every", 9.12, 9.44], ["word", 9.52, 9.76], ["has", 9.84, 10], ["audio", 10.08, 10.75]],
     ],
     [
-      [['Just', 0.08, 0.32], ['five', 0.48, 0.72], ['minutes', 0.8, 1.04], ['a', 1.08, 1.12], ['day', 1.2, 1.76]],
-      [['Learn', 2, 2.16], ['what', 2.24, 2.32], ['to', 2.4, 2.48], ['say', 2.56, 2.64]],
-      [['at', 2.72, 2.8], ['the', 2.85, 2.9], ['shop,', 2.96, 3.44], ['in', 3.52, 3.6], ['the', 3.64, 3.68], ['taxi,', 3.76, 4.4]],
-      [['and', 4.48, 4.56], ['at', 4.6, 4.64], ['work', 4.72, 5.4]],
-      [['Go', 5.48, 5.52], ['to', 5.6, 5.76], ['lahjio.com', 5.84, 7.04]],
-      [['and', 7.08, 7.12], ['start', 7.2, 7.44], ['free', 7.52, 7.76], ['today!', 7.84, 8.4]],
+      [["Just", 0.08, 0.32], ["five", 0.4, 0.64], ["minutes", 0.72, 0.96], ["a", 1, 1.04], ["day", 1.12, 1.64]],
+      [["Learn", 1.84, 2], ["what", 2.08, 2.24], ["to", 2.28, 2.32], ["say", 2.4, 2.48]],
+      [["at", 2.56, 2.64], ["the", 2.68, 2.72], ["shop,", 2.8, 3.28], ["in", 3.32, 3.36], ["the", 3.44, 3.48], ["taxi,", 3.52, 4.16]],
+      [["and", 4.24, 4.32], ["at", 4.4, 4.48], ["work", 4.56, 5.08]],
+      [["Go", 5.28, 5.36], ["to", 5.44, 5.52], ["lahjio.com", 5.68, 6.8]],
+      [["and", 6.84, 6.88], ["start", 6.96, 7.2], ["free", 7.28, 7.52], ["today!", 7.6, 8.25]],
     ],
   ],
 };
@@ -78,10 +79,10 @@ export const P_UI = {
   en: {
     hook: ["Can't ask the price", 'in Arabic?'],
     tr: "kam as-si'r?", mean: "What's the price?", meanAt: 0.85,
-    chips: [['The Arabic Saudis speak', 5.1], ['No Arabic letters needed', 7.7], ['Audio for every word', 9.6]] as [string, number][],
+    chips: [['The Arabic Saudis speak', 4.8], ['No Arabic letters needed', 7.3], ['Audio for every word', 9.1]] as [string, number][],
     five: '5 minutes', fiveSub: 'a day',
-    places: [['Shop', 2.96], ['Taxi', 3.76], ['Work', 4.72]] as [string, number][],
-    ctaAt: 5.6, cta: 'Start free', endTitle: 'Start speaking Arabic today',
+    places: [['Shop', 2.8], ['Taxi', 3.52], ['Work', 4.56]] as [string, number][],
+    ctaAt: 5.4, cta: 'Start free', endTitle: 'Start speaking Arabic today',
     stats: ['2,600+ words & phrases', '257 lessons'], ai: 'AI presenter',
   },
 };

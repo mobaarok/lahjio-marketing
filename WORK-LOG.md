@@ -28,7 +28,7 @@ Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Vid
 | Survival Saudi Arabic S2 "Taxi / Uber" (ids 11–20) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/season-2-taxi/` | Not yet |
 | Survival Saudi Arabic S3 "At work / boss" (ids 21–30) | 9:16 + 16:9 only, music, thumbnail as opening frames + cover art | `out/dialogs/season-3-worksite/` | Not yet |
 | Viral Reels (2026-11-29): 01 Book vs Saudi Arabic, 02 What Saudis say vs mean, 03 3-second challenge (23–30 s) | 9:16 only (user: "reels only, keep it short"), music, hook = cover frame | `out/viral video/{Bangla,English}/` (+ `POSTING.md`) | Not yet |
-| Realistic AI presenter "Can't ask the price?" (2026-12-29, ~31 s, HeyGen avatar, Free-plan watermark) | 9:16, 16:9, music | `out/ai-presenter/bangla/` (Bangla, male presenter only) (+ `POSTING.md`) | Not yet |
+| Realistic AI presenter "Can't ask the price?" (2026-12-29, ~31 s, HeyGen avatar, Free-plan watermark) | 9:16, 16:9, music | `out/ai-presenter/{bangla,english}/` (same male presenter in both) (+ `POSTING.md`) | Not yet |
 
 Posting captions and order: `out/PUBLISH-ORDER.md`, `out/daily/POSTING-SCHEDULE.md`, and `POSTING.md` in each video folder.
 

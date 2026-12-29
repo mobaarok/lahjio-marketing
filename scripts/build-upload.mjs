@@ -121,7 +121,7 @@ const videoDays = (lang) => {
       return {name: `S${d.season.n}-Ep${pad(d.ep)}-${d.slug}`, v9: `${dir}/${folder}/${V9}`, v16: `${dir}/${folder}/${V16}`, cap: dlgCap(d, lang)};
     }),
     // added last so days already posted keep their numbers
-    ...(lang !== 'bn' ? [] : [{name: 'AI-Presenter-Ask-the-Price', v9: `ai-presenter/${folder}/${V9}`, v16: `ai-presenter/${folder}/${V16}`, cap: aiCap(lang), note: 'Switch on the AI-generated content label on every platform.'}]), // Bangla only
+    {name: 'AI-Presenter-Ask-the-Price', v9: `ai-presenter/${folder}/${V9}`, v16: `ai-presenter/${folder}/${V16}`, cap: aiCap(lang), note: 'Switch on the AI-generated content label on every platform.'},
   ];
   return days;
 };

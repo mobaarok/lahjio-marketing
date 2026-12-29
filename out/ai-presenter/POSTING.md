@@ -14,3 +14,12 @@ The video also carries a small "AI presenter" label. Don't present the person as
 > ফ্রি শুরু করো: lahjio.com
 > (ভিডিওর উপস্থাপক এআই দিয়ে তৈরি)
 > #সৌদিআরব #সৌদিআরবি #প্রবাসী #আরবিশিখি #Lahjio #probashi
+
+### English (@lahjioapp)
+**Title:** Ask the price in Saudi Arabic in 5 seconds | Lahjio
+> Living in Saudi but still can't ask the price at the shop? 🛒
+> Just say: kam as-si'r? = What's the price?
+> No Arabic letters needed. 5 minutes a day.
+> Start free: lahjio.com
+> (The presenter in this video is AI-generated)
+> #SaudiArabic #LearnArabic #SaudiArabia #ExpatLife #Riyadh #Lahjio

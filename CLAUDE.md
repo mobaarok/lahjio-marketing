@@ -243,14 +243,16 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   season episodes (`PUBLIC_EPS`), days 23–51 Instagram "more posts". When new videos are made, add them to `videoDays()` and re-run.
 
 ## Realistic AI presenter video (made 2026-12-29)
-- User asked for "a real like human avatar marketing video". **Male presenter only (user: "i only need the male face")**, **Bangla only: no English version** (user decided 2026-12-29). `out/ai-presenter/bangla/` (9:16 + 16:9, ~31 s, `POSTING.md`).
-- Code: `src/videos/Presenter.tsx`, data + word timings `src/videos/presenterData.ts`. Compositions `Presenter-BN-{9x16,16x9}`.
-  Render `node scripts/render-presenter.mjs [--fmt=9x16] [--bundle=<dir>]`; QA stills with `--stills=0,275 --scale=0.35`
+- User asked for "a real like human avatar marketing video". **Male presenter only (user: "i only need the male face")**, same man in Bangla and English (English added on request 2026-12-29). `out/ai-presenter/{bangla,english}/` (9:16 + 16:9, ~31 s, `POSTING.md`).
+- Code: `src/videos/Presenter.tsx`, data + word timings `src/videos/presenterData.ts`. Compositions `Presenter-{BN,EN}-{9x16,16x9}`.
+  Render `node scripts/render-presenter.mjs [--lang=EN] [--fmt=9x16] [--bundle=<dir>]`; QA stills with `--stills=0,275 --scale=0.35`
   (`--bundle=<dir> --bundle-only` first, then parallel runs can share the bundle).
 - **HeyGen** connector: Free plan = **1 video a month, 720p, HeyGen watermark** (don't crop or cover the watermark; it sits lower right).
-  One `create_video_from_studio` call can hold several scenes with different avatars, so several clips fit in one render
-  (video `cbdec623606fe18b1a68d66ee334468e`) ; its first 28.00 s = `public/video/presenter-bn.mp4` (git-ignored; download again from HeyGen if missing).
-- AI presenter (fictional, made from a prompt): Bangla man `401b4706a0a2f520c43655012da1735f`. Use this one for new presenter videos.
-- Voice: Shadhin, 3 lines in `public/audio/avatar/bn-{1,2,3}.mp3`, joined as `-full.mp3` with a 2.2 s pause where
+  One `create_video_from_studio` call can hold several scenes with different avatars. Check `get_account_info` for what is left: the counter can still
+  show 1 after a render. BN = first 28.00 s of video `cbdec623606fe18b1a68d66ee334468e`, EN = video `e6ee785ccaa4412341af26648236a233`; local copies
+  `public/video/presenter-{bn,en}.mp4` are git-ignored (download again from HeyGen if missing).
+- AI presenter (fictional, made from a prompt): the man `401b4706a0a2f520c43655012da1735f`. Use this one for new presenter videos.
+- Voices: BN Shadhin; EN "Mason Reed" (native American male, listed as "Johnny" in results) `II2zvu784M1JmLdcOa7B`, because a male face needs a male voice
+  (the cloned "Mobarok English" voice no longer exists in the ElevenLabs account). 3 lines each in `public/audio/avatar/{bn,en}-{1,2,3}.mp3`, joined as `-full.mp3` with a 2.2 s pause where
   the Saudi clip `kam-assir.mp3` plays. ElevenLabs `creative_get_flow_run_status` returns per-word timings (used for the captions).
 - Keep the "AI presenter" label and never script the avatar as a real student or testimonial.

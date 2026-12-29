@@ -11,7 +11,7 @@ import {Skit, SkitProps, skitTimeline} from './videos/Skit';
 import {SKITS} from './videos/skits';
 import {ViralProps, ViralReel, vTimeline} from './videos/Viral';
 import {VIRALS} from './videos/virals';
-import {P_TOTAL, Presenter, PresenterProps} from './videos/Presenter';
+import {pTotal, Presenter, PresenterProps} from './videos/Presenter';
 
 const FORMATS = [
   {id: 'Lahjio-BN-9x16', lang: 'bn', w: 1080, h: 1920},
@@ -124,12 +124,12 @@ const Root: React.FC = () =>
         });
       }),
     ),
-    // Realistic AI presenter (male only, user 2026-12-29): Presenter-BN-9x16, Presenter-BN-16x9
-    (['bn'] as const).flatMap((lang) =>
+    // Realistic AI presenter (male only, user 2026-12-29): Presenter-BN-9x16, Presenter-EN-16x9, ...
+    (['bn', 'en'] as const).flatMap((lang) =>
       DAILY_SIZES.filter((z) => z.fmt !== '4x5').map((z) => {
         const id = `Presenter-${lang.toUpperCase()}-${z.fmt}`;
         return React.createElement(Composition<any, PresenterProps>, {
-          key: id, id, component: Presenter, durationInFrames: P_TOTAL,
+          key: id, id, component: Presenter, durationInFrames: pTotal(lang),
           fps: 30, width: z.w, height: z.h, defaultProps: {lang, bgm: true},
         });
       }),

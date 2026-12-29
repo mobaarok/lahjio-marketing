@@ -1,5 +1,5 @@
-// Realistic AI presenter video → out/ai-presenter/bangla/ (9:16 + 16:9, music). Frame 0 is embedded as cover art.
-// Usage: node scripts/render-presenter.mjs [--fmt=9x16]   |   QA: --stills=0,150,250 [--scale=0.4] → out/qa/presenter/
+// Realistic AI presenter video → out/ai-presenter/{bangla,english}/ (9:16 + 16:9, music). Frame 0 is embedded as cover art.
+// Usage: node scripts/render-presenter.mjs [--lang=EN] [--fmt=9x16]   |   QA: --stills=0,150,250 [--scale=0.4] → out/qa/presenter/
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {execFileSync} from 'node:child_process';
@@ -16,7 +16,7 @@ const jobs = [];
 const outDir = arg('bundle'); // reuse one bundle for several parallel runs
 const serveUrl = outDir && fs.existsSync(`${outDir}/index.html`) ? path.resolve(outDir) : await bundle({entryPoint: path.resolve('src/index.ts'), ...(outDir ? {outDir: path.resolve(outDir)} : {})});
 if (process.argv.includes('--bundle-only')) process.exit(0);
-for (const [lang, folder] of [['BN', 'bangla']].filter(([l]) => !arg('lang') || l === arg('lang').toUpperCase()))
+for (const [lang, folder] of [['BN', 'bangla'], ['EN', 'english']].filter(([l]) => !arg('lang') || l === arg('lang').toUpperCase()))
   for (const fmt of Object.keys(NAMES).filter((x) => !arg('fmt') || x === arg('fmt'))) {
     const inputProps = {lang: lang.toLowerCase(), bgm: true};
     const composition = await selectComposition({serveUrl, id: `Presenter-${lang}-${fmt}`, inputProps, browserExecutable, puppeteerInstance: browser});

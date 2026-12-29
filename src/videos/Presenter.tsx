@@ -9,8 +9,8 @@ import {P_LEN, P_TALK, P_UI, P_WORDS, PLang, lineAt} from './presenterData';
 const F = (s: number) => Math.round(s * 30);
 const abs: React.CSSProperties = {position: 'absolute'};
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const TALK = F(P_TALK) - 3;
-export const P_TOTAL = TALK + 96;
+const talkOf = (l: PLang) => F(P_TALK[l]) - 3;
+export const pTotal = (l: PLang) => talkOf(l) + 96;
 export type PresenterProps = {lang: PLang; bgm: boolean};
 
 const Brand: React.FC<{size: number}> = ({size}) => (
@@ -32,6 +32,8 @@ export const Presenter: React.FC<PresenterProps> = ({lang, bgm}) => {
   const sLen = 32;
   const l2 = F(L[1]);
   const l3 = F(L[2]);
+  const TALK = talkOf(lang);
+  const P_TOTAL = pTotal(lang);
   const talking = f < TALK;
 
   const sfx: [number, string, number][] = [

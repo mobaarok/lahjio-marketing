@@ -347,6 +347,7 @@ const ICONS: Record<string, React.ReactNode> = {
     </>
   ),
   cup: <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5v2M12 3.5v2" />,
+  glass: <path d="M5.5 3h13l-1.6 18H7.1zM6.3 11c2-1.4 3.8 1.2 5.7 0s3.7-1.4 5.7 0" />,
   food: <path d="M4 3v7a2 2 0 0 0 2 2v9M8 3v7M6 3v7M17 21V3c-2 0-4 2-4 6v4h4" />,
   pin: (
     <>

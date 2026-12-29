@@ -78,6 +78,15 @@ Folder: `Ramadan-Eid-2027_post-on-the-dates`. 10 images for Instagram and Facebo
 - **Grid colours:** post first the image whose colour is different from your last post (odd numbers are indigo, even are cream).
 - **If `Viral-Images` are planned for the same day,** post those the next day, with the same colour rule.
 
+## WhatsApp cards
+
+Folder: `WhatsApp-Cards_send-2-or-3-a-week`. 12 square cards, one phrase each, made to be forwarded. Start any time.
+
+1. Pick the next card and copy its message from `MESSAGES.txt`.
+2. Send the picture **with the message as its caption**, so people get a link they can tap.
+3. Send it to roommates, friends and work groups you are already in, and add it to your WhatsApp Status.
+4. **2 or 3 cards a week is enough.** Don't add strangers to groups or message people who don't know you: WhatsApp can block the number.
+
 ## Extra videos and images (not tied to a day)
 
 | Folder | When |

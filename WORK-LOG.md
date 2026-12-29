@@ -45,6 +45,7 @@ Posting captions and order: `UPLOAD-GUIDE.md` (the guide), `out/LAHJIO-UPLOAD/01
 | 7 – Milestones (100 / 500 / 1000 followers, green + light) | 6 | Yes |
 | 8 – Viral image posts (2026-12-29) | 16 | Not yet: `Viral-Images_post-any-day` in the upload folder |
 | 9 – Ramadan and Eid pack 2027 (2026-12-29) | 10 | Not yet: `Ramadan-Eid-2027_post-on-the-dates` in the upload folder |
+| 10 – WhatsApp cards, square (2026-12-29) | 12 | Not yet: `WhatsApp-Cards_send-2-or-3-a-week` in the upload folder |
 
 Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and `MORE-POSTS-PLAN.md`.
 

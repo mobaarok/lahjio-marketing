@@ -188,6 +188,11 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - Upload folder `Ramadan-Eid-2027_post-on-the-dates`. Pairs work on any day: the image with the other colour than the last post goes first.
 - QA: `bash scripts/qa-viral-images.sh <id-regex> 08-ramadan-eid` (second argument = folder). Next year: change the dates and re-render.
 
+## WhatsApp cards (made 2026-12-29)
+- 12 square cards per language (1080×1080), one phrase each, made to be forwarded: `src/insta/whatsapp.tsx` (data in `CARDS`), still ids `ig--<lang>--09-whatsapp--NN-slug`.
+  Messages with a tappable link: `out/whatsapp/messages.md`. Upload folder `WhatsApp-Cards_send-2-or-3-a-week` (+ `MESSAGES.txt`).
+- lahjio.com is big on every card and there is no Instagram handle, because people who get a forward don't know Lahjio. To add one: a `CARDS` entry + a message section with the same slug.
+
 ## Instagram images (made 2026-11-26)
 - **Two accounts:** Bangla = **@lahjiobn**, English = **@lahjioapp** (user corrected this; don't swap them). Same designs, text per language.
 - Remotion stills in `src/insta/` with their own entry `src/insta/root.tsx` (not in `src/index.ts`). `kit.tsx` = frame/header/footer, icons, cards,

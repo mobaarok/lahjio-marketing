@@ -242,6 +242,21 @@ for (const lang of ['bn', 'en']) {
     }
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), out.join('\n'));
   }
+  // WhatsApp cards: 12 square images to forward (user, 2026-12-29)
+  {
+    const src = path.join(ig, '09-whatsapp');
+    const dir = path.join(base, 'WhatsApp-Cards_send-2-or-3-a-week');
+    const md = read(path.join(OUT, 'whatsapp/messages.md'));
+    const out = ['Send the picture with its message as the caption. The link in the message can be tapped, the one on the picture cannot.', '2 or 3 cards a week, in number order. The *stars* turn into bold in WhatsApp.', ''];
+    for (const file of fs.readdirSync(src).sort()) {
+      link(path.join(src, file), path.join(dir, file));
+      const sec = section(md, new RegExp('^## ' + file.replace('.png', '') + '$'));
+      const msg = (lang === 'bn' ? sec.split('**EN**')[0].replace('**BN**', '') : sec.split('**EN**')[1] ?? '').trim();
+      if (!msg) throw new Error('no message for ' + file);
+      out.push(`=== ${file} ===`, msg, '');
+    }
+    fs.writeFileSync(path.join(dir, 'MESSAGES.txt'), out.join('\n'));
+  }
   // Ramadan + Eid pack: 10 dated Instagram/Facebook images
   {
     const src = path.join(ig, '08-ramadan-eid');
@@ -289,6 +304,7 @@ const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm)
   '| `Viral-Reels_post-any-day`: video 01 | the next free day | ☐ | ☐ |',
   '| `Viral-Reels_post-any-day`: video 02 | the next free day | ☐ | ☐ |',
   ...[25, 29, 31, 35, 37, 41, 43, 47].map((d, i) => [d, `${pad(i * 2 + 1)} + ${pad(i * 2 + 2)}`]).map(([d, n]) => `| \`Viral-Images_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
+  '| `WhatsApp-Cards_send-2-or-3-a-week`: 01 to 12 | WhatsApp only, 2 or 3 a week, start any time | ☐ | ☐ |',
   '| `AI-Presenter-Video_post-any-day` | any free day (switch on the AI-generated label) | ☐ | ☐ |',
   '| `Launch-Day_Now-On-Google-Play_…` | the day the Android app is live (add the store link to the caption first) | ☐ | ☐ |',
   '| `Milestones_…` | at 100, 500 and 1000 followers | ☐ | ☐ |', '', 'Never post `App-Website-Only/`: it is for the app and website.'];

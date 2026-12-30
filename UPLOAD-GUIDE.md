@@ -3,11 +3,13 @@
 **The rule: one `Day-NN` folder per day, on every platform, the same evening.**
 Everything for that day is inside the folder: the videos, the images and `CAPTION.txt` (copy and paste).
 
-- Tick off each day in `01-POSTING-ORDER.md`.
+- **Day 1 is Friday 1 January 2027.** In January the folder number is the date: `Day-05` goes out on 5 January. The last folder is Saturday 20 February.
+- Every date, with its extras, is in `01-POSTING-ORDER.md`. Tick each date there.
+- Want reminders on your phone? On a computer open Google Calendar → Settings → **Import**, and choose `02-CALENDAR-REMINDERS.ics`.
 - `Bangla/` is for the Bangla accounts (@lahjiobn). `English/` is for the English accounts (@lahjioapp).
 - Post **Bangla at 8 pm** and **English at 10 pm**, Saudi time.
 
-## Before day 1 (once)
+## Before Day 1 (once, on 30 and 31 December)
 
 1. Upload the whole `LAHJIO-UPLOAD` folder to Google Drive. Remove the old green videos there so you don't mix them up.
 2. Instagram, TikTok, YouTube: open `Day-00_Profile-Setup`. Set the profile picture, name, bio and link from `SETUP.txt`.
@@ -46,6 +48,8 @@ YouTube Shorts: choose the frame in the YouTube phone app while you upload.
 The folder number is the **posting day**. The phrase videos and their images also show "Day 1" to "Day 9" on screen: that is the **phrase number**.
 The promo takes posting day 1, so the phrase video that says "Day 1" goes out on posting day 2, and "Day 9" on posting day 10. That is correct.
 
+The dates are in `01-POSTING-ORDER.md`.
+
 | Posting day | Video | Instagram image | Extra |
 |---|---|---|---|
 | 1 | Promo: what is Lahjio | 9 launch posts, in order 01 → 09 | Pin the video |
@@ -74,7 +78,7 @@ Folder: `Ramadan-Eid-2027_post-on-the-dates`. 10 images for Instagram and Facebo
 | 09 + 10 | Monday 8 March 2027, evening | When Eid is announced |
 
 - **The moon decides.** Ramadan is expected on 8 February and Eid on 9 March. If it moves by a day, post 03 + 04 and 09 + 10 on the evening it is announced.
-- **Your normal day folder still goes out** on these dates. Post the two Ramadan images before it.
+- **Your normal day folder still goes out** on the first three dates. Post the two Ramadan images before it. (The day folders end on 20 February.)
 - **Grid colours:** post first the image whose colour is different from your last post (odd numbers are indigo, even are cream).
 - **If `Viral-Images` are planned for the same day,** post those the next day, with the same colour rule.
 
@@ -134,14 +138,16 @@ Folder: `WhatsApp-Cards_send-2-or-3-a-week`. 12 square cards, one phrase each, m
 3. Send it to roommates, friends and work groups you are already in, and add it to your WhatsApp Status.
 4. **2 or 3 cards a week is enough.** Don't add strangers to groups or message people who don't know you: WhatsApp can block the number.
 
-## Extra videos and images (not tied to a day)
+## Extra videos and images
+
+The date for each one is already in `01-POSTING-ORDER.md` under "Also today". The last two rows have no fixed date.
 
 | Folder | When |
 |---|---|
-| `Viral-Reels_post-any-day` | 3 short Reels, 9x16 only. Post 03 first, then 01, then 02. Best from day 23, when there is no other video |
+| `Viral-Reels_post-any-day` | 3 short Reels, 9x16 only. Post 03 on **day 24**, 01 on **day 26**, 02 on **day 28** |
 | `Viral-Images_post-any-day` | 16 fun posts for Instagram and Facebook, made to be shared and commented on. Post them in pairs, **before** that day's normal evening post (one in the morning, one in the afternoon): **day 25 → 01, 02 · day 29 → 03, 04 · day 31 → 05, 06 · day 35 → 07, 08 · day 37 → 09, 10 · day 41 → 11, 12 · day 43 → 13, 14 · day 47 → 15, 16**. This keeps the indigo/cream pattern of your grid. Share each one to your story too |
-| `Job-Phrase-Sheets_post-any-day` | 12 images, one per job (driver, delivery rider, construction, restaurant, cleaner, security guard, sales, optical shop, office boy, warehouse, mechanic, farm). Post in pairs **before** the normal evening post: **day 27 → 01, 02 · day 33 → 03, 04 · day 39 → 05, 06 · day 45 → 07, 08 · day 49 → 09, 10 · day 51 → 11, 12**. You can send single sheets on WhatsApp or in Facebook groups for that job on any day |
-| `AI-Presenter-Video_post-any-day` | Any free day. **Switch on the "AI-generated" label** on every platform |
+| `Job-Phrase-Sheets_post-any-day` | 12 images, one per job (driver, delivery rider, construction, restaurant, cleaner, security guard, sales, optical shop, office boy, warehouse, mechanic, farm). Post in pairs **before** the normal evening post: **day 23 → 01, 02 · day 27 → 03, 04 · day 33 → 05, 06 · day 39 → 07, 08 · day 49 → 09, 10 · day 51 → 11, 12**. You can send single sheets on WhatsApp or in Facebook groups for that job on any day |
+| `AI-Presenter-Video_post-any-day` | **Day 34**. **Switch on the "AI-generated" label** on every platform |
 | `Launch-Day_Now-On-Google-Play_…` | Only on the day the Android app is live. First replace `[PLAY LINK]` in the caption. Pin it. If the app is live before day 11, post this instead of "coming soon" |
 | `Milestones_…` | When you reach 100, 500 and 1000 followers. Pick indigo (`green` in the file name) or light, so it alternates with your last post |
 
@@ -163,4 +169,4 @@ Folder: `WhatsApp-Cards_send-2-or-3-a-week`. 12 square cards, one phrase each, m
   Set the video language to Bengali or English. Pin a comment: "ফ্রি শুরু করো 👉 lahjio.com" / "Start free 👉 lahjio.com".
 - **Instagram:** links in captions can't be clicked, so keep `lahjio.com` in the bio.
 - **Facebook:** share the Bangla Reels in groups for Bangladeshis in Saudi Arabia, where the group rules allow it.
-- **Missed a day?** Just post the next folder tomorrow. Don't post two days at once.
+- **Missed a day?** Post that folder tomorrow and move the rest one day later. Don't post two days at once. Ramadan and Eid dates stay the same. If you fall several days behind, ask Claude to rebuild the calendar from a new date.

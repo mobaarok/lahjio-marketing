@@ -2,7 +2,7 @@
 // Each day folder = what to post that day: the 2 videos (only TikTok-Reels-Shorts_9x16 + YouTube-Facebook_16x9),
 // that day's Instagram image(s) and CAPTION.txt (all captions, ready to copy).
 // Videos are hard links to the rendered originals (full quality, no extra disk space).
-// Usage: node scripts/build-upload.mjs   (safe to re-run; it rebuilds the folder)
+// Usage: node scripts/build-upload.mjs [--start=2027-01-01]   (rebuilds the folder; ticks made in 01-POSTING-ORDER.md are lost)
 import fs from 'node:fs';
 import path from 'node:path';
 import {DIALOGS} from '../src/videos/dialogs.ts';
@@ -106,7 +106,7 @@ const dlgDir = (id) => {
   return path.join(OUT, 'dialogs', sdir, `dialog-${pad(id)}-${d.slug}`);
 };
 // Job sheets: pairs on the odd days that have no viral images (keeps the grid a checkerboard)
-const JOB_DAYS = [27, 33, 39, 45, 49, 51];
+const JOB_DAYS = [23, 27, 33, 39, 49, 51]; // not 45: with Day 1 = 1 Jan 2027 that is a Ramadan date
 const JOB_PAIRS = JOB_DAYS.map((d, i) => [d, `${pad(i * 2 + 1)} + ${pad(i * 2 + 2)}`]);
 // Ramadan + Eid pack 2027: 2 images per date (user, 2026-12-29). Dates follow the Umm al-Qura calendar.
 const RAMADAN_DIR = 'Ramadan-Eid-2027_post-on-the-dates';
@@ -117,6 +117,21 @@ const RAMADAN = [
   ['07 + 08', 'Wednesday 24 February 2027, afternoon', 'Eid shopping time'],
   ['09 + 10', 'Monday 8 March 2027, evening', 'when Eid is announced'],
 ];
+// Real dates: Day 1 = START. Extras below are placed by posting day, WhatsApp cards by weekday.
+const START = (process.argv.find((a) => a.startsWith('--start=')) || '--start=2027-01-01').slice(8);
+const DAY_MS = 864e5;
+const dateOf = (day) => new Date(Date.parse(START + 'T00:00:00Z') + (day - 1) * DAY_MS);
+const dayOf = (text) => Math.round((Date.parse(text.match(/\d+ \w+ \d{4}/)[0] + ' UTC') - Date.parse(START + 'T00:00:00Z')) / DAY_MS) + 1;
+const VIRAL_DAYS = [25, 29, 31, 35, 37, 41, 43, 47];
+const EXTRAS = {
+  9: ['Print `Poster-A4_print-and-hang` (weekend job: ask shops, hang it)'],
+  15: ['Afternoon: `Free-PDF_50-Saudi-Phrases` post, then pin it'],
+  24: ['Reel: `Viral-Reels_post-any-day` video 03'],
+  26: ['Reel: `Viral-Reels_post-any-day` video 01'],
+  28: ['Reel: `Viral-Reels_post-any-day` video 02'],
+  30: ['Afternoon: `Before-You-Fly-Pack` post, then send it to agencies'],
+  34: ['Video: `AI-Presenter-Video_post-any-day` (switch on the AI-generated label)'],
+};
 const PUBLIC_EPS = [1, 4, 7, 11, 12, 15, 22, 25, 27]; // YouTube/social picks (GUIDELINE.md); the rest are app-only
 
 const videoDays = (lang) => {
@@ -169,6 +184,7 @@ for (const lang of ['bn', 'en']) {
     const dname = `Day-${pad(day)}_${v ? v.name : 'Instagram-' + igName.replace(/^\d+-/, '')}`;
     const dir = path.join(base, dname);
     const cap = [];
+    let quiz = day === 4; // day 4 is a quiz too (week-1 plan)
     if (v) {
       link(path.join(OUT, v.v9), path.join(dir, V9));
       link(path.join(OUT, v.v16), path.join(dir, V16));
@@ -189,10 +205,11 @@ for (const lang of ['bn', 'en']) {
       } else link(src, path.join(dir, prefix + path.basename(rel)));
       const c = caps[key];
       cap.push(`=== INSTAGRAM ${imgs.length > 1 ? 'post ' + (k + 1) + ' (' + key + ')' : fs.statSync(src).isDirectory() ? 'carousel (' + key + ', upload all slides in order)' : '(' + key + ')'} ===`, c ? c.caption : '(caption: see POSTING-PLAN)', '');
+      if (c && c.quiz) quiz = true;
       if (c && c.quiz) cap.push(`Next day, pin a comment with the answer: ${c.quiz}`, '');
     });
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), cap.join('\n').replace(/\*\*/g, ''));
-    rows.push({day, name: dname, video: !!v, ig: imgs.length, label: v?.label ?? 'Instagram post only', yt: day === 1 || (day >= 11 && !!v && day !== 12)});
+    rows.push({day, quiz, name: dname, video: !!v, ig: imgs.length, label: v?.label ?? 'Instagram post only', yt: day === 1 || (day >= 11 && !!v && day !== 12)});
   }
   // launch-day video: not in the numbered calendar, post it the day the app goes live on Google Play
   {
@@ -365,27 +382,56 @@ for (const lang of ['bn', 'en']) {
 }
 // the guide + a full day-by-day checklist (same folder names in Bangla/ and English/)
 fs.copyFileSync('UPLOAD-GUIDE.md', path.join(PKG, '00-START-HERE.md'));
-const order = ['# Posting checklist', '', 'One folder a day, in `Bangla/` (8 pm) and `English/` (10 pm, Saudi time). Tick a box when that day is posted everywhere.', 'How to post, and which cover to choose: `00-START-HERE.md`.', '',
+// One list by date: the day folder + everything else planned for that date
+const fmt = (d) => d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
+const also = {};
+const add = (day, text) => (also[day] ??= []).push(text);
+const lastDay = summary.bn.length;
+VIRAL_DAYS.forEach((d, i) => add(d, `Morning + afternoon: \`Viral-Images_post-any-day\` ${pad(i * 2 + 1)}, then ${pad(i * 2 + 2)}`));
+JOB_PAIRS.forEach(([d, n]) => add(d, `Morning + afternoon: \`Job-Phrase-Sheets_post-any-day\` ${n.replace(' + ', ', then ')}`));
+add(JOB_DAYS[0], 'WhatsApp and Facebook groups: `Free-PDF_Driver-Phrases`');
+for (const [d, list] of Object.entries(EXTRAS)) list.forEach((t) => add(+d, t));
+for (const [n, date, why] of RAMADAN) {
+  const d = dayOf(date);
+  if ([...VIRAL_DAYS, ...JOB_DAYS].includes(d)) throw new Error(`Ramadan images ${n} and another image pair are both on day ${d}: move one`);
+  // grid colours: the post before an even day is indigo, so the cream (even) image goes first; same after an odd last day
+  const pair = n.split(' + ');
+  if (d > lastDay ? lastDay % 2 : d % 2 === 0) pair.reverse();
+  add(d, `${date.includes('evening') ? 'Evening, when it is announced' : date.includes('afternoon') ? 'Afternoon' : 'Morning + afternoon'}: \`${RAMADAN_DIR}\` ${pair.join(', then ')} (${why})`);
+}
+const viralMd = read(path.join(OUT, 'instagram/viral-captions.md'));
+for (const sec of viralMd.split(/^## /m).slice(1)) if (/Pin the next day:/.test(sec)) add(VIRAL_DAYS[Math.floor((parseInt(sec, 10) - 1) / 2)] + 1, `Pin the answer on viral image ${sec.slice(0, 2)}`);
+for (const r of summary.bn) if (r.quiz) add(r.day + 1, `Pin the answer on yesterday's quiz (it is in the Day ${r.day} caption file)`);
+let card = 1;
+for (let d = 2; card <= 12; d++) if ([1, 4].includes(dateOf(d).getUTCDay())) add(d, `WhatsApp: card ${pad(card++)}`); // Mondays + Thursdays
+const calendar = [];
+for (let d = 1; d <= Math.max(lastDay, ...Object.keys(also).map(Number)); d++) if (d <= lastDay || also[d]) calendar.push({d, r: summary.bn[d - 1], en: summary.en[d - 1], also: also[d] || []});
+const order = ['# Posting calendar', '', `Day 1 = ${fmt(dateOf(1))} ${dateOf(1).getUTCFullYear()}. Last day folder = ${fmt(dateOf(lastDay))} ${dateOf(lastDay).getUTCFullYear()}.`, '',
+  'Post the day folder every evening: `Bangla/` at 8 pm, `English/` at 10 pm, Saudi time. "Also today" is extra. Tick a box when everything for that date is posted.', 'How to post, and which cover to choose: `00-START-HERE.md`. To get reminders on your phone, import `02-CALENDAR-REMINDERS.ics` into Google Calendar.', '',
   '"16x9 too" = also upload `YouTube-Facebook_16x9.mp4` as a normal YouTube video and Facebook page video.', '',
-  '| Day | What it is | Folder | Video | Instagram | Bangla | English |', '|---|---|---|---|---|---|---|',
-  '| 0 | Set up the profiles | `Day-00_Profile-Setup` | none | picture + 5 highlights | ☐ | ☐ |',
-  ...summary.bn.map((r) => `| ${r.day} | ${r.label} | \`${r.name}\`${summary.en[r.day - 1].name !== r.name ? ` (English: \`${summary.en[r.day - 1].name}\`)` : ''} | ${r.video ? (r.yt ? 'yes, 16x9 too' : 'yes') : 'none'} | ${r.ig ? (r.ig > 1 ? r.ig + ' posts' : '1 post') : 'none'} | ☐ | ☐ |`),
-  '', '## Ramadan and Eid 2027 (fixed dates)', '', `Folder: \`${RAMADAN_DIR}\`. These dates count, whatever posting day you are on.`, '', '| Images | Date | Why | Bangla | English |', '|---|---|---|---|---|',
-  ...RAMADAN.map(([n, d, w]) => `| ${n} | ${d} | ${w} | ☐ | ☐ |`),
-  '', '## Not tied to a day', '', '| Folder | When | Bangla | English |', '|---|---|---|---|',
-  '| `Viral-Reels_post-any-day`: video 03 | any free day, best from day 23 | ☐ | ☐ |',
-  '| `Viral-Reels_post-any-day`: video 01 | the next free day | ☐ | ☐ |',
-  '| `Viral-Reels_post-any-day`: video 02 | the next free day | ☐ | ☐ |',
-  ...[25, 29, 31, 35, 37, 41, 43, 47].map((d, i) => [d, `${pad(i * 2 + 1)} + ${pad(i * 2 + 2)}`]).map(([d, n]) => `| \`Viral-Images_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
-  ...JOB_PAIRS.map(([d, n]) => `| \`Job-Phrase-Sheets_post-any-day\`: ${n} | day ${d}, morning + afternoon, before the normal evening post | ☐ | ☐ |`),
-  '| `Free-PDF_50-Saudi-Phrases` | any day, then pin the post | ☐ | ☐ |',
-  '| `Before-You-Fly-Pack` | any day, then send it to agencies | ☐ | ☐ |',
-  '| `Free-PDF_Driver-Phrases` | any day, WhatsApp and Facebook groups | ☐ | ☐ |',
-  '| `Poster-A4_print-and-hang` | print it, any time | ☐ | ☐ |',
-  '| `WhatsApp-Cards_send-2-or-3-a-week`: 01 to 12 | WhatsApp only, 2 or 3 a week, start any time | ☐ | ☐ |',
-  '| `AI-Presenter-Video_post-any-day` | any free day (switch on the AI-generated label) | ☐ | ☐ |',
+  '## Before Day 1', '', '- ☐ Upload the `LAHJIO-UPLOAD` folder to Google Drive, remove the old green videos', '- ☐ Instagram, TikTok, YouTube: `Day-00_Profile-Setup`', '- ☐ Facebook and LinkedIn: `Facebook-LinkedIn-Profile-Setup`', '- ☐ Put your PDF links in place of `[PDF LINK]` in the caption files of the free PDFs', '',
+  '## Day by day', '', '| Date | Day | What it is | Folder | Video | Also today | Bangla | English |', '|---|---|---|---|---|---|---|---|',
+  ...calendar.map(({d, r, en, also: a}) => `| ${fmt(dateOf(d))} | ${r ? d : ''} | ${r ? r.label : 'No day folder'} | ${r ? `\`${r.name}\`${en.name !== r.name ? ` (English: \`${en.name}\`)` : ''}` : ''} | ${r?.video ? (r.yt ? 'yes, 16x9 too' : 'yes') : 'none'} | ${a.join('<br>')} | ☐ | ☐ |`),
+  '', 'Ramadan and Eid depend on the moon. If it moves by a day, post 03 + 04 and 09 + 10 on the evening it is announced.',
+  '', '## No fixed date', '', '| Folder | When | Bangla | English |', '|---|---|---|---|',
   '| `Google-Play-Store_launch-day` (next to `Bangla/` and `English/`) | in Play Console, before launch day | ☐ | ☐ |',
   '| `Launch-Day_Now-On-Google-Play_…` | the day the Android app is live (add the store link to the caption first) | ☐ | ☐ |',
   '| `Milestones_…` | at 100, 500 and 1000 followers | ☐ | ☐ |', '', 'Never post `App-Website-Only/`: it is for the app and website.'];
+// the same calendar as phone reminders, 7:30 pm Saudi time (16:30 UTC); dates with morning posts remind at 9 am (06:00 UTC)
+{
+  const esc = (t) => t.replace(/`/g, '').replace(/([\\,;])/g, '\\$1').replace(/\n/g, '\\n');
+  // iCalendar lines are max 75 bytes; continuation lines start with a space
+  const fold = (l) => { const out = []; let cur = ''; for (const c of l) { if (Buffer.byteLength(cur + c) > 73) { out.push(cur); cur = ' '; } cur += c; } return [...out, cur].join('\r\n'); };
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lahjio//Posting calendar//EN', 'X-WR-CALNAME:Lahjio posting'];
+  for (const {d, r, also: a} of calendar) {
+    const ymd = dateOf(d).toISOString().slice(0, 10).replace(/-/g, '');
+    const early = a.some((t) => /^(Morning|Afternoon)/.test(t));
+    ics.push('BEGIN:VEVENT', `UID:lahjio-day-${d}@lahjio.com`, `DTSTAMP:${START.replace(/-/g, '')}T000000Z`, `DTSTART:${ymd}T${early ? '060000' : '163000'}Z`, 'DURATION:PT30M',
+      `SUMMARY:${esc(r ? `Lahjio Day ${d}: ${r.label}` : 'Lahjio: Ramadan / Eid images')}`,
+      `DESCRIPTION:${esc([r ? `Folder: ${r.name}\nBangla 8 pm, English 10 pm` : '', ...a].filter(Boolean).join('\n'))}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Lahjio', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
+  }
+  fs.writeFileSync(path.join(PKG, '02-CALENDAR-REMINDERS.ics'), [...ics, 'END:VCALENDAR', ''].map(fold).join('\r\n'));
+}
 fs.writeFileSync(path.join(PKG, '01-POSTING-ORDER.md'), order.join('\n') + '\n');
 console.log('built', PKG, Object.fromEntries(Object.entries(summary).map(([k, v]) => [k, v.length + ' days'])));

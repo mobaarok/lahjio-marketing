@@ -193,7 +193,7 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - **Phrases come from the app's content packs** (`../lahjio-web/project-files/content-packs/job-*.json`, read only, never edit that project from here):
   `node scripts/import-job-phrases.mjs` writes `src/insta/jobsData.json` (choose phrases by id in `PICK`; it converts ā/ī/ū to aa/ee/oo). Good source for any new content.
 - lahjio.com counts **13** job packs on the landing page because it includes the "Finding or changing a job" course; the course page shows **12** trades. Local packs that aren't live: ac, carpenter, hotel, maintenance, painter, petrol, supermarket.
-- Upload folder `Job-Phrase-Sheets_post-any-day`; pairs on days 27, 33, 39, 45, 49, 51 (`JOB_DAYS` in `build-upload.mjs`, also in `UPLOAD-GUIDE.md`).
+- Upload folder `Job-Phrase-Sheets_post-any-day`; pairs on days 23, 27, 33, 39, 49, 51 (`JOB_DAYS` in `build-upload.mjs`, also in `UPLOAD-GUIDE.md`).
 
 ## Free PDF "50 Saudi phrases for your first week" (made 2026-12-29)
 - 10 pages (cover, how to use, 7 day pages, CTA), BN + EN. Phrases `src/pdf/phrases50.mjs` (must stay exactly 50, no repeats), layout + announcement image `scripts/build-pdf.mjs`
@@ -298,6 +298,8 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   plus `00-START-HERE.md` (copy of `UPLOAD-GUIDE.md`, the platform guide) and `01-POSTING-ORDER.md` (day-by-day checklist).
 - **The user follows `UPLOAD-GUIDE.md` + `01-POSTING-ORDER.md` (rewritten 2026-12-29).** Keep both simple and correct: when folders, days or files change, edit `UPLOAD-GUIDE.md`,
   re-run the build, and check the two agree. `out/PUBLISH-ORDER.md` is retired. The checklist is generated (labels in `videoDays()`), so don't edit it in the package.
+- **Dated calendar (2026-12-30): Day 1 = Fri 1 Jan 2027** (user had not started posting), Day 51 = 20 Feb. `--start=YYYY-MM-DD` / `START` in `build-upload.mjs` moves everything; extras per day are in `EXTRAS`, `VIRAL_DAYS`, `JOB_DAYS`
+  (the build stops if an image pair lands on a Ramadan date). Also writes `02-CALENDAR-REMINDERS.ics`. When the start date changes, fix the dates in `UPLOAD-GUIDE.md` too. **A rebuild wipes the user's ticks in `01-POSTING-ORDER.md`: ask where they are first.**
 - **Posting day ≠ phrase number:** phrase N is on posting day N+1 (day 1 = promo). Always say which one you mean; the user mixed them up.
 - Covers: only season episodes, Viral Reels and Launch Day open on their cover (frame 0). Promo and global have `COVER-Reel.jpg` + `THUMBNAIL-YouTube.jpg` in their day folder;
   daily phrases, coming soon and the skit start on an empty frame, so the guide says to pick the frame at ~2 s.

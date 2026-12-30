@@ -1,6 +1,6 @@
 # Lahjio marketing: work log
 
-What's been made, where it is, and what's still to do. Last updated 2026-12-29.
+What's been made, where it is, and what's still to do. Last updated 2026-12-30.
 Code and notes are in GitHub (https://github.com/mobaarok/lahjio-marketing). Videos and images are on Google Drive (not in git).
 
 ## Rebrand (2026-12-29)
@@ -54,6 +54,10 @@ Posting captions and order: `UPLOAD-GUIDE.md` (the guide), `out/LAHJIO-UPLOAD/01
 | 16 – Google Play listing: icon, banner, 8 screenshots, texts (2026-12-29) | 9 + icon | Not yet: `Google-Play-Store_launch-day` in the upload folder. Final: angled 3D screenshots (user); straight set is the backup |
 
 Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and `MORE-POSTS-PLAN.md`.
+
+## Posting status (2026-12-30)
+- Not started yet. Dated calendar: Day 1 = Friday 1 January 2027, last day folder = Saturday 20 February 2027 (`out/LAHJIO-UPLOAD/01-POSTING-ORDER.md`, phone reminders in `02-CALENDAR-REMINDERS.ics`).
+- After 20 February only the Eid images (24 February, 8 March) are planned: decide on new content by early February, using the numbers from the first weeks.
 
 ## Pending / ideas not made yet
 - Daily phrase day 10 onward (the series is planned to continue).

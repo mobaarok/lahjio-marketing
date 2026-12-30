@@ -24,7 +24,7 @@ Everything for that day is inside the folder: the videos, the images and `CAPTIO
 2. **TikTok:** upload `TikTok-Reels-Shorts_9x16.mp4`, paste the video caption. Don't add a TikTok sound: it covers the Arabic voice.
 3. **Instagram Reel:** same file, same caption. Turn on "Also share to feed".
 4. **Instagram post:** upload the `IG-…` image with its own caption from `CAPTION.txt`. Share it to your story.
-5. **YouTube Short:** same 9x16 file. Title = the "YouTube title" line + `#Shorts`. First line of the description: `lahjio.com`.
+5. **YouTube Short:** same 9x16 file. Title = the "YouTube title" line + `#Shorts`. First line of the description: `lahjio.com/bn` (Bangla) or `lahjio.com` (English).
 6. **Facebook Reel:** same 9x16 file, same caption.
 
 Then reply to comments for the first hour. It helps the post reach more people.
@@ -166,7 +166,7 @@ The date for each one is already in `01-POSTING-ORDER.md` under "Also today". Th
 ## Small tips
 
 - **YouTube playlists:** "Saudi phrase of the day", "Survival Saudi Arabic" (one per season), "About Lahjio".
-  Set the video language to Bengali or English. Pin a comment: "ফ্রি শুরু করো 👉 lahjio.com" / "Start free 👉 lahjio.com".
-- **Instagram:** links in captions can't be clicked, so keep `lahjio.com` in the bio.
+  Set the video language to Bengali or English. Pin a comment: "ফ্রি শুরু করো 👉 lahjio.com/bn" / "Start free 👉 lahjio.com".
+- **Instagram:** links in captions can't be clicked, so keep the link in the bio: `lahjio.com/bn` for Bangla, `lahjio.com` for English.
 - **Facebook:** share the Bangla Reels in groups for Bangladeshis in Saudi Arabia, where the group rules allow it.
 - **Missed a day?** Post that folder tomorrow and move the rest one day later. Don't post two days at once. Ramadan and Eid dates stay the same. If you fall several days behind, ask Claude to rebuild the calendar from a new date.

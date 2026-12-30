@@ -13,7 +13,7 @@ Feed posts are 1080 × 1350 (4:5). `03-grid-preview/` shows how the profile will
   🎧 অডিওসহ ২৬০০+ শব্দ · দিনে ৫ মিনিট
   🆓 ফ্রি শুরু করো 👇
   ```
-- **Link:** `https://lahjio.com`
+- **Link:** `https://lahjio.com/bn`
 - **Story highlights:** post each cover as a story, then add it to a highlight with this name:
   `highlight-1-start` → **শুরু** · `highlight-2-phrases` → **বাক্য** · `highlight-3-quiz` → **কুইজ** · `highlight-4-tips` → **টিপস** · `highlight-5-app` → **অ্যাপ**
 

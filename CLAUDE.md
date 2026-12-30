@@ -220,7 +220,7 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 ## Driver phrase PDF + A4 QR poster (made 2026-12-29)
 - Data `src/pdf/driver.mjs` (36 phrases in 6 pages, marked say/hear, fare numbers, 8 poster phrases), layout `scripts/build-driver-poster.mjs`, shared print bits + `qr()` in `src/pdf/kit.mjs`.
   Output `out/driver-pdf/` and `out/poster/` (`{bangla,english}/` + `messages.md`), PDFs in git. For another job: add a data file and reuse the `guide` layout.
-- **`lahjio.com/en` and `/bn` show a 404 page** (the server still answers 200, so curl doesn't notice). The home page has one default language (Bangla until Dec 2026, then English) and no language link, so the poster QR codes go to
+- `lahjio.com/en` and `/bn` work again (checked signed out in a real browser 2026-12-30; they were 404 on 2026-12-29). **Bangla bio links use `lahjio.com/bn`**, because plain lahjio.com opened in English. The home page has one default language (Bangla until Dec 2026, then English) and no language link, so the poster QR codes go to
   `/{bn,en}/learn/` and the driver PDFs go to `/{bn,en}/blog/arabic-for-drivers/`. Printed QR codes can't be changed: those addresses must keep working.
 - After any change, decode the QR from the rendered page (jsqr + pngjs, install them outside the project). `pdf-to-png.ps1` renders the pages but sometimes never exits: use a short timeout and look at the PNGs, they are there.
 - Upload folders `Free-PDF_Driver-Phrases` and `Poster-A4_print-and-hang`.

@@ -174,11 +174,13 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
   `Thumbnail-YouTube-Bangla.jpg`, `ReelCover-Bangla.jpg`.
 
 ## Viral image posts (made 2026-12-29)
-- 16 shareable posts per language: 01–08 (shared words, "on the way" meme, one-word chat, bingo, levels, price-tag test, miss you, 3 words) and
+- 18 shareable posts per language (17–18 = funny drawn characters, `src/insta/funny.tsx`, posting day 21): 01–08 (shared words, "on the way" meme, one-word chat, bingo, levels, price-tag test, miss you, 3 words) and
   09–16 (6 ways to say yes, salary battery, odd letter, what I tell Mom, city roll call, day 1 vs 1 year, patience proverb, 15 or 50). Code `src/insta/viral.tsx`,
   still ids `ig--<lang>--07-viral--NN-slug` → `out/instagram/{bangla,english}/07-viral/`; captions `out/instagram/viral-captions.md`.
 - Upload folder `Viral-Images_post-any-day`. Post in pairs (odd = indigo, even = light) before an odd "more post" (days 25, 29, 31, 35, 37, 41, 43, 47) so the grid stays a checkerboard.
 - QA: `bash scripts/qa-viral-images.sh '07-viral--(09|1[0-6])'` (Bangla text is taller: check the footer isn't covered).
+- Funny posts (user, 2026-12-30: "funny ones instead"): `Guy` in `funny.tsx` is a reusable half-body character (moods grin/lost/proud, poses tea/scratch/salute). The joke is on the learner, never on Saudis.
+  Ideas saved for later: "Everyday objects" set (shop receipt, boss's missed calls, medicine packet, boarding pass).
 - To add more: new component + `VIRAL_POSTS` entry (always in pairs) + caption section with the same slug. No invented statistics ("90% fail") and no jokes about religion or Saudis.
 - User decision 2026-12-29: **no new videos for days 23+ for now, images only.**
 

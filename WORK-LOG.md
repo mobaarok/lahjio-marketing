@@ -43,7 +43,7 @@ Posting captions and order: `UPLOAD-GUIDE.md` (the guide), `out/LAHJIO-UPLOAD/01
 | 5 – Week 2 (days 8–9) | 2 | Yes |
 | 6 – More posts (41-post series, 8 carousels of 5 slides) | 73 | Yes (carousel slides named `NN-slug_slide-N.png`) |
 | 7 – Milestones (100 / 500 / 1000 followers, green + light) | 6 | Yes |
-| 8 – Viral image posts (2026-12-29) | 16 | Not yet: `Viral-Images_post-any-day` in the upload folder |
+| 8 – Viral image posts (2026-12-29; funny 17–18 added 2026-12-30) | 18 | Not yet: `Viral-Images_post-any-day` in the upload folder |
 | 9 – Ramadan and Eid pack 2027 (2026-12-29) | 10 | Not yet: `Ramadan-Eid-2027_post-on-the-dates` in the upload folder |
 | 10 – WhatsApp cards, square (2026-12-29) | 12 | Not yet: `WhatsApp-Cards_send-2-or-3-a-week` in the upload folder |
 | 11 – Free PDF "50 Saudi phrases" + announcement post (2026-12-29) | 1 PDF + 1 image | Not yet: `Free-PDF_50-Saudi-Phrases` in the upload folder |

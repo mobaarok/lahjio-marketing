@@ -1,6 +1,6 @@
 # Viral image posts: captions
 
-16 posts per language, not tied to a day. Post them in number order (they alternate indigo and light, so the grid stays a checkerboard).
+18 posts per language, not tied to a day. Post them in number order (they alternate indigo and light, so the grid stays a checkerboard).
 Files: `out/instagram/{bangla,english}/07-viral/`. Captions are copied into the upload folder by `scripts/build-upload.mjs`.
 
 ## 01-words-you-already-know
@@ -182,3 +182,27 @@ Send this to someone who needs to hear it today 💚
 khamsta'ash or khamseen? 😬 Mix up 15 and 50 and you lose 35 riyals!
 Listen to the end: "ta'ash" = 15, "een" = 50. Save this 👇
 #ArabicNumbers #SaudiArabic #LearnArabic #ExpatLife #Lahjio
+
+## 17-said-yes-understood-nothing
+**BN**
+বস চাইল মই, এলো চা 😅 না বুঝে "আইওয়া, আইওয়া" আমরা সবাই বলেছি!
+পরের বার বলো: "মা ফিহিমত" = বুঝিনি। বস আবার বলবে, আর মইটাই আসবে।
+এমন বন্ধুকে ট্যাগ করো 👇
+#প্রবাসীজীবন #সৌদিআরব #সৌদিআরবি #বন্ধু #Lahjio
+
+**EN**
+The boss asked for a ladder. He got tea 😅 We've all said "aywa, aywa" without understanding a word.
+Next time say "ma fihimt" = I didn't understand. He'll say it again, and you'll bring the ladder.
+Tag the friend who does this 👇
+#ExpatLife #SaudiLife #SaudiArabic #WorkHumor #Lahjio
+
+## 18-two-workers
+**BN**
+বস শুধু বলেছে "এদিকে আসো" 😄 একজন ভয় পেল, আরেকজন বলল "আবশির!"
+"আবশির" = এখনই করছি। এই এক শব্দে বস খুশি। তুমি বামে, নাকি ডানে? 👇
+#প্রবাসীজীবন #কাজেরআরবি #সৌদিআরবি #সৌদিআরব #Lahjio
+
+**EN**
+The boss only said "come here" 😄 One got scared, the other said "abshir!"
+"abshir" = right away, consider it done. One word, one happy boss. Are you left or right? 👇
+#WorkInSaudi #ExpatLife #SaudiArabic #WorkHumor #Lahjio

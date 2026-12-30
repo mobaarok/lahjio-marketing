@@ -122,7 +122,7 @@ const START = (process.argv.find((a) => a.startsWith('--start=')) || '--start=20
 const DAY_MS = 864e5;
 const dateOf = (day) => new Date(Date.parse(START + 'T00:00:00Z') + (day - 1) * DAY_MS);
 const dayOf = (text) => Math.round((Date.parse(text.match(/\d+ \w+ \d{4}/)[0] + ' UTC') - Date.parse(START + 'T00:00:00Z')) / DAY_MS) + 1;
-const VIRAL_DAYS = [25, 29, 31, 35, 37, 41, 43, 47];
+const VIRAL_DAYS = [25, 29, 31, 35, 37, 41, 43, 47, 21]; // by pair number: 01+02 on day 25 … 17+18 on day 21
 const EXTRAS = {
   9: ['Print `Poster-A4_print-and-hang` (weekend job: ask shops, hang it)'],
   15: ['Afternoon: `Free-PDF_50-Saudi-Phrases` post, then pin it'],
@@ -249,12 +249,12 @@ for (const lang of ['bn', 'en']) {
     }
     fs.writeFileSync(path.join(dir, 'CAPTION.txt'), out.join('\n'));
   }
-  // Viral images: 16 stand-alone Instagram/Facebook posts (user, 2026-12-29)
+  // Viral images: 18 stand-alone Instagram/Facebook posts (user, 2026-12-29)
   {
     const src = path.join(ig, '07-viral');
     const dir = path.join(base, 'Viral-Images_post-any-day');
     const md = read(path.join(OUT, 'instagram/viral-captions.md'));
-    const out = ['Post on Instagram and Facebook (feed + story). Post in pairs before the normal evening post: day 25 = 01 + 02, day 29 = 03 + 04, day 31 = 05 + 06, day 35 = 07 + 08, day 37 = 09 + 10, day 41 = 11 + 12, day 43 = 13 + 14, day 47 = 15 + 16.', ''];
+    const out = ['Post on Instagram and Facebook (feed + story). Post in pairs before the normal evening post: day 25 = 01 + 02, day 29 = 03 + 04, day 31 = 05 + 06, day 35 = 07 + 08, day 37 = 09 + 10, day 41 = 11 + 12, day 43 = 13 + 14, day 47 = 15 + 16, day 21 = 17 + 18.', ''];
     for (const file of fs.readdirSync(src).sort()) {
       link(path.join(src, file), path.join(dir, file));
       const sec = section(md, new RegExp('^## ' + file.replace('.png', '') + '$'));

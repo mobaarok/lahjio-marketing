@@ -132,6 +132,8 @@ const EXTRAS = {
   30: ['Afternoon: `Before-You-Fly-Pack` post, then send it to agencies'],
   34: ['Video: `AI-Presenter-Video_post-any-day` (switch on the AI-generated label)'],
 };
+const STORIES_DIR = 'Stories-Pack_one-a-day';
+const storyOf = (day) => (day === 1 ? '01, 02, 03' : day <= 13 ? pad(day + 2) : ''); // 15 stories on days 1-13
 const PUBLIC_EPS = [1, 4, 7, 11, 12, 15, 22, 25, 27]; // YouTube/social picks (GUIDELINE.md); the rest are app-only
 
 const videoDays = (lang) => {
@@ -337,6 +339,17 @@ for (const lang of ['bn', 'en']) {
     }
     fs.writeFileSync(path.join(dir, 'MESSAGES.txt'), out.join('\n'));
   }
+  // Stories pack: 15 images + sticker guide (user, 2026-12-30; Bangla only until English is made)
+  if (fs.existsSync(path.join(ig, '11-stories'))) {
+    const src = path.join(ig, '11-stories');
+    const dir = path.join(base, STORIES_DIR);
+    const md = read(path.join(OUT, 'instagram/stories-guide.md'));
+    for (const file of fs.readdirSync(src).sort()) {
+      if (!file.startsWith('00-') && !md.includes('## ' + file.replace('.png', '') + '\n')) throw new Error('no story text for ' + file);
+      link(path.join(src, file), path.join(dir, file));
+    }
+    fs.writeFileSync(path.join(dir, 'STICKERS.txt'), md.replace(/^## (.*)$/gm, '=== $1 ===').replace(/^# /gm, '').replace(/`/g, ''));
+  }
   // Ramadan + Eid pack: 10 dated Instagram/Facebook images
   {
     const src = path.join(ig, '08-ramadan-eid');
@@ -399,6 +412,7 @@ for (const [n, date, why] of RAMADAN) {
   if (d > lastDay ? lastDay % 2 : d % 2 === 0) pair.reverse();
   add(d, `${date.includes('evening') ? 'Evening, when it is announced' : date.includes('afternoon') ? 'Afternoon' : 'Morning + afternoon'}: \`${RAMADAN_DIR}\` ${pair.join(', then ')} (${why})`);
 }
+for (let d = 1; storyOf(d); d++) add(d, `Story (Bangla only): \`${STORIES_DIR}\` ${storyOf(d)}`);
 const viralMd = read(path.join(OUT, 'instagram/viral-captions.md'));
 for (const sec of viralMd.split(/^## /m).slice(1)) if (/Pin the next day:/.test(sec)) add(VIRAL_DAYS[Math.floor((parseInt(sec, 10) - 1) / 2)] + 1, `Pin the answer on viral image ${sec.slice(0, 2)}`);
 for (const r of summary.bn) if (r.quiz) add(r.day + 1, `Pin the answer on yesterday's quiz (it is in the Day ${r.day} caption file)`);

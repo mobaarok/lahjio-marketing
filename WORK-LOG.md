@@ -52,6 +52,7 @@ Posting captions and order: `UPLOAD-GUIDE.md` (the guide), `out/LAHJIO-UPLOAD/01
 | 14 – A4 poster with QR code (2026-12-29) | 1 PDF | Not yet: `Poster-A4_print-and-hang` in the upload folder (print it) |
 | 15 – "Before you fly" pack (2026-12-29) | 2 PDFs + 1 image | Not yet: `Before-You-Fly-Pack` in the upload folder |
 | 16 – Google Play listing: icon, banner, 8 screenshots, texts (2026-12-29) | 9 + icon | Not yet: `Google-Play-Store_launch-day` in the upload folder. Final: angled 3D screenshots (user); straight set is the backup |
+| 17 – Stories pack, 15 stories + sticker guide (2026-12-30) | 15 (Bangla only) | Not yet: `Bangla/Stories-Pack_one-a-day` in the upload folder |
 
 Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and `MORE-POSTS-PLAN.md`.
 
@@ -60,6 +61,7 @@ Captions and posting order: `out/instagram/{bangla,english}/POSTING-PLAN.md` and
 - After 20 February only the Eid images (24 February, 8 March) are planned: decide on new content by early February, using the numbers from the first weeks.
 
 ## Pending / ideas not made yet
+- English Stories pack: waits until the user has checked the Bangla one.
 - Daily phrase day 10 onward (the series is planned to continue).
 - Survival Saudi Arabic seasons 4–7 (next: Bank & money transfer), funny skit #2+.
 - 4:5 versions of promo #1 and the global videos (offered, not made).

@@ -129,6 +129,16 @@ Folder: `Poster-A4_print-and-hang`. For Bangladeshi groceries, restaurants, work
 3. **Ask the owner before you hang it.** What to say is in `HOW-TO.txt`. Near the cash desk, at eye level, works best.
 4. Scans show up in Google Analytics with the source `poster`.
 
+## Stories pack (Bangla)
+
+Folder: `Bangla/Stories-Pack_one-a-day`. 15 pictures for Instagram and Facebook Stories. They also fill your 5 highlights.
+
+1. **Day 1:** post 01, 02 and 03. **Days 2–13:** one a day, in number order (day 2 = 04, day 13 = 15). The number is in `01-POSTING-ORDER.md` too.
+2. Open `STICKERS.txt`. It has the poll, quiz or link to add to each picture, ready to paste, and the highlight to save it in.
+3. `00-HELP-where-to-put-stickers.png` shows where each sticker goes. Don't post it.
+
+There is no English set yet.
+
 ## WhatsApp cards
 
 Folder: `WhatsApp-Cards_send-2-or-3-a-week`. 12 square cards, one phrase each, made to be forwarded. Start any time.

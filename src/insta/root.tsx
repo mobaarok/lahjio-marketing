@@ -12,6 +12,7 @@ import {VIRAL_POSTS} from './viral';
 import {RAMADAN_POSTS} from './ramadan';
 import {WHATSAPP} from './whatsapp';
 import {JOB_SHEETS} from './jobs';
+import {STORIES, StickerMap} from './stories';
 import {Lang, LangProvider} from './kit';
 import {SOCIAL} from '../social/social';
 
@@ -35,6 +36,8 @@ const stillsFor = (lang: Lang): S[] => {
     ...RAMADAN_POSTS.map((p) => ({id: id('08-ramadan-eid/' + p.file), C: p.C, w: 1080, h: 1350})),
     ...WHATSAPP.map((p) => ({id: id('09-whatsapp/' + p.file), C: p.C, w: 1080, h: 1080})),
     ...JOB_SHEETS.map((p) => ({id: id('10-jobs/' + p.file), C: p.C, w: 1080, h: 1350})),
+    // Stories: Bangla only until the user has checked them (2026-12-30)
+    ...(lang === 'bn' ? [...STORIES.map((p) => ({id: id('11-stories/' + p.file), C: p.C, w: 1080, h: 1920})), {id: id('11-stories/00-HELP-where-to-put-stickers'), C: StickerMap, w: 1940, h: 1450}] : []),
   ];
   return list.map((s) => {
     const Inner = s.C;

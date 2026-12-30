@@ -225,6 +225,12 @@ composition ids. Reuse `Background`, `Logo`, the Outro CTA and the brand tokens 
 - After any change, decode the QR from the rendered page (jsqr + pngjs, install them outside the project). `pdf-to-png.ps1` renders the pages but sometimes never exits: use a short timeout and look at the PNGs, they are there.
 - Upload folders `Free-PDF_Driver-Phrases` and `Poster-A4_print-and-hang`.
 
+## Stories pack (made 2026-12-30, Bangla only)
+- 15 Story images (1080×1920), 3 for each of the 5 highlights (শুরু, বাক্য, কুইজ, টিপস, অ্যাপ). Code `src/insta/stories.tsx`, still ids `ig--bangla--11-stories--NN-highlight-slug`; sticker texts `out/instagram/stories-guide.md`.
+- **English waits until the user has checked the Bangla set.** Then add English text and the `src/play/screens/en` screenshots, and drop the `lang === 'bn'` check in `root.tsx`.
+- Text stays in y 260–1580 (the apps cover the rest). Stories with a sticker keep an empty area; `StickerMap` renders the help picture `00-HELP-…`: keep its positions the same as the layout.
+- Upload folder `Bangla/Stories-Pack_one-a-day` (+ `STICKERS.txt`); days 1–13 in the calendar (`storyOf` in `build-upload.mjs`, also in `UPLOAD-GUIDE.md`).
+
 ## WhatsApp cards (made 2026-12-29)
 - 12 square cards per language (1080×1080), one phrase each, made to be forwarded: `src/insta/whatsapp.tsx` (data in `CARDS`), still ids `ig--<lang>--09-whatsapp--NN-slug`.
   Messages with a tappable link: `out/whatsapp/messages.md`. Upload folder `WhatsApp-Cards_send-2-or-3-a-week` (+ `MESSAGES.txt`).

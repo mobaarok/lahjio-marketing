@@ -1,6 +1,6 @@
 # Viral image posts: captions
 
-18 posts per language, not tied to a day. Post them in number order (they alternate indigo and light, so the grid stays a checkerboard).
+26 posts per language, always posted in pairs, 01 + 02, 03 + 04 … (they alternate indigo and light, so the grid stays a checkerboard).
 Files: `out/instagram/{bangla,english}/07-viral/`. Captions are copied into the upload folder by `scripts/build-upload.mjs`.
 
 ## 01-words-you-already-know
@@ -206,3 +206,93 @@ Tag the friend who does this 👇
 The boss only said "come here" 😄 One got scared, the other said "abshir!"
 "abshir" = right away, consider it done. One word, one happy boss. Are you left or right? 👇
 #WorkInSaudi #ExpatLife #SaudiArabic #WorkHumor #Lahjio
+
+## 19-pick-your-mood
+**BN**
+আজ তুমি কেমন আছ? 😄 ১ থেকে ৬, একটা মুখ বেছে নাও।
+আরবিতে বলো: "আনা মাবসূত!" নাকি "আনা তা'বান"? নম্বরটা কমেন্টে লেখো 👇
+#সৌদিআরবি #আরবিশিখি #মুড #প্রবাসীজীবন #Lahjio
+
+**EN**
+How are you today? 😄 Pick a face from 1 to 6.
+Say it in Arabic: "ana mabsoot!" or "ana ta'baan"? Comment your number 👇
+#SaudiArabic #LearnArabic #Mood #ExpatLife #Lahjio
+
+## 20-work-week-faces
+**BN**
+রবিবার 😠 থেকে বৃহস্পতিবার 🥳, আমাদের মুখের অবস্থা!
+"আল-ইয়োম আল-খামীস!" = আজ বৃহস্পতিবার! আজ তোমার মুখ কোনটা? 👇
+#প্রবাসীজীবন #সৌদিআরব #বৃহস্পতিবার #সৌদিআরবি #Lahjio
+
+**EN**
+From Sunday 😠 to Thursday 🥳, told by our faces.
+"al-yom al-khamees!" = It's Thursday! Which face are you today? 👇
+#ExpatLife #SaudiLife #WorkWeek #SaudiArabic #Lahjio
+
+## 21-price-puzzle
+**BN**
+চা, শাওয়ারমা আর পানি 🧮 শেষের দাম কত রিয়াল?
+আরবি সংখ্যা পড়তে পারলে তবেই পারবে! উত্তর কমেন্টে লেখো, কাল জানাব 👇
+#ধাঁধা #আরবিসংখ্যা #কুইজ #সৌদিআরব #Lahjio
+**Pin the next day:** সঠিক উত্তর: ১৫ রিয়াল ✅ চা = ২, শাওয়ারমা = ৭, পানি = ১। আগে গুণ: ৭ × ২ = ১৪, তারপর ১ যোগ = ১৫।
+
+**EN**
+Tea, shawarma and water 🧮 How many riyals is the last one?
+You can only solve it if you can read Arabic numbers! Comment your answer. Solution tomorrow 👇
+#Puzzle #ArabicNumbers #Quiz #SaudiArabia #Lahjio
+**Pin the next day:** Correct answer: 15 riyals ✅ Tea = 2, shawarma = 7, water = 1. Multiply first: 7 × 2 = 14, then add 1 = 15.
+
+## 22-suitcase-home
+**BN**
+দেশে যাওয়ার লাগেজ: ২৯ কেজি উপহার, ১ কেজি নিজের কাপড় 😅🧳
+কে সামনে দেশে যাচ্ছে? ট্যাগ করো, আর বলো তোমার লাগেজে সবচেয়ে বেশি কী থাকে 👇
+#প্রবাসীজীবন #দেশেযাচ্ছি #প্রবাসী #সৌদিআরব #Lahjio
+
+**EN**
+Going home: 29 kg of gifts, 1 kg of my own clothes 😅🧳
+Who's flying home soon? Tag them, and tell us what always fills your suitcase 👇
+#ExpatLife #GoingHome #SaudiLife #LearnArabic #Lahjio
+
+## 23-worked-hard-today
+**BN**
+ড্রাইভার, মিস্ত্রি, দোকানদার, আজ যারা সারাদিন খেটেছ: "ইয়াতিক আল-আফিয়া" 💜
+আল্লাহ তোমাকে শক্তি দিন। যে আজ অনেক খেটেছে, তাকে পাঠিয়ে দাও।
+#প্রবাসী #প্রবাসীজীবন #পরিশ্রম #সৌদিআরবি #Lahjio
+
+**EN**
+Drivers, builders, shopkeepers, everyone who worked hard today: "ya'teek al-'aafya" 💜
+May God give you strength. Send this to someone who had a long day.
+#ExpatLife #HardWork #SaudiArabic #SaudiArabia #Lahjio
+
+## 24-broken-arabic-fixed
+**BN**
+"ইনতা মা'লূম?" 😄 কাজ চলে, কিন্তু সৌদিরা বলে "তা'রিফ?"
+৫টা ভাঙা আরবি, ৫টা ঠিক আরবি। সেভ করো, আর সত্যি বলো: তুমি কোনটা বলতে? 👇
+#সৌদিআরবি #আরবিশিখি #প্রবাসী #ভাঙাআরবি #Lahjio
+
+**EN**
+"inta ma'loom?" 😄 People get it, but Saudis say "ta'rif?"
+5 broken phrases and how to say them right. Save this, and be honest: which one did you say? 👇
+#SaudiArabic #LearnArabic #ExpatLife #SaudiLife #Lahjio
+
+## 25-tongue-twister
+**BN**
+"খেইত হারীর আলা হেইত খালীল" 😵 তাড়াতাড়ি ৩ বার বলো!
+সবুজ অংশ গলার গভীর "খ", কমলা অংশ নিঃশ্বাসের "হ"। ভয়েস রেকর্ড করে বন্ধুকে পাঠাও, দেখো কে পারে 👇
+#চ্যালেঞ্জ #আরবিশিখি #উচ্চারণ #সৌদিআরবি #Lahjio
+
+**EN**
+"khait hareer 'ala hait khaleel" 😵 Say it 3 times, fast!
+Green is the rough "kh", orange is the breathy "h". Record a voice note, send it to a friend and see who survives 👇
+#TongueTwister #LearnArabic #Challenge #ArabicPronunciation #Lahjio
+
+## 26-four-roommates
+**BN**
+প্রতিটা রুমে এই ৪ জন থাকবেই 😂 রাঁধুনি, ঘুমকাতুরে, সারাক্ষণ ফোনে, আর যার চার্জার লাগবেই।
+তুমি কত নম্বর? রুমমেটদের ট্যাগ করো 👇
+#প্রবাসীজীবন #রুমমেট #মেসজীবন #সৌদিআরব #Lahjio
+
+**EN**
+Every shared room has these 4 people 😂 The cook, the sleeper, the one on the phone, and the one who needs a charger.
+Which number are you? Tag your roommates 👇
+#Roommates #ExpatLife #BachelorLife #SaudiLife #Lahjio
